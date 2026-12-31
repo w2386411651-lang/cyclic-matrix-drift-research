@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Diagonal reduction of cyclic contractions under simultaneous tail budgets},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 10.7pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 10.7pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 对角简化的误差}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 30 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=16.7pt
+
+
+\pdfbookmark[1]{摘要}{overview}
+{\cb\color{accent} 矩阵分析 \quad / \quad 理论研究稿}\par\vspace{12pt}
+{\cf 循环收缩乘积的对角简化误差}\par\medskip
+{\cc\color{accent} 同时限制多个低秩近似误差时的维度分界}\par\vspace{14pt}
+\sect{问题}
+把 $k$ 个线性变换首尾相接，每一步都不能拉长向量。从每个起点观察连续 $d$ 步，给出各段的总平方范数上限，还可以同时限制压缩到多个秩后的误差。问整圈乘积的迹绝对值最大能有多大。如果只允许每个坐标独立缩放，会低估多少？\par
+\sect{结论一 \quad 一个整数分界}
+记一般矩阵与对角矩阵的最优值分别为 $V,D$，比较 $R=V/D$。最小维度记为 $n$，最小受限正秩记为 $m$。本稿证明
+\[
+\begin{aligned}
+ 2d\le k+1&\quad\Longrightarrow\quad R\le 400k^4,\\
+ 2d\ge k+2&\quad\Longrightarrow\quad \sup R=\sqrt{n/m}.
+\end{aligned}
+\]
+第一行只求与维度无关的界，常数很宽。第二行固定维度和测量位置，改变预算，要求 $m<n$，且有在该秩测量的段。没有正秩限制时，任意 $k,d$ 都有 $V=D$。五步看三步和六步看四步分别落在分界的两侧。\par
+\sect{结论二 \quad 大倍数的代价}
+若 $2d\ge k$，所有受限正秩都是同一个 $m$，则当 $R\ge4$ 时有
+\[
+              \log(m/V)\ge(R^2-3)\log R-1 .
+\]
+所以 $R\ge10$ 强制 $V/m<10^{-96}$。在 $2d\ge k+2$ 一侧，放开维度后，上式主项的系数 1 不能提高。第 04 章的构造在 256 维可超过 15.685 倍，但给出的可行迹小于 $10^{-1324}$。\par
+\sect{证明的关键}
+第 07 至 10 章解决从不同位置观察同一条环时，奇异值可能很不相同的问题。把两个起点的矩阵放在同一个幂零矩阵里，利用低秩改动对迹的影响，把多个尺度和多个观测圈的限制合并。\par
+\vfill
+{\cnsmall\color{graytext} 私人研究稿。未核实文献优先权，未经独立同行复核。}\par\page{01}{模型与分界}{什么时候误差会随维度增长}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 约束与目标}
+
+设 $k\ge2$，$1\le d<k$。在实数域或复数域上取 $A_i$，尺寸 $n_i\times n_{i+1}$，下标从零开始并按模 $k$ 循环。令 $n=\min n_i\ge1$。记
+\[
+ T_i=A_i\cdots A_{i+k-1},\qquad P_i=A_i\cdots A_{i+d-1},\qquad
+ e_a(P)^2=\sum_{j>a}\sigma_j(P)^2.                         \tag{L1}
+\]
+奇异值按非增次序排列，缺项补零。截断奇异值分解给出秩至多 $a$ 的最小 Frobenius 平方误差 $e_a(P)^2$。每个 $A_i$ 的算子范数至多为 1。每段给定有限的 $e_0(P_i)^2\le L_i^2$，其余若干整数 $a>0$ 可另给 $e_a(P_i)^2\le B_{ia}$。各段可选不同的秩。记 $B_{i0}=L_i^2$，$m$ 为全部受限正秩和 $n$ 的最小值。
+
+设 $V$ 是 $|\operatorname{tr}T_0|$ 的最大值，$D$ 是限制所有因子为原尺寸的非负矩形对角矩阵时的最大值。换正交基或酉基不影响问题。改用带符号或相位的对角矩阵也不会提高 $D$。两个最大值由紧性取得。若有 $L_i=0$，二者都为零。否则总能用一个足够小的非零坐标，以下取 $D>0$，记 $R=V/D$。
+
+\sect{2\quad 单步归一化}
+
+原问题若有不同的正单步上限 $H_i$，把 $A_i$ 除以 $H_i$，每段预算除以该段各 $H_i$ 乘积的平方。两个最优值同时除以全环各 $H_i$ 的乘积，比值不变。全文的绝对大小结论均针对归一化后的值。给出有限上限和完全不限制单步大小是不同的问题。
+
+\sect{3\quad 没有有效的正秩约束时}
+
+各 $T_i$ 的非零特征值及重数相同，由 $\det(I+XY)=\det(I+YX)$ 得到。非零特征值总数 $r$ 不超过 $n$。把 $T_0$ 限制到非零广义特征空间，取复 Schur 旗标，即嵌套的各维不变子空间。在顶点 $k$ 使用同一旗标，从右向左逐个乘 $A_i$，由于整圈在该子空间可逆，各维数不变，返回顶点 0 时各子空间不变。
+
+在各点取适配旗标的正交归一基。各因子前 $r$ 列只在左上三角块内有非零元，段矩阵亦然。只保留前 $r$ 个对角元的绝对值，其余填零。各段 Frobenius 范数不增，单步仍为收缩，迹变为各非零特征值模长之和。输出为实矩阵，故对实输入同样有效。由此 $m=n$ 时 $D=V$。
+\par\endgroup
+\page{02}{坐标与有向圈}{从一维问题得到每个坐标的确切预算}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 图与公式}
+
+取 $k$ 个顶点。每个 $i$ 发出一条到 $i+1$ 的单步弧，权重为 1，另有一条到 $i+d$ 的观测弧，权重为 $b_i\ge0$。$d=1$ 时保留平行弧。每个有向简单圈 $C$ 有 $p_C$ 条观测弧、$s_C$ 条单步弧，绕原环的次数 $w_C$ 满足
+\[
+       kw_C=dp_C+s_C,\quad p_C+s_C\le k,\quad
+       \alpha_C=\frac{p_C}{2w_C}.                              \tag{L2}
+\]
+若 $p_C>0$，则 $1\le p_C/w_C\le k/d$。右边显然，左边由 $kw_C\le k+(d-1)p_C<k(1+p_C)$ 得到。只有单步弧的圈称为单步圈。
+
+一维中选 $0\le x_i\le1$，要求各段的乘积不超过 $b_i$。整圈的最大乘积为
+\[
+       P(b)=\min_C c_C(b),\qquad
+       c_C(b)=\left(\prod_{i\in C}^{\rm obs} b_i\right)^{1/w_C}. \tag{L3}
+\]
+上标表示只乘观测弧的起点，空积为 1。沿圈相乘给出上界。
+
+假设权重都为正，令 $y=\log P(b)$。每条弧 $i\to j$ 长度为 $l$，权重为 $b$，给它代价 $\log b-\lfloor(i+l)/k\rfloor y$。每个简单圈的总代价非负，任意闭游走都可拆成简单圈，没有负代价圈。从 0 到每点的最短代价 $u_i$ 有限，满足 $u_j-u_i$ 不大于弧的代价。延拓 $u_{i+k}=u_i+y$，取 $x_i=\exp(u_{i+1}-u_i)$ 即可。若某权重为零，整圈乘积只能为零，该观测弧加若干单步也给出零上界。
+
+\sect{2\quad 坐标之间如何分配}
+
+给每个观测段一行 $b_{ij}\ge0$，$1\le j\le n$。只要 $\sum_{j>a}b_{ij}^2\le B_{ia}$ 在被测位置都成立，就有
+\[
+                 D\ge\sum_{j=1}^n P(b_{\cdot j}).               \tag{L4}
+\]
+逐列按 (L3) 选择因子即可。各段实际误差至多为直接删除前 $a$ 个坐标后的误差。权重可以超过 1，单步弧保证实际段乘积不会超过 1。
+
+一个常用选择是在前 $s$ 个位置对每段都放相同的权重 $b_i$，其余全零。此时只需 $(s-a)b_i^2\le B_{ia}$ 对所有受限 $a<s$ 成立，可得 $D\ge sP(b)$。
+\par\endgroup
+\page{03}{平方根上界}{长观测段的上界}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 一个圈如何限制整圈特征值}
+
+固定一组实现 $V$ 的矩阵。取 $z_j$ 为整圈特征值的模，降序排列至 $n$，不足补零。取 $b_{ij}=\sigma_j(P_i)$，也只取前 $n$ 项。定义 $c_{C,j}=c_C(b_{\cdot j})$。任一圈从顶点 $v$ 出发，其各弧矩阵乘积是 $T_v^{w_C}$，故
+\[
+     \prod_{j\le l} z_j\le\prod_{j\le l} c_{C,j}\quad(1\le l\le n).
+                                                                  \tag{L5}
+\]
+这是对第 $l$ 外幂取算子范数。由奇异值分解，外幂范数为前 $l$ 个奇异值的乘积。由三角化，它不小于前 $l$ 个特征值模的乘积。再用范数次乘性并将单步弧按 1 估计即可。
+
+对数取到零时记为负无穷。对 (L5) 取对数并减去 $lu$，再对所有 $l$ 含零取最大，得
+\[
+   \sum_j(\log z_j-u)_+\le\sum_j(\log c_{C,j}-u)_+ .                \tag{L6}
+\]
+乘以 $q^2 e^{qu}$ 在实轴积分即可比较 $q>0$ 次幂和。若 $p_C>0$，取 $q=1/\alpha_C$，由 Hölder 不等式
+\[
+      \sum_j z_j^q\le\sum_j c_{C,j}^q
+                \le\prod_{i\in C}^{\rm obs} L_i^{2/p_C}.           \tag{L7}
+\]
+这里没有把不同圈的上界逐项取最小，后者一般不成立。
+
+\sect{2\quad 当 $2d\ge k$ 时有 $R\le\sqrt{n/m}$}
+
+若有 $L_i<\sqrt m$，对 $L_i/\sqrt m$ 这一列权重取 (L3) 中最小的圈。该段加补足一圈的单步给出严格小于 1 的值，故最小圈有观测弧。由 (L2) 有 $1\le q\le2$。前 $m$ 个位置取相同权重，结合 (L7)，
+\[
+   \sum_j z_j^q\le m(D/m)^q,\qquad
+   V\le\sum_j z_j\le(n/m)^{1-1/q}D .                             \tag{L8}
+\]
+
+若全部 $L_i\ge\sqrt m$，令 $\tau=\min(n,\min_{i,a}(a+B_{ia}))\ge m$。在前 $\lfloor\tau\rfloor$ 个坐标取所有因子为 1，若有余数 $\eta$，下一坐标全取 $\eta^{1/(2d)}$，余处填零。各段平方尾和恰为 $(\tau-a)_+$。因 $\eta^{k/(2d)}\ge\eta$，有 $D\ge\tau$。若 $\tau=n$ 则结论显然。否则某一段前 $n$ 个奇异值平方和至多为 $\tau$，用该段补单步的圈和 (L5) 得 $V\le\sqrt{n\tau}$。
+\par\endgroup
+\page{04}{逼近最坏比值}{两段在两处重叠时的构造}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 在两端放置互相抵消的缩放}
+
+设 $2d\ge k+2$ 且 $m<n$。旋转编号使从 $d-1$ 出发的特殊段有秩 $m$ 预算。把 $n$ 个坐标分成 $m$ 个尽量等长的非空块，最大块长为 $r=\lceil n/m\rceil$。在每一块中取上移矩阵 $S$，其紧邻主对角线的上方全为 1，其他位置为零。取 $0<\delta<1,\ x>1$，记
+\[
+    s=x/\delta,\qquad t=s^{1-r},\qquad
+    J(y)=(I-yS)^{-1},\qquad U=(1-\delta)J(\delta).
+\]
+每块第 $j$ 个位置放 $s^{j-r}$，编号从 1 开始，组成对角矩阵 $Q$。以下按块并联，未列因子取单位矩阵，矩形时只在共同的 $n$ 维上操作，其余补零。
+\[
+        A_0=Q,\qquad A_{d-1}=tQ^{-1},\qquad A_d=U .              \tag{L9}
+\]
+所有因子都是收缩。对 $U$ 用有限几何级数即知。$P_0$ 只含前两个特殊因子。$P_{d-1}$ 依次含 $tQ^{-1},U$ 及绕回后的 $Q$，因为 $2d-2\ge k$。因此
+\[
+ P_0=tI,\quad P_{d-1}=t(1-\delta)J(x),\qquad
+        V\ge|\operatorname{tr}T_0|=nt(1-\delta).                \tag{L10}
+\]
+最后一式针对下一节选定的预算。前两式均省略了补零部分。
+
+\sect{2\quad 任何对角解的代价}
+
+每块的 $J(x)$ 除第一奇异值以外都不超过 $1/(x-1)$。因为 $I-xS$ 在第一坐标的正交补上把长度至少放大 $x-1$ 倍，再对逆矩阵使用奇异值的极值表述。给 $P_0$ 的总范数上限 $\sqrt n\,t$，给特殊段的秩 $m$ 误差上限 $\sqrt{n-m}\,t(1-\delta)/(x-1)$。其余已指定的平方预算可全部取 $n$。
+
+对角解在特殊段最大的 $m$ 个坐标上，整圈乘积各自不超过 $P_0$ 的对应绝对值。在其余坐标上用特殊段自身。两次柯西不等式给出
+\[
+ D\le t\left(\sqrt{mn}+\frac{(n-m)(1-\delta)}{x-1}\right),\qquad
+ R\ge\frac{n(1-\delta)}{\sqrt{mn}+(n-m)(1-\delta)/(x-1)} .       \tag{L11}
+\]
+令 $\delta\downarrow0,\ x\to\infty$，结合第 03 章得 $\sup R=\sqrt{n/m}$。无需 $m$ 整除 $n$。
+\par\endgroup
+\page{05}{大比值的代价}{为什么极大的比值伴随着极小的迹}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 两条不同的谱约束}
+
+本章要求 $2d\ge k$，所有受限正秩都是同一个 $m<n$。并非每段都要有秩 $m$ 的约束。令 $E_i$ 为该秩的误差上限，未约束时取正无穷。给定
+\[
+           a_i=\min\{L_i/\sqrt n,\ E_i/\sqrt{n-m}\} .
+\]
+对权重 $a_i$ 取最小圈 $C$，置 $s_j=c_{C,j}$，使用的仍是第 03 章的实际谱。由 (L4) 有 $D\ge n c_C(a)$。对每条观测弧，$\sum_{j>m} b_{ij}^2\le n a_i^2$。对 $j>m$ 用 Hölder，不足的指数由常数 1 补齐，得
+\[
+       0\le s_j\le1,\qquad \sum_{j>m}s_j\le n c_C(a)\le D .      \tag{L12}
+\]
+这对单步圈同样成立。由 (L6) 得 $V\le m+D$。若 $R\ge4$，必有 $D<m$，故至少一个 $L_i<\sqrt m$，不然前 $m$ 个坐标全部取 1 就可行。于是 (L8) 给出某个 $1\le q\le2$ 的矩约束。
+
+\sect{2\quad 一条标量不等式}
+
+设 $R\ge4$，记 $L=\log R$，$u=D/(mR)$，$v=u/R<1$。定义 $f(x)=x$ 当 $0\le x\le v$，$f(x)=v(1+\log(x/v))$ 当 $x>v$。对所有 $y\ge0$，
+\[
+        f(uy)/v\ge(1+2L)y-L R^{2-q}y^q .                       \tag{L13}
+\]
+当 $y\ge R$ 时，右边非正。当 $y\le R$ 时，$R^{2-q}y^q\ge y^2$，只需证明用 $y^2$ 替换后的版本。对 $y\le1/R$ 用 $R\ge1+2L$。其后左减右的导数为 $(y-1)(2Ly-1)/y$。极小值只需检查左端与 $y=1$，后者恰为零。
+
+\sect{3\quad 相加得到代价}
+
+把 (L6) 乘 $e^a$ 并对阈值 $a$ 从负无穷积分到 $\log v$，即 $\sum f(z_j)\le\sum f(s_j)$。由 (L12) 后者不超过 $mv(1+\log(1/v))+D$。取 $y_j=z_j/u$，则 $\sum y_j\ge mR^2$，由 (L8) 有 $\sum y_j^q\le m R^q$。代入 (L13)，
+\[
+  mR^2(1+\log R)\le\sum_j f(z_j)/v\le m(1+\log(1/v))+mR^2 .
+\]
+消去同项，利用 $1/v=mR^3/V$，即得
+\[
+              \boxed{\log(m/V)\ge(R^2-3)\log R-1 .}             \tag{L14}
+\]
+\par\endgroup
+\page{06}{渐近最优性}{给定最小信号时的最坏倍率}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 固定最小值的意义}
+
+固定 $2d\ge k+2$ 及正整数 $m$，仍只在秩 $m$ 处给附加限制。允许维度及预算改变，定义
+\[
+    M(B)=\sup\{V/D:\ V/m\ge e^{-B}\},\qquad B>1.
+\]
+这里的信号仅指归一化后每单位受限秩的最优绝对迹 $V/m$。若它不能小于指定值，比值还能有多大？本章证明
+\[
+             \lim_{B\to\infty}\frac{M(B)}{\sqrt{2B/\log B}}=1 . \tag{L15}
+\]
+该极限是数学模型的最坏情形。它没有假定任何观测噪声分布或浮点运算精度。
+
+\sect{2\quad 上界}
+
+固定 $c>1$。在 $R=c\sqrt{2B/\log B}$ 处，$(R^2-3)\log R-1$ 与 $B$ 的比值趋于 $c^2$。当 $B$ 充分大时，这个值大于 $B$，而且左边随 $R$ 递增。由 (L14)，不存在这么大的可行比值。令 $c$ 降到 1，得到上极限至多为 1。
+
+\sect{3\quad 达到同一主项}
+
+取趋于无穷的整数 $r$，在 (L9) 中选
+\[
+       n=mr,\qquad \delta=1/\log r,\qquad x=1+\sqrt r\,\log r .
+\]
+用 (L10) 得
+\[
+   \log(m/V)\le (r-1)\log(x/\delta)-\log(r(1-\delta))
+                 =\big(1/2+o(1)\big) r\log r .
+\]
+另一方面，(L11) 给出
+\[
+     \frac{R}{\sqrt r}\ge
+       \frac{1-1/\log r}{1+(1-1/r)(1-1/\log r)/\log r}
+                       \longrightarrow 1 .
+\]
+固定 $0<c<1$，选择 $r=\lfloor2cB/\log B\rfloor$。上面对 $\log(m/V)$ 的估计至多为 $(c+o(1))B$，因此充分大时有 $V/m\ge e^{-B}$。比值除以 $\sqrt{2B/\log B}$ 后，下极限至少为 $\sqrt c$。令 $c$ 增到 1，得到 (L15)。
+
+同一构造配合 (L14) 表明 $\log(m/V)/(R^2\log R)\to1$。因此 (L14) 的主项系数不能统一提高。低阶项是否最优仍未确定。
+\par\endgroup
+\page{07}{不同起点之间的比较}{从单个观测圈构造一个迹的近似}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 要证明的比较}
+
+仍用实际奇异值 $b_{ij}$ 和 (L5) 前定义的 $c_{C,j}$。设 $\mathcal C$ 是一族两两有公共顶点的简单圈，不需要有全体公共顶点。第 07 至 09 章将证明
+\[
+          |\operatorname{tr}T_0|\le 100 k^4
+              \sum_{j=1}^n \min_{C\in\mathcal C} c_{C,j}.        \tag{L16}
+\]
+这里矩阵只需满足单步收缩。各圈分别给出 (L5) 不能推出 (L16)，还需用到原始因子在公共顶点的衔接。
+
+固定 $t>0$ 和圈 $C$，记 $r$ 为 $c_{C,j}>t$ 的项数。先考虑 $r<n$。每条观测弧可用秩至多 $r$ 的矩阵近似，算子范数误差至多 $b_{i,r+1}$，单步弧用零矩阵近似，误差至多 1。对任一段路径，把其矩阵乘积换为各自余项的乘积。逐项替换可见差的秩至多为路径上观测弧数乘 $r$，余项乘积的范数至多为误差上限的乘积。特别地，从圈内任一顶点 $v$ 走完整个圈有
+\[
+        T_v^{w_C}=H+E,\qquad \operatorname{rank}H\le kr,\qquad
+        \|E\|_{\rm op}\le t^{w_C}.                               \tag{L17}
+\]
+
+\sect{2\quad 使整圈和局部路径同时可控}
+
+对每个顶点定义正定矩阵和相似变换
+\[
+ G_v(t)=\sum_{j=0}^{k-1}t^{-2j}(T_v^j)^*T_v^j,\qquad
+ X_v(t)=G_v(t)^{1/2}T_vG_v(t)^{-1/2}.                           \tag{L18}
+\]
+记 $\|x\|_{v,t}^2=x^*G_v(t)x$。设 $w=w_C\le k$，限制在 $HT_v^{k-w}x=0$ 的子空间。由 (L17)，$\|T_v^k x\|\le t^w\|T_v^{k-w}x\|$。把和式移一位得 $\|T_v x\|_{v,t}^2\le2t^2\|x\|_{v,t}^2$。故 $X_v(t)$ 中奇异值严格大于 $\sqrt2 t$ 的部分秩至多为 $kr$。
+
+任一路径矩阵 $B$ 从 $v$ 写到 $u$，满足 $T_vB=BT_u$。若 $B=H_B+E_B$，则同时要求 $H_BT_u^j x=0$ 对 $0\le j<k$ 成立，余维至多 $k\operatorname{rank}H_B$。在此子空间上 $\|Bx\|_{v,t}\le\|E_B\|_{\rm op}\|x\|_{u,t}$。因此 $G_v^{1/2} B G_u^{-1/2}$ 在同一误差下只需至多 $k\operatorname{rank}H_B$ 的近似秩。
+
+\sect{3\quad 取迹}
+
+记 $F_v(t)$ 为 $X_v(t)$ 中奇异值大于 $\sqrt2t$ 的部分的迹。余项范数至多 $\sqrt2t$。若 $r=n$，则 $\operatorname{rank}T_v\le n$，直接有 $|F_v(t)-\operatorname{tr}T_v|\le\sqrt2nt$。这也处理了矩形矩阵可能有第 $n+1$ 个非零奇异值的情形。
+\par\endgroup
+\page{08}{幂零分块矩阵}{用一个幂零矩阵比较两个起点}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 同圈两点的比较}
+
+固定上一章的 $C,t,r$。对圈上不同顶点 $v,u$，将证明
+\[
+                  |F_v(t)-F_u(t)|\le 8k^3rt .                 \tag{L19}
+\]
+若 $r=n$，由上一章末尾直接得证。否则记 $w=w_C$，取 $X=X_v(t)/t,\ Y=X_u(t)/t$。把圈沿两点分成互补路径，路径矩阵按 (L18) 分别作左右变换。第 07 章给出两个近似，其误差上限的乘积至多为 $t^w$，两个近似的秩之和至多为 $k^2r$。把两误差上限分别增到正数，使乘积等于 $t^w$，再将路径矩阵分别除以对应上限，所得 $B,C'$ 满足
+\[
+     XB=BY,\quad YC'=C'X,\quad BC'=X^w,\quad C'B=Y^w .        \tag{L20}
+\]
+以 $X_0,Y_0$ 记删去奇异值大于 $\sqrt2$ 的部分后所得余项，各删去的秩至多为 $kr$。以 $B_0,C'_0$ 记两条路径删去近似后的余项，范数至多为 1。两起点原迹相同，只需估计 $|\operatorname{tr}X_0-\operatorname{tr}Y_0|$。
+
+\sect{2\quad 多次绕行的情形}
+
+若 $w\ge2$，取 $\omega=e^{2\pi i/w}$，在一个 $X$ 空间及 $w-1$ 个 $Y$ 空间的直和上，令
+\[
+ \begin{gathered}
+  M=\operatorname{diag}(X,\omega Y,\ldots,\omega^{w-1}Y),\qquad N=M+S,\\
+  S_{0,1}=B,\quad S_{j,j+1}=I\ (1\le j\le w-2),\quad S_{w-1,0}=-C' .
+ \end{gathered}                                                   \tag{L21}
+\]
+其余块为零。由 (L20)，$SM=\omega MS$，且 $M^w+S^w=0$。因此 $N^w=0$。确实，$(M+S)^a$ 中 $M^{a-j}S^j$ 的系数满足 $c_{a+1,j}=\omega^j c_{a,j}+c_{a,j-1}$。由递推或代入验证，它在 $0<j\le a,\ j<w$ 时等于 $\prod_{l=0}^{j-1}\frac{1-\omega^{a-l}}{1-\omega^{l+1}}$，取 $a=w$ 时为零。
+
+在 $N$ 中换入四个余项得 $N_0$。有 $\|N_0\|_{\rm op}\le\sqrt2+1$，$\operatorname{rank}(N-N_0)\le wkr+k^2r$。对两者的 $w$ 次幂作差并逐项展开，故 $\operatorname{rank}N_0^w\le2k^3r$。非零特征值总数不超过这个秩，且 $\operatorname{tr}N_0=\operatorname{tr}X_0-\operatorname{tr}Y_0$。乘回 $t$ 即得 (L19)。
+
+\sect{3\quad 只绕一圈}
+
+若 $w=1$，$X_0-B_0C'_0$ 和 $Y_0-C'_0B_0$ 的秩都至多为 $kr+k^2r$，范数都不超过 $\sqrt2+1$。两个余项乘积的迹相同，故 (L19) 也成立。
+\par\endgroup
+\page{09}{逐尺度的迹估计}{跨圈、跨尺度合并迹}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 相邻尺度}
+
+令 $a=1+1/k$，记
+\[
+ d_j=\min_{C\in\mathcal C} c_{C,j},\qquad
+ r(t)=\#\{j:d_j>t\}=\min_{C\in\mathcal C}\#\{j:c_{C,j}>t\}.
+\]
+计数取最小值的原因是每个圈的序列都非增。对每个 $t$ 选实现最小计数的圈 $C_t$，任选其上一个点 $v_t$，置 $F(t)=F_{v_t}(t)$。
+
+圈 $C_t$ 和 $C_{at}$ 有公共顶点 $u$。由 (L18) 有
+\[
+ G_u(at)\le G_u(t)\le a^{2(k-1)}G_u(at) .
+\]
+所以把 $X_u(at)$ 相似变换到 $X_u(t)$ 的坐标时，变换矩阵的条件数至多为 $a^{k-1}<e$。在共同坐标下，两个被截取的高奇异值部分之差，秩至多为 $k(r(t)+r(at))$。这个差也等于两个余项之差取负，范数至多 $\sqrt2 t(1+ea)$。故
+\[
+              |F_u(t)-F_u(at)|\le 18kr(t)t .
+\]
+在两端分别应用 (L19)，利用 $r(at)\le r(t)$，得到
+\[
+              |F(t)-F(at)|\le 50k^3r(t)t .                      \tag{L22}
+\]
+
+\sect{2\quad 把各层相加}
+
+当 $t\ge1$ 时，$r(t)=0$，因此 $F(t)=0$。当 $t$ 趋于零时，所有余项的秩都至多为 $n$，范数不超过 $\sqrt2t$，故 $F(t)$ 趋于共同的整圈迹。取 $t=a^j$ 对整数 $j$ 相加。每个 $d_i>0$ 的贡献满足
+\[
+      \sum_{j:\ a^j<d_i} a^j\le\frac a{a-1}d_i=(k+1)d_i .
+\]
+结合 (L22) 得 (L16)。这个估计不含圈的数目。
+
+\sect{3\quad 哪些圈一定相交}
+
+若两个圈顶点不交，则 $p_C/w_C$ 相同。为证明这一点，把顶点看作整数格点 $(x,y)$ 在 $x+dy\bmod k$ 下的投影。单步向右，观测弧向上，双向无限重复一个圈。在每个整数层 $x+y=l$ 恰有一点。对长度为 $h=p_C+s_C$ 的圈，高度等于 $lp_C/h$ 加一个有界误差。两个斜率若不同，高度差从负无穷变到正无穷或相反。每步变化至多为 1，必在某一层同点。用 $h=kw_C-(d-1)p_C$ 即得结论。
+
+若 $2d\le k+1$ 且 $\alpha_C<1$，则 $h\ge w_C(k-2d+2)+d-1\ge k-d+1>k/2$。因此这种圈与任一圈相交，否则另一圈同样长过半圈，无法不相交。
+\par\endgroup
+\page{10}{同时满足全部预算}{一次分配满足全部秩的预算}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 分开两类观测圈}
+
+设 $2d\le k+1$。记 $v_j=\min_{\alpha_C<1} c_{C,j}$，其中包括单步圈。将 $\alpha_H\ge1$ 的圈称为第二类。若没有第二类圈，由 (L4)、(L16) 即得 $V\le100k^4D$。否则令
+\[
+ Z=\min_{H:\alpha_H\ge1}\sum_{j=1}^n\min(v_j,c_{H,j}),\qquad
+ E_i(l)^2=\sum_{j=l+1}^n b_{ij}^2 .
+\]
+第 09 章表明所有第一类圈加任意一个第二类圈满足 (L16)，故 $V\le100k^4Z$。以下证明 $D\ge Z/4$，从而 $R\le400k^4$。
+
+取最小的正整数 $r\le n$，使某第二类圈 $H$ 满足
+\[
+ B_H(r)=(r+1)^{1-\alpha_H}\prod_{i\in H}^{\rm obs}E_i(r)^{1/w_H}\le Z/2.
+                                                                    \tag{L23}
+\]
+这里 $B_H$ 为辅助函数。$B_H(n)=0$，且 $B_H(0)\ge\sum_j c_{H,j}\ge Z$，由 Hölder 及 $1/\alpha_H\le1$ 可得。记 $S_l=\sum_{j\le l}v_j$，超出 $n$ 补零。则 $S_{r+1}\ge Z/2$。否则 $j>r$ 时 $v_j< Z/(2(r+1))$，对触发 (L23) 的圈取 $\alpha=\alpha_H$，有
+\[
+ \sum_{j>r}\min(v_j,c_{H,j})
+ \le\left(\frac{Z}{2(r+1)}\right)^{1-1/\alpha}
+     \big((r+1)^{\alpha-1}B_H(r)\big)^{1/\alpha}\le Z/2 .
+\]
+这里用 $\min(v,c)\le v^{1-1/\alpha}c^{1/\alpha}$ 以及 Hölder。再加 $S_r<Z/2$ 与定义矛盾。
+
+\sect{2\quad 从后面的坐标转移平方预算}
+
+若 $r\ge3$，取 $l=\lceil(r+1)/2\rceil<r$，则 $S_l\ge Z/4$。前 $l$ 个位置先各分配 $q_j=1/r$，剩余 $1-l/r$ 按 $(v_j-Z/(2r))_+$ 的比例追加，全零时均分。把原 $b_{ij}^2$ 在前 $l$ 个位置增加 $q_j E_i(r-1)^2$，其余位置清零。这只把第 $r$ 项及以后的质量移到更早的位置，故各尾和不增。
+
+第一类圈的值至少为 $v_j$。第二类圈用 (L23) 的最小性，得到至少 $q_j Z(q_j r)^{\alpha_H-1}/2\ge q_j Z/2$。用 (L4) 得
+\[
+ D\ge\min\left(S_l,\ \sum_{j\le l}\min(v_j,Z/(2r))+(1-l/r)Z/2\right)\ge Z/4 .
+\]
+前一步来自按缺口比例补足。末步若 $v_1\ge Z/(2r)$ 用 $l-1\le r/2$，否则直接用 $S_l$。
+
+若 $r=1$，第一位置取 $E_i(0)$，其余清零，使用 $v_1\ge Z/4$。若 $r=2$，前两位置的平方取 $b_{i1}^2+E_i(1)^2/2$ 和 $E_i(1)^2/2$，其余清零。第二类两项均至少为 $Z/4$，第一类分别至少为 $v_1,v_2/2$，又 $v_1+v_2/2\ge S_3/2\ge Z/4$。证毕。
+\par\endgroup
+\page{11}{数值与复核范围}{有限例子与解释边界}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 四维时已经有差距}
+
+取六步看四步，$m=1$，$n=4$，在 (L9) 中取 $\delta=1/4,\ x=9$。此时 $s=36,\ t=36^{-3}$。各步都不放大，直接代入 (L10)、(L11) 得
+\[
+  V\ge3t=1/15552,\qquad D\le(2+9/32)t,\qquad R\ge96/73>1.315 .
+\]
+这个例子只需有理数和平方根，相关矩阵可以直接相乘。这里 $R$ 的下界用一个可行迹除以全部对角解的共同上界，不需要假设构造已是一般最优解。
+
+\sect{2\quad 接近十六倍时的数值规模}
+
+仍取六步看四步，$m=1$。取 $n=256,\ \delta=1/100,\ x=1601$。令 $t=160100^{-255}$。有
+\[
+  \operatorname{tr}T_0=\frac{6336}{25}t,\qquad
+     D\le\frac{517049}{32000}t,\qquad
+     R\ge\frac{8110080}{517049}>15.685 .
+\]
+可行迹严格在 $10^{-1325}$ 与 $10^{-1324}$ 之间。直接计算 $t$ 会在普通双精度中下溢。约去公因子后可以用整数比较比值。这个量级针对上述构造，不能把该可行迹当成 $V$ 的精确值。
+
+\sect{3\quad 单一压缩秩的必要代价}
+
+以下数值来自 (L14)。若比值至少为左列，右列给出 $\log_{10}(m/V)$ 的保守下界，向下截取三位小数。
+\[
+ \begin{array}{r|r}
+ R & \log_{10}(m/V)\\ \hline
+ 4&7.392\\
+ 10&96.565\\
+ 16&304.208\\
+ 100&19993.565
+ \end{array}
+\]
+第 05 章只考虑一个正秩，且 $2d\ge k$。不能把本表直接用于有多个不同正秩的输入。第 03 章和第 10 章的维度界允许同时限制多个正秩。
+
+\sect{4\quad 仍未解决的问题}
+
+短段一侧 $400k^4$ 很可能有改进空间，本稿只区分了能否随维度无界增长。单一秩下的 (L14) 与 (L15) 控制大倍数的代价。多个不同正秩下这个代价的最优阶，以及给定一组真实预算时如何高效计算一般最优值，仍待研究。
+\par\endgroup
+\end{document}

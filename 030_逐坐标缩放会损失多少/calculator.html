@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>两种缩放策略</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142f38;font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1032px;margin:auto;padding:25px 34px 42px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:14px;border-bottom:1px solid #739590;padding:0 0 13px}
+header b{letter-spacing:.08em}header span,p,small,footer,.muted{color:#47646c}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.22;margin:27px 0 9px;letter-spacing:-.04em}
+h2{margin:0 0 8px;font-size:21px}p{margin:0 0 16px}
+a{color:#006157;text-underline-offset:4px}
+section{display:grid;grid-template-columns:36% minmax(0,1fr);background:white;border-top:3px solid #00675e;border-bottom:1px solid #bdd0cb;margin:21px 0}
+article,aside{padding:23px 26px}aside{background:#e7f0ed}article{min-width:0}
+label{font-size:15px;font-weight:600}output{color:#00635b;font:bold 21px/1.5 Consolas,monospace}
+input[type=range]{width:100%;accent-color:#00675e;display:block;margin:8px 0 16px;cursor:pointer}
+button{cursor:pointer;background:white;border:1px solid #88a8a6;font:inherit;font-size:.9rem;min-height:34px;border-radius:5px;color:inherit;padding:3px 8px}
+button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+button:hover{border-color:#00675e;box-shadow:inset 0 0 0 1px #00675e}
+nav{display:flex;gap:6px;margin-top:-4px;margin-bottom:19px}nav button{flex:1}
+:focus-visible{outline:3px solid #a85428;outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.65}.result{font:600 clamp(23px,6.2vw,44px)/1.08 Consolas,monospace;color:#00675e;letter-spacing:-.04em;margin:6px 0 12px}
+.hint{background:#fff3dc;padding:10px 13px;font-size:14px;color:#744022}
+.kpi{display:flex;gap:12px 25px;flex-wrap:wrap;margin-bottom:11px}.kpi b{font:600 18px/1.55 Consolas,monospace}
+svg{display:block;width:100%;overflow:visible;font:14px Consolas,sans-serif;color:#46636a}
+details{border-top:1px solid #abc5c1;margin:14px 0 4px;padding-top:13px}
+summary{cursor:pointer;font-weight:bold;color:#005850}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;text-align:right;font:15px/1.5 Consolas,monospace}
+th,td{padding:7px 10px;border-bottom:1px solid #ccdad8}th:first-child,td:first-child{text-align:left}th{font:600 14px/1.6 "Microsoft YaHei",sans-serif}tr.special{background:#fff2d9}
+#second{margin-top:29px;padding-top:21px;border-top:2px solid #10333c}
+#second b{color:#006157}#bounds{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:end}
+select{display:block;font:inherit;color:inherit;min-width:96px;margin-top:5px;padding:6px 10px;background:white;border-radius:4px;border:1px solid #94aaa8}
+#ratio{font-size:28px;color:#006157;margin-left:8px}
+footer{margin-top:21px;padding-top:17px;border-top:1px solid #739590;font-size:13px;flex-wrap:wrap}
+@media(max-width:730px){main{padding:17px 15px 26px}section{display:block}article,aside{padding:17px}header{font-size:12px}th,td{padding:7px 4px;font-size:13px}#ratio{margin-left:0}svg{font-size:17px}h1{margin:21px 0 9px}}
+#trace{white-space:nowrap}#gamma{margin-top:20px}#gamma input{display:block;width:min(100%,540px)}.g{color:#00675e;font-weight:bold}#trace sup{font-size:12px}#extra{margin-bottom:16px}#math{padding:11px 0}#result{font-size:1.11rem}
+@media(max-width:890px){section{display:block}} @media(max-width:400px){header span{font-size:11px}nav button{padding:5px 1px}}
+section{grid-template-columns:40% minmax(0,1fr)}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 0}nav button{padding:8px 3px;font-weight:bold}
+#controls{display:flex;gap:16px;margin:0 0 20px}#controls label{flex:1}select{width:100%}
+#status{font-size:21px;margin:0 0 8px;font-weight:700;color:#005f53}
+#beta{font:italic 600 44px Georgia;color:#103943;line-height:1.2;margin:0 0 14px}
+#paths{margin:10px 0 0}#paths button{font:600 15px/1.5 Consolas,monospace;text-align:left;border:0;border-left:5px solid;width:100%;display:block;border-radius:0;margin:6px 0;padding:4px 12px;background:#f5f7f4;overflow-wrap:anywhere}
+#paths button[aria-pressed=true]{background:#e0ece7;box-shadow:inset 0 0 0 1px #4e8070}
+#paths button:hover{background:#e7f0ed}
+#ring{max-width:425px;margin:auto;min-width:0}svg{font:600 15px Arial,sans-serif}article{padding:16px 28px 22px}
+#facts{line-height:1.8;letter-spacing:.02em}#lower{font-weight:700;font-size:21px;color:#005e59}
+#detail{border-top:1px solid #89aea2;padding-top:12px}
+#scales{display:flex;gap:30px;flex-wrap:wrap;margin:12px 0 14px}
+#scales b{font:600 21px/1.55 Georgia;color:#063f45;overflow-wrap:anywhere}
+#explain{margin-top:16px}
+@media(max-width:640px){nav{grid-template-columns:repeat(2,1fr)}#scales{gap:12px 24px}#paths button{font-size:13px}article,aside{padding:14px}#beta{font-size:36px}}
+#pieces{margin:8px 0 14px;display:flex;align-items:center;gap:3px}#pieces i{font:600 15px/2.5 Consolas,monospace;text-align:center;color:white;overflow:hidden}#pieces i:first-child{background:#00675e}#pieces i:nth-child(2){background:#427e92}#pieces i:nth-child(3){background:#af5025}
+#gain{font:600 42px/1.4 Georgia;color:#014e47}.links{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 17px}.links button{font-size:14px}
+#barLabels{display:flex;justify-content:space-between;text-align:center;font-size:14px}#barLabels b{display:block;font:600 22px/1.6 Georgia;color:#103943}
+#plot{margin:9px 0}#plot svg{font:14px Arial,'Microsoft YaHei',sans-serif}#pairfields{font-size:16px}.large{font:600 25px/1.6 Consolas,monospace;color:#00675e}#controls2{margin-top:13px}.labels{font:16px/1.6 Consolas,monospace}
+@media(max-width:570px){#barLabels b{font-size:19px}#pairfields{font-size:14px}.large{font-size:20px}#plot svg{font-size:16px}}
+</style></head><body><main>
+<header><b>矩阵分析　/　交互实验</b><span>本地研究稿　·　2026.12.30</span></header>
+<h1>两条轴，三次缩放</h1>
+<p>两条轴各需要分到 1 份缩放量。如果三份都是 2/3，哪两份相加都会超过 1。允许改变方向，就能把其中一份分配到两条轴上。下图计算这种灵活性能带来多大差距。</p>
+<section><aside>
+<div class="line"><label for="L">缩放强度 L</label><output id="lx"></output></div>
+<input id="L" type="range" min="0.02" max="5" step="0.01" value="0.15">
+<div class="line"><label for="w">第三份所占的比例</label><output id="wx"></output></div>
+<input type="range" id="w" min="0" max="1" step="any" value="1">
+<div class="links"><button id="zero">恰好平分</button><button id="equal">三份相同</button><button id="peak">最大差距</button></div>
+<small>一般矩阵的最优值高出</small><div id="gain" aria-live="polite"></div>
+<p id="answer"></p>
+<div class="hint">强度越大，整圈的信号越弱。相对差距大时，两个最优值本身可能都很小。</div>
+</aside><article>
+<h2>三次各占多少份</h2><div id="pieces"></div>
+<small id="legend"></small>
+<div id="plot"></div>
+<div id="barLabels"><div>一般矩阵<b id="V"></b></div><div>逐坐标缩放<b id="D"></b></div><div>绝对差值<b id="gap"></b></div></div>
+</article></section>
+<small>对应主稿第 13 至 19 节。总份数为 2，和为 1 的一组恰好满足单个坐标的需要。这里的份数用缩放倍数的负对数计量。第三份为零时按连续边界计算，零步长等同于不缩小。曲线只绘制第 18 节的三步权重族。</small>
+<h2 id="second">只限制两个乘积，结果怎样？</h2>
+<p>下面是另一个问题。两个二阶矩阵分别按 AB 和 BA 相乘。已知 AB 的平方范数上限和 BA 的最小奇异值上限，求迹的绝对值最多有多大。切换前稿里的四组输入，可以看到原构造还能改进多少。</p>
+<nav id="nav" aria-label="四组输入"><button>第一例</button><button>第二例</button><button>第三例</button><button>第四例</button></nav>
+<section id="controls2"><aside><div id="pairfields"></div></aside><article><div id="pairout"></div></article></section>
+<small>来自第 09 至 11 节。交互数值经过舍入，严格有理数区间随复核包附上。两组实验均比较数学模型中的最优值，尚未测量设备性能或实际压缩率。</small>
+<footer><b>本地研究稿 · 未经独立评审</b><a href="exact.pdf">20 页中文稿 ↗</a><a href="proofs.html">分节阅读 ↗</a></footer></main>
+<script>
+"use strict";
+function one(L,w){
+ const q=Math.exp(-L),a=w*L,c=Math.max(.5,1-2*w);
+ const hi=.5*Math.log1p(-Math.expm1(-2*c*L));
+ function evalx(x){
+  const t=Math.expm1(2*x),S=-.5*Math.log1p(-t);
+  const theta=x>2*a?-.5*Math.log1p(Math.expm1(4*a)-t):0;
+  const Y=(L+S+theta)/3, y=Math.max(S,Y);
+  const derivative=(Math.exp(2*(x+S))+(x>=2*a?Math.exp(2*(x+theta)):0))/3;
+  return {stop:Y<=S||derivative>=Math.exp(x+y),val:Math.exp(x)+Math.exp(-y),S,y}
+ }
+ let l=0,r=hi;
+ for(let i=0;i<56;i++){const m=(l+r)/2;if(evalx(m).stop)r=m;else l=m}
+ const x=(l+r)/2,same=evalx(x).val,mix=1+Math.exp(-a/3),V=2*q,D=q*Math.max(same,mix);
+ return {V,D,w,x,mix,same,loss:Math.max(0,V/D-1)}
+}
+function worst(L){
+ let left=0,right=1/3;
+ for(let j=0;j<48;j++){const mid=(left+right)/2, v=one(L,mid); if(v.mix>v.same)left=mid;else right=mid}
+ return one(L,(left+right)/2)
+}
+const rows=[[36963/125000,37/160,37/50],[2601/62500,136/3125,34/125],[14357537/2690010000,3676/529515,919/9225],[2873/30720000,13/55296,13/960]];
+function bestPair(H,e){
+ const D=Math.sqrt(H-e*e)+e;
+ let left=e*(D-e),right=Math.min(e,H/2);
+ function value(p){
+  const X=H-2*p,Z=1+p*p-H,J=e*e-p*p,Y=p*(1-e*e)*J*Z;
+  const a=(1+p)*(p-e*e);
+  const b=((1-p)*(1+2*p-e*e)+2*a)*X-(1-p)*a;
+  const g=(1-p)*(1-e*e)*(J*Z+2*p*p*(J-Z))+4*Y;
+  const active=(p-e*e)**2*(H+2*p)>e*e*(1+p)**2*X;
+  return {up:!active||b*Math.sqrt(Y)+g*Math.sqrt(X)>0,
+    V:active?(a*Math.sqrt(X)+2*Math.sqrt(Y))/(e*(1-p)**2):Math.sqrt(H+2*p)}
+ }
+ for(let i=0;i<55;i++){let m=(left+right)/2;if(value(m).up)left=m;else right=m}
+ const p=(left+right)/2,V=value(p).V;
+ return {V,D,p,loss:V/D-1}
+}
+
+// UI
+const $=id=>document.getElementById(id);
+const percent=x=>(100*x).toFixed(4)+'%';
+function view(){
+ const L=+$('L').value,w=+$('w').value/3,t=one(L,w),p=worst(L);
+ $('lx').textContent=L.toFixed(2);$('wx').textContent=(100*w).toFixed(2)+'%';
+ $('gain').textContent=percent(t.loss);
+ $('answer').textContent=w===0?'现在两条轴各分到 1 份，逐坐标缩放也能达到相同的值。':Math.abs(t.loss-p.loss)<1e-9?'已达到这个强度下的最大相对差距。可能有多种分法同时达到。':'保持这个强度，调节第三份的大小，差距最高能到 '+percent(p.loss)+'。';
+ const weights=[1-w,1-w,2*w];$('pieces').innerHTML=weights.map(x=>'<i style="width:'+x*50+'%">'+(x>.26?x.toFixed(3):'')+'</i>').join('');
+ $('legend').textContent=weights.map(x=>x.toFixed(4)).join('  +  ')+'  ≈  2 份。离平均分配最近的两组各有 '+(1-w).toFixed(4)+' 和 '+(1+w).toFixed(4)+' 份。';
+ const x=w=>70+1224*w,y=g=>191-141*g/p.loss;
+ let svg='<svg viewBox="0 0 504 244" role="img" aria-label="相对差距随第三份比例变化，当前差距'+percent(t.loss)+'"><text x="70" y="20" fill="#46636a">高出比例</text>';
+ for(let a of [0,.5,1]){
+   const z=y(a*p.loss);
+   svg+='<path stroke="#c4d7d4" d="M70 '+z+' H478"/><text fill="#46636a" text-anchor="end" x="62" y="'+(z+4)+'">'+(100*a*p.loss).toFixed(p.loss<.001?3:2)+'%</text>';
+ }
+ const coords=Array.from({length:151},(_,i)=>{let z=i/450;return x(z)+' '+y(one(L,z).loss)}).join(' L');
+ svg+='<path d="M'+coords+'" fill="none" stroke="#00675e" stroke-width="3"/><text x="70" y="216">0%</text><text x="478" text-anchor="end" y="216">33.33%</text><text x="274" y="236" text-anchor="middle">第三份的比例</text>';
+ svg+='<circle cx="'+x(p.w)+'" cy="50" r="6" stroke="#00675e" stroke-width="2" fill="white"/><path d="M'+x(w)+' 191 V'+y(t.loss)+'" stroke="#af5025" stroke-dasharray="4 3"/><circle cx="'+x(w)+'" cy="'+y(t.loss)+'" r="5" fill="#af5025"/><text x="479" y="20" text-anchor="end" fill="#af5025">●  当前　<tspan fill="#00675e">○  最高</tspan></text></svg>';
+ $('plot').innerHTML=svg;
+ for(let [id,val] of [['V',t.V],['D',t.D],['gap',t.V-t.D]])$(id).textContent=val.toFixed(7);
+}
+function pair(i){
+ const [h,e,t]=rows[i],z=bestPair(h,e);
+ $('pairfields').innerHTML='<small>AB 平方范数上限</small><div class="large">'+h.toFixed(9)+'</div><small>BA 最小奇异值上限</small><div class="large">'+e.toFixed(9)+'</div>';
+ $('pairout').innerHTML='<table><tr><th>方法</th><th>绝对迹</th></tr>'+[['逐坐标最优',z.D],['原构造',t],['一般矩阵最优',z.V]].map(([name,v])=>'<tr><td>'+name+'</td><td>'+v.toFixed(9)+'</td></tr>').join('')+'</table><b>一般矩阵比逐坐标最优值高 '+percent(z.loss)+'。</b> 比原构造提高 '+percent(z.V/t-1)+'。';
+ [...$('nav').children].forEach((el,j)=>el.setAttribute('aria-pressed',i===j?'true':'false'))
+}
+$('equal').onclick=()=>{$('w').value=1;view()};$('zero').onclick=()=>{$('w').value=0;view()};$('peak').onclick=()=>{$('w').value=3*worst(+$('L').value).w;view()};
+$('L').oninput=$('w').oninput=view;
+[...$('nav').children].forEach((el,j)=>el.onclick=()=>pair(j));view();pair(0);
+</script></body></html>

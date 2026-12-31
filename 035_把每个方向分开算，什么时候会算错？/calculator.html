@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>为什么到不了 2？ · 环形矩阵实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142f38;font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1032px;margin:auto;padding:25px 34px 42px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:14px;border-bottom:1px solid #739590;padding:0 0 13px}
+header b{letter-spacing:.08em}header span,p,small,footer,.muted{color:#47646c}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.22;margin:27px 0 9px;letter-spacing:-.04em}
+h2{margin:0 0 8px;font-size:21px}p{margin:0 0 16px}
+a{color:#006157;text-underline-offset:4px}
+section{display:grid;grid-template-columns:36% minmax(0,1fr);background:white;border-top:3px solid #00675e;border-bottom:1px solid #bdd0cb;margin:21px 0}
+article,aside{padding:23px 26px}aside{background:#e7f0ed}article{min-width:0}
+label{font-size:15px;font-weight:600}output{color:#00635b;font:bold 21px/1.5 Consolas,monospace}
+input[type=range]{width:100%;accent-color:#00675e;display:block;margin:8px 0 16px;cursor:pointer}
+button{cursor:pointer;background:white;border:1px solid #88a8a6;font:inherit;font-size:.9rem;min-height:34px;border-radius:5px;color:inherit;padding:3px 8px}
+button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+button:hover{border-color:#00675e;box-shadow:inset 0 0 0 1px #00675e}
+nav{display:flex;gap:6px;margin-top:-4px;margin-bottom:19px}nav button{flex:1}
+:focus-visible{outline:3px solid #a85428;outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.65}.result{font:600 clamp(23px,6.2vw,44px)/1.08 Consolas,monospace;color:#00675e;letter-spacing:-.04em;margin:6px 0 12px}
+.hint{background:#fff3dc;padding:10px 13px;font-size:14px;color:#744022}
+.kpi{display:flex;gap:12px 25px;flex-wrap:wrap;margin-bottom:11px}.kpi b{font:600 18px/1.55 Consolas,monospace}
+svg{display:block;width:100%;overflow:visible;font:14px Consolas,sans-serif;color:#46636a}
+details{border-top:1px solid #abc5c1;margin:14px 0 4px;padding-top:13px}
+summary{cursor:pointer;font-weight:bold;color:#005850}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;text-align:right;font:15px/1.5 Consolas,monospace}
+th,td{padding:7px 10px;border-bottom:1px solid #ccdad8}th:first-child,td:first-child{text-align:left}th{font:600 14px/1.6 "Microsoft YaHei",sans-serif}tr.special{background:#fff2d9}
+#second{margin-top:29px;padding-top:21px;border-top:2px solid #10333c}
+#second b{color:#006157}#bounds{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:end}
+select{display:block;font:inherit;color:inherit;min-width:96px;margin-top:5px;padding:6px 10px;background:white;border-radius:4px;border:1px solid #94aaa8}
+#ratio{font-size:28px;color:#006157;margin-left:8px}
+footer{margin-top:21px;padding-top:17px;border-top:1px solid #739590;font-size:13px;flex-wrap:wrap}
+@media(max-width:730px){main{padding:17px 15px 26px}section{display:block}article,aside{padding:17px}header{font-size:12px}th,td{padding:7px 4px;font-size:13px}#ratio{margin-left:0}svg{font-size:17px}h1{margin:21px 0 9px}}
+</style></head><body><main>
+<header><b>矩阵分析　/　交互实验</b><span>本地研究稿　·　2026.12.30</span></header>
+<h1>为什么能接近 2，却到不了 2？</h1>
+<p>把 <strong id="count">6</strong> 个二维变换连成环。每次只看连续 <strong id="len">4</strong> 步，从每个位置都看一次。我们关心走完一圈后，乘积矩阵两个对角数之和的绝对值，也就是绝对迹。</p>
+<section><aside>
+<div class="line"><label for="k">环长　k</label><output id="ok" for="k"></output></div><input id="k" type="range" min="6" max="30" step="2" value="6">
+<div class="line"><label for="H">单步放大上限　H</label><output id="oh" for="H"></output></div><input id="H" type="range" min="3" max="20" step=".1" value="3">
+<nav aria-label="单步上限预设"><button>3</button><button>5</button><button>10</button><button>20</button></nav>
+<div class="line"><label for="b">特殊段上限　b</label><output id="ob" for="b"></output></div><input id="b" type="range" min="1.05" max="2" step=".05" value="2">
+<small>从位置 1 开始的那一段，两个奇异值最多为 <b id="lim"></b>。其他段都不能把任何向量拉长。位置从 0 开始编号。</small>
+</aside><article aria-live="polite">
+<small>允许各方向混合时的最大绝对迹</small><div class="result" id="best"></div>
+<div class="kpi"><div><small>距 2 还差</small><b id="diff"></b></div><div><small>只用对角矩阵的最大值</small><b id="diag"></b></div></div>
+<svg viewBox="0 0 480 162" role="img" aria-label="横轴是单步上限，纵轴是距 2 的差值，按十倍分档。圆点代表当前设置。" id="plot"></svg>
+<div class="hint">纵轴每格相差十倍。上限 H 越大，差距越小。H 足够大时，每翻一倍，差距约缩到原来的 1/16。</div>
+</article></section>
+<h2>把矩阵乘回去，能对上吗？</h2>
+<p id="audit"></p>
+<details><summary>逐段查看奇异值和单步放大倍数</summary>
+<table><thead><tr><th>起点</th><th>第一奇异值</th><th>第二奇异值</th><th>单步放大</th></tr></thead><tbody id="rows"></tbody></table>
+<small>浅黄色为特殊段。表格用具体的二阶矩阵逐步相乘，再计算奇异值。显示至小数点后六位。</small></details>
+<div id="second"><h2>另一组条件下，简化计算会低估多少？</h2>
+<p>这里固定六步看四步，取消单步限制和逐项奇异值限制。每段限制总平方范数，至少一段还限制压缩到指定秩后的平方误差。改变各段预算，比较一般矩阵和对角矩阵的最优值。</p>
+<div id="bounds">
+<label>最小维度 n<select id="n"><option>16</option><option>64</option><option selected>256</option><option>4096</option></select></label>
+<label>最小受限正秩 m<select id="m"><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></label>
+<div>最坏比值的上确界<output id="ratio" for="n m"></output></div>
+</div><small>比值可以任意接近 (n/m) 的四次方根。n = 256、m = 1 时，论文给出的例子超过 3.998 倍，但有元素高达 10²⁰⁴⁰。一般输入的损失未必这么大。</small></div>
+<footer><span>
+</main><script>
+'use strict'
+const eye=[1,0,0,1]
+function mul([a,b,c,d],[e,f,g,h]){return [a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h]}
+function inv([a,b,c,d]){return [d,-b,-c,a].map(x=>x/(a*d-b*c))}
+function sv([a,b,c,d]){
+ const s=(Math.hypot(a+d,b-c)+Math.hypot(a-d,b+c))/2
+ return [s,s?Math.abs(a*d-b*c)/s:0]
+}
+function formula(k,H,b){
+ const w=k/2-1,t=Math.asin((b-1/b)/(H*H-1/(H*H)))/w
+ return {t,gap:4*Math.sin(t/2)**2,top:2*Math.cos(t),diag:1+b**(-1/w)}
+}
+function example(k,H,b){
+ const data=formula(k,H,b),G=[],D=[1/H,0,0,H],rot=t=>[Math.cos(t),-Math.sin(t),Math.sin(t),Math.cos(t)]
+ for(let j=0;j<k/2;j++){G.push(eye,mul(rot(j*data.t),D))}
+ G.push(rot(data.t))
+ const A=G.slice(0,k).map((M,i)=>mul(inv(M),G[i+1]))
+ const U=A.reduce(mul,eye),rows=A.map((M,i)=>{
+  let P=eye
+  for(let j=0;j<k-2;j++)P=mul(P,A[(i+j)%k])
+  return [...sv(P),sv(M)[0]]
+ })
+ return {...data,A,rows,actual:Math.abs(U[0]+U[3])}
+}
+function ratio(n,m){return Math.sqrt(Math.sqrt(n/m))}
+const elem=id=>document.getElementById(id),num=id=>Number(elem(id).value),put=(id,x)=>elem(id).textContent=x
+function draw(k,H,b,f){
+ const l=Math.ceil(Math.log10(formula(k,3,b).gap)),r=Math.floor(Math.log10(formula(k,20,b).gap))
+ const x=h=>66+391*(h-3)/17,y=g=>10+116*(l-Math.log10(g))/(l-r)
+ let html='<title>距 2 的差值随单步上限 H 的变化</title>'
+ for(let n=l;n>=r;n--)html+='<path d="M66 '+y(10**n)+'h391" stroke="#dce5e1"/><text fill="#47646c" x="57" y="'+(4+y(10**n))+'" text-anchor="end">1e'+n+'</text>'
+ for(let h of [3,5,10,15,20])html+='<text x="'+x(h)+'" y="147" text-anchor="middle" fill="#47646c">'+h+'</text>'
+ let pts=[]
+ for(let i=0;i<=170;i++){let h=3+i/10;pts.push(x(h)+','+y(formula(k,h,b).gap))}
+ elem('plot').innerHTML=html+'<text x="470" y="147" fill="#47646c">H</text><polyline points="'+pts.join(' ')+'" fill="none" stroke="#00675e" stroke-width="2.8"/><path d="M'+x(H)+' '+y(f.gap)+'V126" stroke="#ad4716" stroke-dasharray="3 3"/><circle cx="'+x(H)+'" cy="'+y(f.gap)+'" r="5" stroke="#fff" stroke-width="1.5" fill="#ad4716"/>'
+}
+function update(){
+ const k=num('k'),H=num('H'),b=num('b'),f=example(k,H,b)
+ put('count',k);put('len',k-2);put('ok',k);put('oh',H.toFixed(1));put('ob',b.toFixed(2))
+ put('lim',b.toFixed(2)+' 和 1 / '+b.toFixed(2));put('best',f.top.toFixed(11));put('diff',f.gap.toFixed(11));put('diag',f.diag.toFixed(8))
+ for(const btn of document.querySelectorAll('button'))btn.setAttribute('aria-pressed',Number(btn.textContent)===H)
+ draw(k,H,b,f)
+ const err=Math.max(Math.abs(f.actual-f.top),...f.rows.map(([p,q,s],i)=>Math.max(0,p-(i===1?b:1),q-(i===1?1/b:1),s-H)))
+ put('audit','实际相乘得到 '+f.actual.toFixed(11)+'。'+(err<1e-9?'公式和实算之差、各段和单步的超限量均小于十亿分之一。':'本次计算出现数值偏差，请核查。'))
+ elem('rows').innerHTML=f.rows.map((r,i)=>'<tr'+(i===1?' class="special"':'')+'><td>'+i+'</td>'+r.map(x=>'<td>'+x.toFixed(6)+'</td>').join('')+'</tr>').join('')
+ put('ratio',parseFloat(ratio(num('n'),num('m')).toFixed(5))+' 倍')
+}
+for(const item of document.querySelectorAll('input,select'))item.addEventListener('input',update)
+for(const btn of document.querySelectorAll('button'))btn.addEventListener('click',()=>{elem('H').value=btn.textContent;update()})
+update()
+</script></body></html>

@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "complex": 336,
+    "cuts": 6180,
+    "pairs": 210,
+    "real": 336,
+    "single": 210,
+    "unpaired": 572
+  },
+  "max_absolute_or_excess": {
+    "S1": 8.318484789882064e-13,
+    "S2": 8.348877145181177e-13,
+    "S3": 8.317790900491673e-13,
+    "S3_transfer": 2.4886063628585052e-27,
+    "W": 7.349676423018536e-14,
+    "block_trace": 3.552713678800501e-15,
+    "contractions": 4.440892098500626e-16,
+    "cut_pairing": 8.43769498715119e-15,
+    "flat": 5.662181670430558e-16,
+    "pairing": 4.463096558993129e-14,
+    "real_equality": 8.318484789882064e-13,
+    "single_equality": 8.348877145181177e-13
+  },
+  "scope": "Random contractions and constructive sharpness. No numerical test establishes the inequalities for all inputs.",
+  "seed": 30261230,
+  "status": "pass",
+  "tolerance": 1e-08
+}

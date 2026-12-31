@@ -1,0 +1,20 @@
+{
+  "name": "cyclic-transition-local.zip",
+  "sha256": "a464a587c96560d5bdbf4adc89776130b517bcf15c206ddc3f7b76b38d9b48df",
+  "results": {
+    "files": 36,
+    "checks": [
+      "short_test",
+      "rational_test",
+      "layer_test",
+      "atom_test",
+      "quartic_test"
+    ],
+    "equations": 612,
+    "exact_factor": "9/8",
+    "tail_checks": 80280,
+    "finite_positions": 512,
+    "quartic_rotations": 5700,
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

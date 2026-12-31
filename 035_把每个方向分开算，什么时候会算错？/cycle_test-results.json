@@ -1,0 +1,53 @@
+{
+  "counts": {
+    "comparisons": 30432,
+    "constructed_orbits": 960,
+    "constructions": 504,
+    "envelopes_requiring_multiple_orbits": 238,
+    "exact_rational_cycles": 6,
+    "exact_rational_segments": 36,
+    "horn_calls": 2736,
+    "horn_endpoint_steps": 864,
+    "horn_interior_steps": 912,
+    "independent_random_cycles": 480,
+    "rank_cut_by_caps": 120,
+    "rectangular": 264,
+    "segments_recomputed": 2835,
+    "simple_target_exact": 456,
+    "tied_target_deflated": 24,
+    "unequal_windings": 126,
+    "winding_1": 420,
+    "winding_2": 360,
+    "winding_3": 180,
+    "zero_rank": 24
+  },
+  "diagnostics": {
+    "largest_gauge_condition": 246.61666240715516,
+    "largest_intentional_trace_deflation": 0.11609421446104107
+  },
+  "max_absolute_or_excess": {
+    "decreasing_trace_gap": 0.0,
+    "envelope_descending": 0.0,
+    "full_cycle_similarity": 6.811779494839106e-15,
+    "horn_bracket": 8.881784197001252e-16,
+    "horn_determinant": 1.3322676295501878e-15,
+    "horn_diagonal": 0.0,
+    "horn_lower_triangle": 0.0,
+    "horn_prefix": 2.6645352591003757e-15,
+    "horn_singulars": 1.1102230246251565e-15,
+    "independent_trace_bound": 8.881784197001252e-16,
+    "jordan_tail_singulars": 0.0,
+    "last_coordinate_shrink": 8.881784197001252e-16,
+    "left_eigenbasis": 2.220446049250313e-16,
+    "orbit_closure": 5.08621254509782e-15,
+    "orbit_factorization": 3.0444178793828263e-15,
+    "segment_assigned_singulars": 9.769962616701378e-15,
+    "segment_caps": 7.105427357601002e-15,
+    "segment_reconstruction": 1.0373792540234441e-14,
+    "trace_supremum": 1.7763568394002505e-15,
+    "trace_target": 2.220446049250313e-15
+  },
+  "seed": 30123039,
+  "status": "pass",
+  "tolerance": 1e-08
+}

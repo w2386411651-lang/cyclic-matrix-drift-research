@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "at_tail_boundary": 786,
+    "complex": 36,
+    "matched_spaces": 432,
+    "negative": 24,
+    "pairs": 72,
+    "partial_tail_shifts": 786,
+    "positive": 24,
+    "product_cases": 6654,
+    "real": 36,
+    "rectangular": 48,
+    "shifts": 1218,
+    "skew": 24,
+    "square": 24,
+    "tail_values": 5280
+  },
+  "max_absolute_or_excess": {
+    "B_compression": 5.551115123125783e-16,
+    "CXQ": 1.5551462814335258e-11,
+    "XY_flag": 7.183334948901602e-16,
+    "X_flag": 8.127967304925961e-16,
+    "YX_flag": 7.058368660038204e-16,
+    "Y_flag": 7.67310640932026e-16,
+    "bottom_m_A": 0.0,
+    "cancelled_m_product": 0.0,
+    "contraction": 6.661338147750939e-16,
+    "h_product": 0.0,
+    "matched_A": 1.2174496858020254e-15,
+    "matched_B": 1.2802194512651024e-15,
+    "ordered_moduli": 1.3877787807814457e-17,
+    "resolvent_tail": 0.0,
+    "subspace_lower": 0.0,
+    "subspace_upper": 0.0,
+    "top_h_C": 0.0
+  },
+  "seed": 312301,
+  "status": "pass",
+  "tolerance": 1e-08
+}

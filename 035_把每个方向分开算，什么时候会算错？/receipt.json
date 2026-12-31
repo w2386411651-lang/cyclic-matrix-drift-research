@@ -1,0 +1,20 @@
+{
+  "name": "cyclic-matrix-local.zip",
+  "sha256": "10d24096a7f877ca3b81f70e90e348ad4b80d58cd7ef3c8d181b90132a822a8d",
+  "results": {
+    "files": 29,
+    "checks": [
+      "cycle_test",
+      "gap_test",
+      "finite_test",
+      "paired_test",
+      "six_test"
+    ],
+    "equations": 740,
+    "constructed_cycles": 504,
+    "exact_segments": 38,
+    "interactive_settings": 312,
+    "interactive_windows": 5616,
+    "scope": "Finite checks only. No formal proof, independent review or priority claim."
+  }
+}

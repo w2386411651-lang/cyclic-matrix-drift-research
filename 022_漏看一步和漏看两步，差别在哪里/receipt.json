@@ -1,0 +1,20 @@
+{
+  "name": "cyclic-width-local.zip",
+  "sha256": "278b9ea51c2c8cffd488e12ea8334be10a573ba297bc134c6cea598f8fb96889",
+  "results": {
+    "files": 40,
+    "checks": [
+      "exact_test",
+      "branch_test",
+      "list_test",
+      "lift_test"
+    ],
+    "equations": 614,
+    "rational_cases": 7,
+    "lp_branches": 972,
+    "random_tables": 500,
+    "large_table": 8338817978,
+    "matrix_windows": 204,
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

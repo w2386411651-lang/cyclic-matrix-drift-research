@@ -1,0 +1,30 @@
+{
+  "name": "cyclic-unrestricted-local.zip",
+  "sha256": "606f87067b388d136ad7e2c981f9ea119a139cdd7c4679cb76886b2e12ee9fc0",
+  "results": {
+    "files": 36,
+    "checks": [
+      "bounds",
+      "threshold",
+      "examples"
+    ],
+    "equations": 861,
+    "accepted": 728,
+    "outside": 60,
+    "X3": [
+      "13.52622857585125",
+      "13.52622857585129"
+    ],
+    "percent": [
+      [
+        "0.0010829054",
+        "0.0010829055"
+      ],
+      [
+        "0.4533528477",
+        "0.4533528478"
+      ]
+    ],
+    "scope": "Interval arithmetic and document checks only. The proof requires independent review."
+  }
+}

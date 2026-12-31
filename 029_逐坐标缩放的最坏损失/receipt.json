@@ -1,0 +1,19 @@
+{
+  "name": "cyclic-coefficient-local.zip",
+  "sha256": "4b11e3f0331a3661e0f63bb0570d491e213ba50c281d0952c3d076ae863f7261",
+  "results": {
+    "files": 34,
+    "checks": [
+      "cut_test",
+      "lower_test",
+      "matrix_test",
+      "scale_test",
+      "witness_test",
+      "demo_test"
+    ],
+    "equations": 458,
+    "tail_checks": 478800,
+    "example_witnesses": 9088,
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

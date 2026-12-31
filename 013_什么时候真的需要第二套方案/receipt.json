@@ -1,0 +1,29 @@
+{
+  "name": "cyclic-merge-local.zip",
+  "sha256": "416152aeebb0d467dbf126e49b169abecd2ae62bc0b11238098463df5248e1de",
+  "results": {
+    "files": 38,
+    "checks": [
+      "critical",
+      "witness",
+      "splitcheck",
+      "two",
+      "fourmid",
+      "growth"
+    ],
+    "boxes": 411575,
+    "partitions": 4836,
+    "first_failures": [
+      9,
+      11,
+      21,
+      39,
+      71,
+      128,
+      411
+    ],
+    "thresholds": 16,
+    "upper_checks": 36,
+    "scope": "Computational checks only. Analytical arguments need independent review."
+  }
+}

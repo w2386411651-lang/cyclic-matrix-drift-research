@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "counts": {
+    "instances": 96,
+    "windows": 2752,
+    "mixed": 518,
+    "partial": 704,
+    "tail_sums": 14448
+  },
+  "max_excess": 2.220446049250313e-15
+}

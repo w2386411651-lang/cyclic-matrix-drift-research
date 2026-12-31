@@ -1,0 +1,28 @@
+{
+  "name": "cyclic-chain-local.zip",
+  "sha256": "291f193045fbce6396c0674a0aec56067d6f8ec104fc018c51bad0a4ffd10868",
+  "results": {
+    "files": 35,
+    "checks": [
+      "certify",
+      "thresholds",
+      "examples",
+      "audit"
+    ],
+    "equations": 291,
+    "certified": 74,
+    "peak": 8192,
+    "nodes": 29046,
+    "tests": 19680,
+    "thresholds": [
+      3,
+      5,
+      9,
+      16,
+      60,
+      482,
+      4424
+    ],
+    "scope": "Internal checks only. Independent peer review and priority not established."
+  }
+}

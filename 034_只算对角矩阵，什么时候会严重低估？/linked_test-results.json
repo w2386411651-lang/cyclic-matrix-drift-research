@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "below_double": 134,
+    "comparisons": 18664,
+    "costs": 97,
+    "different_circuits": 379,
+    "joins": 723,
+    "matrix_rings": 72,
+    "scales": 795,
+    "settings": 580,
+    "small_rational_example": 1,
+    "switch_pairs": 3779
+  },
+  "max_absolute_or_excess": {
+    "L16": 0.0,
+    "L19": 0.0,
+    "L22": 0.0,
+    "at_shared_vertex": 0.0,
+    "cut_rank": 0.0,
+    "log_cost": 3.637978807091713e-12,
+    "log_prefix": 1.1102230246251565e-15,
+    "log_trace": 2.2737367544323206e-13,
+    "metric": 0.0,
+    "power_rank": 0.0,
+    "ratio": 1.7763568394002505e-15,
+    "residual_trace": 0.0,
+    "trace_rotation": 4.440892098500626e-16
+  },
+  "seed": 123051,
+  "status": "pass",
+  "tolerance": 1e-08
+}

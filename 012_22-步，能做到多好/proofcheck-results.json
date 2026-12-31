@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "bound": "17117/7250",
+  "chains": 638,
+  "partitions": 12163,
+  "strict": 7355,
+  "outside": 3922,
+  "scope": "Finite rational checks of M5 and M6. Rational estimates for M7 and M11-M14."
+}

@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "b2_inputs": 30,
+    "b3_inputs": 30,
+    "b4_inputs": 30,
+    "baseline_inputs": 45,
+    "bounded_branch": 18,
+    "direct_g23": 486,
+    "direct_g23_ambient": 324,
+    "direct_g23_capped": 162,
+    "g22_chains": 72,
+    "g23_capped": 216,
+    "g23_witness_1": 72,
+    "g23_witness_2": 72,
+    "g23_witness_3": 72,
+    "last_after": 81,
+    "last_before": 81,
+    "power_two_padding": 27,
+    "saturation_inputs": 45,
+    "types": 3,
+    "unit_first_rank": 45
+  },
+  "decimal_precision": 140,
+  "largest_sample_ratios": {
+    "direct_g5": "6.446359271525E-3",
+    "g4": "2.951633194031E-2",
+    "g5": "3.100569220027E-14",
+    "terminal_bound_over_Y": "2.000000000001E+0"
+  },
+  "log10_B": [
+    42,
+    60,
+    84
+  ],
+  "max_absolute_or_excess": {
+    "relative_log_dimension": 2e-140
+  },
+  "status": "pass",
+  "tolerance": 1e-08
+}

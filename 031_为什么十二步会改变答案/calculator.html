@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>为什么十二步会改变答案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142f38;font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1032px;margin:auto;padding:25px 34px 42px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:14px;border-bottom:1px solid #739590;padding:0 0 13px}
+header b{letter-spacing:.08em}header span,p,small,footer,.muted{color:#47646c}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.22;margin:27px 0 9px;letter-spacing:-.04em}
+h2{margin:0 0 8px;font-size:21px}p{margin:0 0 16px}
+a{color:#006157;text-underline-offset:4px}
+section{display:grid;grid-template-columns:36% minmax(0,1fr);background:white;border-top:3px solid #00675e;border-bottom:1px solid #bdd0cb;margin:21px 0}
+article,aside{padding:23px 26px}aside{background:#e7f0ed}article{min-width:0}
+label{font-size:15px;font-weight:600}output{color:#00635b;font:bold 21px/1.5 Consolas,monospace}
+input[type=range]{width:100%;accent-color:#00675e;display:block;margin:8px 0 16px;cursor:pointer}
+button{cursor:pointer;background:white;border:1px solid #88a8a6;font:inherit;font-size:.9rem;min-height:34px;border-radius:5px;color:inherit;padding:3px 8px}
+button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+button:hover{border-color:#00675e;box-shadow:inset 0 0 0 1px #00675e}
+nav{display:flex;gap:6px;margin-top:-4px;margin-bottom:19px}nav button{flex:1}
+:focus-visible{outline:3px solid #a85428;outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.65}.result{font:600 clamp(23px,6.2vw,44px)/1.08 Consolas,monospace;color:#00675e;letter-spacing:-.04em;margin:6px 0 12px}
+.hint{background:#fff3dc;padding:10px 13px;font-size:14px;color:#744022}
+.kpi{display:flex;gap:12px 25px;flex-wrap:wrap;margin-bottom:11px}.kpi b{font:600 18px/1.55 Consolas,monospace}
+svg{display:block;width:100%;overflow:visible;font:14px Consolas,sans-serif;color:#46636a}
+details{border-top:1px solid #abc5c1;margin:14px 0 4px;padding-top:13px}
+summary{cursor:pointer;font-weight:bold;color:#005850}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;text-align:right;font:15px/1.5 Consolas,monospace}
+th,td{padding:7px 10px;border-bottom:1px solid #ccdad8}th:first-child,td:first-child{text-align:left}th{font:600 14px/1.6 "Microsoft YaHei",sans-serif}tr.special{background:#fff2d9}
+#second{margin-top:29px;padding-top:21px;border-top:2px solid #10333c}
+#second b{color:#006157}#bounds{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:end}
+select{display:block;font:inherit;color:inherit;min-width:96px;margin-top:5px;padding:6px 10px;background:white;border-radius:4px;border:1px solid #94aaa8}
+#ratio{font-size:28px;color:#006157;margin-left:8px}
+footer{margin-top:21px;padding-top:17px;border-top:1px solid #739590;font-size:13px;flex-wrap:wrap}
+@media(max-width:730px){main{padding:17px 15px 26px}section{display:block}article,aside{padding:17px}header{font-size:12px}th,td{padding:7px 4px;font-size:13px}#ratio{margin-left:0}svg{font-size:17px}h1{margin:21px 0 9px}}
+#trace{white-space:nowrap}#gamma{margin-top:20px}#gamma input{display:block;width:min(100%,540px)}.g{color:#00675e;font-weight:bold}#trace sup{font-size:12px}#extra{margin-bottom:16px}#math{padding:11px 0}#result{font-size:1.11rem}
+@media(max-width:890px){section{display:block}} @media(max-width:400px){header span{font-size:11px}nav button{padding:5px 1px}}
+section{grid-template-columns:40% minmax(0,1fr)}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0 0}nav button{padding:8px 3px;font-weight:bold}
+#controls{display:flex;gap:16px;margin:0 0 20px}#controls label{flex:1}select{width:100%}
+#status{font-size:21px;margin:0 0 8px;font-weight:700;color:#005f53}
+#beta{font:italic 600 44px Georgia;color:#103943;line-height:1.2;margin:0 0 14px}
+#paths{margin:10px 0 0}#paths button{font:600 15px/1.5 Consolas,monospace;text-align:left;border:0;border-left:5px solid;width:100%;display:block;border-radius:0;margin:6px 0;padding:4px 12px;background:#f5f7f4;overflow-wrap:anywhere}
+#paths button[aria-pressed=true]{background:#e0ece7;box-shadow:inset 0 0 0 1px #4e8070}
+#paths button:hover{background:#e7f0ed}
+#ring{max-width:425px;margin:auto;min-width:0}svg{font:600 15px Arial,sans-serif}article{padding:16px 28px 22px}
+#facts{line-height:1.8;letter-spacing:.02em}#lower{font-weight:700;font-size:21px;color:#005e59}
+#detail{border-top:1px solid #89aea2;padding-top:12px}
+#scales{display:flex;gap:30px;flex-wrap:wrap;margin:12px 0 14px}
+#scales b{font:600 21px/1.55 Georgia;color:#063f45;overflow-wrap:anywhere}
+#explain{margin-top:16px}
+@media(max-width:640px){nav{grid-template-columns:repeat(2,1fr)}#scales{gap:12px 24px}#paths button{font-size:13px}article,aside{padding:14px}#beta{font-size:36px}}
+</style></head><body><main>
+<header><b>矩阵分析　/　交互实验</b><span>本地研究稿　·　2026.12.30</span></header>
+<h1>为什么十二步会改变答案？</h1>
+<p>每次可以走一步，或跨过一个观测段。不同的走法可以在同一条环上形成闭合路径。有些环能放下三条互不共用顶点的闭合路径。沿每条路径数一数观测弧和绕行次数，就能判断旧估计会漏掉多少。</p>
+<nav aria-label="预设布局"><button>九步看六步</button><button>十二步看九步</button><button>十五步看十一步</button><button>十八步看十五步</button></nav>
+<section>
+<aside>
+<div id="controls"><label>环长 k<select id="k"></select></label><label>段长 d<select id="d"></select></label></div>
+<small>旧指标所需的最佳幂次</small>
+<div aria-live="polite" id="beta"></div><div id="status"></div><p id="facts"></p>
+<div id="detail"><small>计算依据</small><div id="formula"></div></div>
+<p id="explain"></p>
+<div class="hint">β 是控制最坏倍率所需的幂次。β = 4/3 并不意味着误差等于 4/3 倍。</div>
+</aside>
+<article>
+<div id="ring"></div>
+<small>点击路径突出显示，再点一次恢复。实线表示观测弧，虚线表示单步。线条在图内交叉不算共用顶点。</small>
+<div id="paths"></div>
+</article>
+</section>
+<h2 id="second">十二步反例能把差距拉多大？</h2>
+<p>这是第 14 章的固定例子。位置 0 测秩一，位置 1 测秩 M。调高 M，查看最坏倍率与旧指标之比的严格下界。</p>
+<div class="line"><label for="exponent">第二个压缩秩</label><output id="rankM"></output></div>
+<input type="range" id="exponent" min="1" max="40" value="10">
+<div id="scales"><div><small>有效维度 N</small><b id="nActive"></b></div><div><small>完整维度 n</small><b id="nFull"></b></div><div><small>最坏倍率 ÷ 旧指标</small><b id="lower"></b></div></div>
+<small>完整维度 n 等于 2 的 N 次方。这里用指数和分数推算，未生成巨型矩阵。下界小于 1 时，仅凭这一条界无法断定两者谁更大。</small>
+<footer><b>仅供本地研究 · 未经独立评审</b><a href="closure.pdf">19 页中文稿 ↗</a><a href="proofs.html">完整证明 ↗</a></footer>
+</main>
+<script>
+"use strict";
+function gcd(a,b){return b?gcd(b,a%b):a}
+function catalog(k,d){
+ const g=k-d, rows=[];
+ for(let p=1;p<=Math.floor(k/3);p++){
+  const t=Math.floor(p*g/k),s=g*p-k*t,L=p+s;
+  if(!t||3*L>k||gcd(p,t)!==1)continue;
+  const w=p-t,exp=2*(p-2*t)/w;
+  rows.push({k,d,p,t,s,L,w,exp})
+ }
+ return rows.sort((a,b)=>b.exp-a.exp||a.L-b.L)
+}
+function circuits({k,d,p,s,L}){
+ const a=[];
+ for(let b=0;b<3;b++){
+   const first=Array.from({length:k},(_,i)=>i).find(i=>i*p%k===b*L);
+   let v=first,h=0;const path=[];
+   for(let i=0;i<L;i++){
+     const obs=h>=s;
+     path.push([v,obs]);
+     v=(v+(obs?d:1))%k;h+=obs?-s:p
+   }
+   if(v!==first||h!==0)throw Error('unexpected closure');
+   a.push(path)
+ }
+ return a
+}
+function classify(k,d){
+ const type=catalog(k,d)[0];
+ const a=type&&type.exp>1?2*(type.p-2*type.t):1,b=a===1?1:type.w,c=gcd(a,b);
+ const list=type?circuits(type):[0,k-d+1].map(i=>[[i,true],...Array.from({length:k-d},(_,j)=>[(i+d+j)%k,false])]);
+ return {list,type,num:a/c,den:b/c}
+}
+function gap(q){
+ return {logM:6*q,logN:12*q,power:2**q,lower:Math.floor((2**q)*1000/21)/1000}
+}
+// UI
+
+const $=id=>document.getElementById(id);
+const presets=[[9,6],[12,9],[15,11],[18,15]], buttons=[...document.querySelectorAll('nav button')];
+const colors=['#00675e','#ae5125','#624394'];
+let chosen=-1;
+function fill(el,start,end,val){
+ el.replaceChildren();
+ for(let x=start;x<=end;x++)el.add(new Option(x,x,false,x===val));
+}
+function draw(k,list){
+ const point=v=>[210+164*Math.sin(2*Math.PI*v/k),194-164*Math.cos(2*Math.PI*v/k)];
+ const coord=v=>point(v).join(' ');
+ let edges='',nodes='',color=Array(k).fill(-1);
+ list.forEach((path,i)=>{
+  edges+='<g stroke="'+colors[i]+'" fill="none" stroke-width="3.3" opacity="'+(chosen<0||chosen===i?1:.08)+'">';
+  path.forEach(([v,obs],j)=>{
+    color[v]=i;
+    const next=path[(j+1)%path.length][0];
+    edges+='<path d="M '+coord(v)+(obs?' L ':' A 164 164 0 0 1 ')+coord(next)+'" '+(obs?'':'stroke-dasharray="5,4"')+'/>';
+  });
+  edges+='</g>';
+ });
+ color.forEach((c,v)=>{
+   let [x,y]=point(v),lit=c>=0&&(chosen<0||c===chosen);
+   nodes+='<circle cx="'+x+'" cy="'+y+'" r="15.4" stroke="white" stroke-width="1.8" fill="'+(lit?colors[c]:'#dae7e4')+'"/><text x="'+x+'" y="'+(y+5.2)+'" text-anchor="middle" fill="'+(lit?'white':'#365651')+'">'+v+'</text>';
+ });
+ $('ring').innerHTML='<svg role="img" aria-label="有 '+k+' 个顶点的环，具体路径如下" viewBox="0 0 420 388"><circle cx="210" cy="194" r="164" stroke="#ccdcd6" stroke-width="1.2" fill="none"/>'+edges+nodes+'</svg>';
+ [...$('paths').children].forEach((el,i)=>el.setAttribute('aria-pressed',String(chosen===i)));
+}
+function render(){
+ const k=+$('k').value,d=+$('d').value,g=k-d;
+ const {list,type,num,den}=classify(k,d);
+ chosen=-1;
+ buttons.forEach((el,i)=>el.setAttribute('aria-pressed',String(presets[i][0]===k&&presets[i][1]===d)));
+ $('status').textContent=num>den?'旧指标会漏掉无界差距':'旧指标在常数倍内够用';
+ $('beta').textContent='β = '+num+(den===1?'':' / '+den);
+ $('facts').textContent=type?'每条圈跨 '+type.p+' 次观测段、走 '+type.s+' 个单步，沿正向共绕 '+type.w+' 周。':'图中给出两条最短补路，每条各跨一次观测段，再补 '+g+' 步。';
+ $('formula').textContent=type?'p = '+type.p+'，t = '+type.t+'，每圈占 '+type.L+' 个顶点。最多可放 '+Math.floor(k/type.L)+' 条这样的圈。':'找不到三条互不相交、每条都含多条观测弧的圈。';
+ $('explain').textContent=type?(num>den?'这组圈满足 p > 3t。最佳幂次为 2(p − 2t) / (p − t)。把秩表放在特定位置后，旧指标会低估最坏倍率。':'虽然能放下三条圈，但没有一种可行的三圈类型满足 p > 3t。幂次 1 已足够。'):'只计单段补路得到的估计与最坏倍率同阶。常数仍可能随环长和段长变化。';
+ $('paths').replaceChildren();
+ list.forEach((path,i)=>{
+   const b=document.createElement('button');
+   b.textContent=path.map(([v])=>v).concat(path[0][0]).join(' → ');
+   b.style.color=b.style.borderColor=colors[i];
+   b.onclick=()=>{chosen=chosen===i?-1:i;draw(k,list)};
+   $('paths').appendChild(b);
+ });
+ draw(k,list);
+}
+function show(k,d){
+ $('k').value=k;
+ fill($('d'),Math.ceil((k+2)/2),k-1,d);
+ render();
+}
+function slide(){
+ const q=+$('exponent').value, x=gap(q);
+ $('rankM').innerHTML='M = 2<sup>'+x.logM+'</sup>';
+ $('nActive').innerHTML='2<sup>'+x.logN+'</sup>';
+ $('nFull').innerHTML='2<sup>(2<sup>'+x.logN+'</sup>)</sup>';
+ $('lower').textContent='> '+x.power.toLocaleString('zh-CN')+' / 21 ≈ '+(x.power/21).toLocaleString('zh-CN',{maximumFractionDigits:3});
+}
+buttons.forEach((b,i)=>b.onclick=()=>show(...presets[i]));
+fill($('k'),4,30,12);
+$('k').onchange=()=>{let k=+$('k').value;show(k,Math.min(k-1,Math.max(Math.ceil((k+2)/2),+$('d').value)))};
+$('d').onchange=render;$('exponent').oninput=slide;
+show(12,9);slide();
+</script></body></html>

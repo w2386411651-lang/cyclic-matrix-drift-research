@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "counts": {
+    "aba": 18,
+    "intersection": 5508,
+    "scales": 126
+  },
+  "precision": 112,
+  "svd_error": 4.440892098500626e-16,
+  "selected": [
+    {
+      "x": "0.03125",
+      "quartic": "0.003030693341953",
+      "normalized_commutator": "0.124005734110430"
+    },
+    {
+      "x": "0.000003125",
+      "quartic": "0.003086414171593",
+      "normalized_commutator": "0.124999902343572"
+    },
+    {
+      "x": "3.125E-10",
+      "quartic": "0.003086419752528",
+      "normalized_commutator": "0.124999999990234"
+    },
+    {
+      "x": "3.125E-14",
+      "quartic": "0.003086419753086",
+      "normalized_commutator": "0.124999999999999"
+    },
+    {
+      "x": "3.125E-18",
+      "quartic": "0.003086419753086",
+      "normalized_commutator": "0.125000000000000"
+    }
+  ]
+}

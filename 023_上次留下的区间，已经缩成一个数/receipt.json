@@ -1,0 +1,20 @@
+{
+  "name": "cyclic-limit-local.zip",
+  "sha256": "e3e1f016dc376271c7390fadb6d6caf0cb06864d9263854b34ebee4dd42e64be",
+  "results": {
+    "files": 36,
+    "checks": [
+      "tables_test",
+      "audit_test",
+      "scalar_test",
+      "cert_test"
+    ],
+    "equations": 381,
+    "tables": 23,
+    "rows": 190081,
+    "boundary_cases": 8,
+    "one_side_tests": 7977,
+    "peak": 135879,
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

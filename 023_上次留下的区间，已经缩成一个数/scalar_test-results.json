@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "checked": 7977,
+  "flat_excluded": 27,
+  "long_cases": 1670,
+  "increasing_p": 1633,
+  "min_slack": 9.739607359674258e-05,
+  "min_R": 9.799095125780088e-08,
+  "max_identity_error": 3.490683297968644e-10
+}

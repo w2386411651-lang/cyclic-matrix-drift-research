@@ -1,0 +1,22 @@
+{
+  "name": "diagonal-limits-local.zip",
+  "sha256": "4cbff417275c84e7fd52a7905371fd1f1431589de6536af736708e6d0092f2c0",
+  "results": {
+    "files": 30,
+    "checks": [
+      "shear_test",
+      "envelope_test",
+      "walks_test",
+      "switch_test",
+      "pooling_test",
+      "linked_test"
+    ],
+    "equations": 436,
+    "interactive_settings": 580,
+    "total_scales": 795,
+    "graphs": 55,
+    "switch_cases": 140,
+    "diagonal_solutions": 2970,
+    "scope": "Finite checks only. No formal proof, independent review or priority claim."
+  }
+}

@@ -1,0 +1,640 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Strong-signal bounds and exact two-dimensional optimization},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 10.7pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 10.7pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 强信号界与二阶精确解}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 30 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=16.7pt
+
+
+\pdfbookmark[1]{摘要}{overview}
+{\cb\color{accent} 矩阵分析 \quad / \quad 理论研究稿}\par\vspace{12pt}
+{\cf 逐坐标缩放会损失多少}\par\medskip
+{\cc\color{accent} 循环矩阵乘积的强信号界与二阶精确解}\par\vspace{12pt}
+\sect{问题}
+把一串线性变换连成环，每次只能观测其中一段。已知每段有多大、压缩到指定秩会有多少误差。允许坐标之间发生混合时，整圈乘积的最大绝对迹为 $V$。若改为只允许各坐标分别缩放，最优值变为 $D$。本文问 $V/D-1$ 能有多大。\par
+\sect{维度决定两种变化范围}
+设每一步都是收缩，环长 $k$，观测长度 $d$，$2d\ge k+2$，最小维度 $n\ge2$。给定 $V/n\ge e^{-B}$，再对所有测量位置、测量秩和误差预算取最坏相对损失 $M_n(B)$。当 $B$ 足够小，对所有 $n$ 一致地有
+\[
+ \boxed{\quad M_n(B)\asymp_{k,d}\min\{nB^2,B\}.\quad}
+\]
+二阶时更精确，$M_2(B)=B^2/2+O_k(B^3)$。若只给定 $AB$ 的总平方范数和 $BA$ 的秩一压缩误差两项限制，二阶最坏损失降至 $B^4/4+O(B^5)$。第 09 至 12 节给出这一限制下的精确最优值及实矩阵构造。\par
+\sect{一个只用四步的例子}
+三次缩放的对数幅度都为 $2L/3$，再补一步单位变换。依次漏掉一步做观测。在第 13 节规定的预算下，一般矩阵可令整圈恰等于 $e^{-L}I$。逐坐标方案要追平它，必须把三个相同的量平分给两个坐标，每个量只能整体分给一个坐标，所以做不到。\par
+这个等号判据推广到任意维度。第 15 至 19 节还算出二阶情况下的精确差距，以及这组预算中最容易导致损失的缩放方式。\par
+\vfill
+{\cnsmall\color{graytext} 研究与私人研究稿，未核实首创性，未经独立同行评审。}\par\page{01}{问题与结论}{强信号下，维度改变误差的阶}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 矩阵模型}
+
+有 $k$ 个实或复矩阵 $A_i$，尺寸为 $n_i\times n_{i+1}$，算子范数至多 1。下标按模 $k$ 取值，$n=\min_i n_i\ge2$。每个起点给定长度 $1\le d<k$ 的观测段和若干非负预算，
+\[
+ P_i=A_i\cdots A_{i+d-1},\qquad
+ e_j(P_i)^2=\sum_{a>j}\sigma_a(P_i)^2\le B_{ij}.
+\]
+奇异值降序排列。$j=0$ 控制总平方范数，$j>0$ 控制最佳秩 $j$ 近似的平方误差。允许只测其中一部分。定义
+\[
+ V=\max\left|\operatorname{tr}(A_0\cdots A_{k-1})\right|,\qquad
+ D=\max_{\qcc{非负矩形对角因子}}\left|\operatorname{tr}(A_0\cdots A_{k-1})\right|.
+\]
+两者遵守同一组限制。允许对角元带符号或复相位也不会提高 $D$。给定 $B\ge0$，要求 $V/n\ge e^{-B}$。固定尺寸、环长、段长，允许改变各段的测量秩和预算，取 $V/D-1$ 的上确界，记作 $M_n(B)$，省略其余下标。
+
+\sect{2\quad 联合量级及首项}
+
+设 $2d\ge k+2$。存在只依赖 $k,d$ 的正数 $c,C,B_0$，对所有 $n\ge2$、$0<B<B_0$，
+\[
+      c\min(B,nB^2)\le M_n(B)\le C\min(B,nB^2).                 \tag{R1}
+\]
+进一步，对每个固定维度，
+\[
+ \frac n4\le\liminf_{B\downarrow0}\frac{M_n(B)}{B^2}
+      \le\limsup_{B\downarrow0}\frac{M_n(B)}{B^2}
+      \le\frac{n-1}{2}.                                        \tag{R2}
+\]
+二阶时两端都是 $1/2$。上界适用于任意 $k,d$，下界仅需一个正秩。第 02 至 04 节给出上界，第 05 至 08 节证明下界。这里比较两个全局最优值，没有断言单个给定矩阵的对角部分能保留这些数值。
+
+本文把 $V/n$ 称为信号。它衡量归一化绝对迹离上限 1 有多近，不涉及物理测量噪声。
+\par\endgroup
+\page{02}{谱的约化}{将整圈写成正矩阵和一次酉变换}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 约化到最小维度}
+
+固定实现 $V$ 的矩阵，置 $\delta=n-V$。先设 $0<\delta\le1/32$。整圈从任何顶点出发的非零特征值及其代数重数相同，由 $\det(I+XY)=\det(I+YX)$ 得到。非零特征值数不超过 $n$，而每个模至多 1，故恰有 $n$ 个。
+
+在每个顶点取非零广义特征子空间。单步把后一空间双射到前一空间，因为它交织两边的整圈，且在该空间上无核。取正交归一基后，得到可逆的 $n$ 阶收缩矩阵，保留全迹，每段的奇异值逐项不增。实矩阵可先复化。以下构造的对角矩阵均为实数，最后补零还原尺寸。
+
+沿圈逐步做左极分解，把酉因子移给下一步，得到 $A_i=e^{-H_i}$，最后一步再右乘一个酉矩阵 $U$。各 $H_i$ 半正定。给最后一步乘单位模标量使整圈迹为 $V$，不改变各预算。置
+\[
+ h_i=\operatorname{tr} H_i,\quad H_*=\sum_i H_i,\quad h=\sum_i h_i,
+ \qquad z=\|U-I\|_F .
+\]
+整圈的奇异值亏损之和至多为 $\delta$，故绝对行列式 $e^{-h}\ge1-\delta$。全乘积距单位矩阵的平方范数至多 $2\delta$，而 $\|\prod e^{-H_i}-I\|_F\le h$ 由逐项相减得出。因此
+\[
+          h\le-\log(1-\delta)\le1/31,\qquad
+          z\le\sqrt{2\delta}+h<0.29 .
+\]
+
+\sect{2\quad 各段统一使用的余项界}
+
+若 $K_j$ 半正定，$s=\sum\operatorname{tr}K_j$，展开有序乘积 $\prod e^{-K_j}$。次数至少为三的全部项的核范数之和至多 $s^3e^s/6$。因为每个单项式的核范数至多为各因子核范数的乘积，分次相加即由标量指数级数控制。此估计与项数及维度无关。
+
+置 $S=\sum K_j$。二次项为 $\frac12\sum K_j^2+\sum_{i<j}K_iK_j$，其迹为 $\operatorname{tr}(S^2)/2$，核范数至多 $s^2/2$。这些结论不需要不同矩阵互相交换。
+\par\endgroup
+\page{03}{共同对角解}{两个坐标分担所有局部限制}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 把一段乘积的亏损分配到各步}
+
+对任一观测段 $P$，将其中可能遇到的 $U$ 移到最右端。部分 $H_i$ 因而换为 $UH_iU^*$。记换后的和为 $S$，原和为 $S_0$，$s=\operatorname{tr}S=\sum_{i\in P}h_i$。有 $\|S-S_0\|_F\le2zs$，因而 $|\operatorname{tr}(S^2-S_0^2)|\le4zs^2$。
+
+令 $f(P)=n-1+e^{-2s}-\|P\|_F^2$。展开 $PP^*$ 与标量指数，二者的一次项均为 $-2s$，二次项分别为 $2\operatorname{tr}S^2$ 与 $2s^2$。两份余项和不超过 $4s^3$。令
+\[
+ C_i=h_i h-\operatorname{tr}(H_i H_*),\qquad
+ p_i=C_i+(8h+6z)h h_i .
+\]
+由 $\operatorname{tr}(H_iH_j)\le h_i h_j$，每个 $C_i\ge0$，且 $s^2-\operatorname{tr}S_0^2\le\sum_{i\in P}C_i$。写 $p=\sum_{i\in P}p_i$。可得
+\[
+ \begin{aligned}
+ f(P)&\le2\sum_{i\in P} C_i+8zs^2+4s^3\\
+     &\le 2p-2p^2\le 1-e^{-2p}.                                \end{aligned} \tag{R3}
+\]
+第二步用 $p\le3hs$，故 $2p^2\le18h^2s^2$，再用 $s\le h\le1/31$。
+
+\sect{2\quad 同一套对角因子适用于所有段}
+
+第 $i$ 步取 $n-2$ 个 1 及 $e^{-p_i},e^{-h_i}$。由 (R3) 得该段总平方范数不超过原值。对 $1\le j\le n-2$，新段的平方尾和恰等于新总量减 $j$，原段因是收缩，尾和至少为原总量减 $j$。对 $j=n-1$，新段最小奇异值至多 $e^{-s}=|\det P|\le\sigma_n(P)$。更高秩的尾和为零。
+
+因此所有测量同时满足，并有
+\[
+             D\ge n-2+e^{-h}+\exp\left(-\sum_i p_i\right).
+\]
+当 $n=2$ 时没有恒为 1 的坐标。上面的 $p_i$ 可大于 $h_i$，证明不依赖两坐标的排序。
+\par\endgroup
+\page{04}{强信号上界}{有限维度的明确上界}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 利用整圈酉变换的代价}
+
+由 $\Re\operatorname{tr}U=n-z^2/2$ 和 $I-\Re U=(I-U)^*(I-U)/2$，有 $\Re\operatorname{tr}(-H_*U)\le-h+hz^2/2$。二次项乘上 $U-I$ 所增加的迹至多为 $zh^2/2$。由第 02 节，
+\[
+ V\le n-h+\tfrac12\operatorname{tr} H_*^2
+       -\tfrac{1-h}{2}z^2+zh^2/2+h^3 .
+\]
+代入对角解下界，使用 $e^{-h}\ge1-h+h^2/2-h^3/6$。整理得
+\[
+ V-D\le\tfrac12(h^2-\operatorname{tr}H_*^2)
+       +10h^3+6.5zh^2-0.48z^2.
+\]
+最后两项之和至多 $23h^4$。故由 $\operatorname{tr}H_*^2\ge h^2/n$ 和 $h\le-\log(1-\delta)\le\delta+\delta^2$，得到
+\[
+       V-D\le \tfrac12(1-1/n)\delta^2+16\delta^3,
+                \qquad 0\le\delta\le1/32.                        \tag{R4}
+\]
+当 $\delta=0$ 时，各段前 $n$ 个奇异值全为 1，对角解直接可取。固定 $n$ 时 $\delta\le nB$ 且 $D\to n$，因此得到 (R2) 上界。
+
+\sect{2\quad 当维度不固定}
+
+对任何信号，每个观测段前 $n$ 项奇异值之和至少为 $V$，因整圈等于该段再乘收缩且秩至多 $n$。用柯西不等式，该段每个 $j<n$ 的平方尾和至少为 $f(j)=(V-j)_+^2/(n-j)$。置 $f(n)=0$。其连续插入的函数凸且递减，斜率在 $[-1,0]$。故 $w_j=\sqrt{f(j-1)-f(j)}$ 非增且不超过 1。
+
+当 $2d\ge k$，各因子取相同的对角元 $w_j^{1/d}$，得 $D\ge\sum w_j^{k/d}\ge V^2/n$，即 $V/D-1\le e^B-1$。当 $2d<k$，同一构造由幂平均给出 $D\ge n(V/n)^{k/d}$。所以任意固定 $k,d$ 都有 $O_{k,d}(B)$ 上界。
+
+若 $nB\le1/32$，由 (R4) 得 $V/D-1\le2nB^2$。其余情形 $B\le32nB^2$，用刚才的线性界即得 (R1) 的上界。
+\par\endgroup
+\page{05}{多块构造}{在同一圈里放入多份二阶矩阵}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 四种可以观测到的乘积}
+
+设 $g=k-d,\ k\ge2g+2$。在环上放两步特殊矩阵 $A,B$，两侧各隔至少 $g$ 步单位矩阵。取两个互不相交、各长 $g$ 的连续区间 $P,Q$ 分别包含一特殊步。它们之外的所有位置都可用不含特殊步的长 $g$ 区间覆盖。记所用覆盖数量为 $C$，可取 $1\le C\le k$。
+
+每个观测段恰好漏掉连续 $g$ 步。固定 $1\le r\le n/2$，令 $s=1-t$。两步矩阵都有 $r$ 个二阶块，其余是单位。在每个块取
+\[
+ A=\operatorname{diag}(1,s),\qquad B=U A U^\top,\qquad
+ U=\begin{pmatrix}c&-\sqrt{1-c^2}\\\sqrt{1-c^2}&c\end{pmatrix}.
+\]
+在一个块上 $AB$ 和 $BA$ 互为转置。由行列式和平方范数，二者的小奇异值均为
+\[
+ \mu=\tfrac12\left(\sqrt{4s^2+c^2(1-s^2)^2}-c(1-s^2)\right).
+\]
+漏掉 $P$ 或 $Q$ 时，要求最小 $r$ 个奇异值的平方和至多为 $r s^2$。漏掉任一覆盖区间时，该上限取 $r\mu^2$，另要求总平方范数至多为
+\[
+ H=n-2r+r\big(2s^2+c^2(1-s^2)^2\big).
+\]
+其余上限均放宽至 $n$。以上构造的全程迹为 $T=n-2rt+rc^2t^2$。若尺寸不一，直接嵌入前 $n$ 个坐标。
+
+\sect{2\quad 先在所有维度保住同一量级}
+
+令 $c=1/2$。我们证明
+\[
+ a=\frac1{64(C+41)},\qquad 0<t\le t_0=\frac a{3C+11}
+ \quad\Longrightarrow\quad D\le T-a r t^2 .                     \tag{R5}
+\]
+难点在于逐坐标方案可以把不同块的坐标混在同一份排序里。逐块分别证明不够。下两节允许每个观测段独立选择自己的最小 $r$ 项。
+\par\endgroup
+\page{06}{坐标重叠}{两组最小坐标能重合多少}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 初步限制}
+
+反设某个对角解达到 $T-a r t^2$ 或更高。令整圈第 $j$ 个坐标的乘积为 $z_j=1-u_j$，按 $u_j$ 降序排列。置 $U_1=\sum u_j,\ U_2=\sum u_j^2,\ K=5/2+2a$。因为整圈各坐标不超过任何观测段的对应值，
+\[
+ U_1\le2rt-(1/4-a)rt^2,\qquad
+ U_2\le Krt^2,\qquad S=Krt^2-U_2\ge0 .
+\]
+后两式用 $H\le n-4rt+3rt^2$。每个漏掉覆盖区间的段，其总平方超过 $\sum z_j^2$ 的部分至多为 $S$。
+
+设 $e_j$ 为 $P,Q$ 以外全部因子在第 $j$ 个坐标上的乘积。记 $G=\sum z_j(1-e_j)$。当 $z_j\ge1/2$，若一个覆盖区间在该坐标的乘积是 $b$，则 $z_j(1-b)\le z_j^2(b^{-2}-1)$。因为每个剩余位置至少被覆盖一次，$1-e_j$ 不超过各区间 $1-b$ 之和。若 $z_j<1/2$，直接用 $z_j(1-e_j)\le2u_j^2$。故 $G\le CS+2U_2$。
+
+\sect{2\quad 亏损必须集中在至多两组坐标上}
+
+令 $x_j,y_j$ 是两条分别漏掉 $P,Q$ 的段乘积，$I,J$ 为其各自的最小 $r$ 项下标。由平方和条件及柯西不等式，$\sum_I(1-x_j),\sum_J(1-y_j)$ 均至少为 $rt$。又有 $x_jy_j=z_j e_j$。因此在交集中
+\[
+ (1-x_j)+(1-y_j)=u_j+z_j(1-e_j)+(1-x_j)(1-y_j).
+\]
+最后一项至多为 $u_j^2$。记 $Z=\sum_{I\cap J}u_j^2$，得到
+\[
+ 2rt\le\sum_{I\cup J}u_j+G+Z,\quad
+ G+Z\le CS+3U_2\le(3C+9)rt^2=:J_0 .                             \tag{R6}
+\]
+故并集外亏损之和至多 $J_0$，前 $2r$ 项之和至少为 $2rt-J_0$。另一方面，取任何一个漏掉覆盖区间的段，用其最小 $r$ 项，得前 $r$ 个 $u_j$ 之和至少为 $r(1-\mu)\ge r(3t/2-t^2)$。最后一步由 $\sqrt{4s^2+x^2}\le2s+x^2/(4s)$ 得出。
+\par\endgroup
+\page{07}{一致下界}{共同测量下，混合坐标也不能消除差距}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 接近最优要求两组几乎分开}
+
+定义向量 $v$，前 $r$ 项为 $3t/2$，接下来的 $r$ 项为 $t/2$，其余为零。展开平方，用前一节的两个前缀下界，
+\[
+ \begin{aligned}
+ \|u-v\|_2^2+S
+  &=(5+2a)rt^2-t\sum_{j\le2r}u_j-2t\sum_{j\le r}u_j\\
+  &\le [2a+(3C+11)t]rt^2=:W .
+ \end{aligned}                                                     \tag{R7}
+\]
+若 $p=|I\cap J|$，则前 $2r$ 项中至少 $p$ 个落在并集以外。这些项满足 $t^2/4\le(u_j-v_j)^2+t u_j$，故 $pt^2/4\le W+tJ_0\le2W$。从而
+\[
+     Z\le2W+(9/2)pt^2\le38W.
+\]
+在 $z_j<1/2$ 处，$2u_j^2\le3(u_j-v_j)^2$，因为 $u_j>1/2$ 且 $v_j\le3t/2$。于是 $G\le CS+3W$。由 (R6) 得
+\[
+ (1/4-a)rt^2\le G+Z\le(C+41)W\le(3/64)rt^2 ,
+\]
+矛盾，(R5) 得证。
+
+\sect{2\quad 选取块数}
+
+给定 $b=1-e^{-B}\le t_0/2$，取 $r=\lceil nb/(2t_0)\rceil$ 及 $t=nb/(2r)$，其中 $B>0$。有 $r\le\lfloor n/2\rfloor$、$t\le t_0$ 且 $V\ge T\ge ne^{-B}$。因此
+\[
+ \frac VD-1\ge\frac{art^2}n
+    =\frac{anb^2}{4r}\ge\frac a8\min(nb^2,2t_0 b).
+\]
+这里用 $\lceil x\rceil\le2\max(1,x)$。这给出对所有 $n\ge2$ 一致的下界。只使用一个正秩 $n-r$，且只用了两种二阶非单位块。
+\par\endgroup
+\page{08}{固定维度首项}{固定维度时的首项下界}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 只用一个二阶块}
+
+回到第 05 节构造，取 $r=1,\ c=t$，令 $t\downarrow0$。此时 $T=n-2t+t^4$，$\mu=1-t-t^2+O(t^3)$。若两条漏掉 $P,Q$ 的段在不同坐标取到最小值，则有两个全程坐标不超过 $s$，且全程最小值不超过 $\mu$，故
+\[
+                D_{\rm diff}\le n-2+s+\mu=n-2t-t^2+O(t^3).
+\]
+
+\sect{2\quad 若最小坐标相同}
+
+令该坐标的全程乘积为 $y$，剩余位置的乘积为 $e$，则 $ye\le s^2$。若 $y>s^2$，必有一个覆盖区间在这一坐标的乘积至多为 $e^{1/C}$，因所有区间乘积之积不超过 $e$。由漏掉这个区间的观测上限，该坐标在该段至少占用 $y^2(y/s^2)^{2/C}$ 的平方预算。
+
+合并 $y\le s^2$ 的情形，用柯西不等式，其余坐标总和加上 $y$ 至多为
+\[
+   y+\sqrt{(n-1)\big[H-y^2\max(1,(y/s^2)^{2/C})\big]} .
+\]
+充分小的 $t$ 下，左半段在 $y=s^2$ 前递增，因为 $H>ns^4$。右半段为凹函数，在断点处右导数趋于 $-1/C$，故最大值在断点。由 $H-s^4=n-1-4t^2+O(t^3)$ 得
+\[
+             D_{\rm same}\le s^2+\sqrt{(n-1)(H-s^4)}
+                         = n-2t-t^2+O(t^3).
+\]
+上述两种情形穷尽所有最小项的选法，包括并列。
+
+\sect{3\quad 换回信号}
+
+取 $t=n(1-e^{-B})/2$，则 $V\ge T\ge ne^{-B}$。由于 $n$ 固定，
+\[
+  \frac VD-1\ge\frac{t^2}n+O_{n,k}(t^3)=\frac n4 B^2+O_{n,k}(B^3).
+\]
+这给出 (R2) 下界。二阶的最坏相对损失满足 $M_2(B)=B^2/2+O_k(B^3)$。高维的上下首项仍有间距。
+\par\endgroup
+\page{09}{双约束模型}{只看两个乘积时，能否精确算出答案}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 一个直接可测的问题}
+
+取两个二阶收缩 $A,B$，要求
+\[
+      \|AB\|_F^2\le H,\qquad \sigma_2(BA)\le l .                 \tag{R8}
+\]
+目标是最大化 $|\operatorname{tr}AB|$。可将 $H,l$ 分别截到 $[0,2]$ 和 $[0,1]$。这一节的 $V,D$ 对应这两个因子。它也是四步看三步、仅在起点 0 限制总量、在起点 2 限制秩一误差的问题。给定四个因子，取前两步为 $A$、后两步为 $B$，补上收缩不会增大任一奇异值。反过来取 $A,I,B,I$ 即可。
+
+由两个对角乘积相同，最佳对角解的两个坐标为
+\[
+        b=\min(l,\sqrt{H/2}),\qquad a=\min(1,\sqrt{H-b^2}),
+        \qquad D=a+b .
+\]
+固定较小值时把较大值用满，再使较小值增加至上限即得。若 $H\le2l^2$，由柯西不等式有 $V\le\sqrt{2H}=D$。若 $H\ge1+l^2$，用 $BA$ 的核范数有 $V\le1+l=D$。若 $l=0$，两乘积均奇异，$V\le\min(1,\sqrt H)=D$。
+
+\sect{2\quad 严格有差距的全部情形}
+
+以下设 $l>0,\ 2l^2<H<1+l^2$。令 $p=|\det AB|,\ p_0=l\sqrt{H-l^2},\ p_1=\min(l,H/2)$。因 $|\operatorname{tr} AB|^2\le\|AB\|_F^2+2p$，$p\le p_0$ 时不超过 $D$。另外 $p\le p_1$。对 $p_0\le p\le p_1$，取第一象限的角
+\[
+ \cos\alpha=\frac{1+p}{1-p}\sqrt{\frac{H-2p}{H+2p}},
+ \quad\cos\phi=\frac{p-l^2}{l(1-p)} .
+\]
+则实数和复数情形的答案相同，
+\[
+ V=\max_{p_0\le p\le p_1}
+       \sqrt{H+2p}\cos\big((\alpha-\phi)_+\big)>D .             \tag{R9}
+\]
+其中 $x_+=\max(x,0)$。在 $p_0$ 有 $\alpha<\phi$，因为 $\sqrt{H-2p_0}=\sqrt{H-l^2}-l$ 且 $1+p_0>\sqrt{H+2p_0}$。故从 $p_0$ 略向右就能取得严格改进。下一节证明公式。
+\par\endgroup
+\page{10}{实旋转构造}{把所有复矩阵压到一条实曲线上}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 先固定两个乘积的奇异值}
+
+令 $p>0$，记 $x=\|AB\|_*/(2\sqrt p),\ y=\|BA\|_*/(2\sqrt p)$。这里星号范数表示奇异值之和。先设 $x\le y$。把 $A,B$ 各自的奇异值写成相应行列式模的平方根乘以 $e^{\pm r},e^{\pm s}$，$r,s\ge0$。令
+\[
+ L=\cosh(r+s),\quad M=\cosh(r-s),\quad
+ 1\le M\le x\le y\le L\le L_0=(1+p)/(2\sqrt p).
+\]
+最后一个界来自收缩。两次奇异值分解之间有两个酉矩阵，元素模长分别由第一象限的角 $\theta,\beta$ 表示。逐项展开总平方范数和迹即得
+\[
+ \begin{aligned}
+ x^2&=L^2\cos^2\theta+M^2\sin^2\theta,\qquad
+ y^2=L^2\cos^2\beta+M^2\sin^2\beta,\\
+ \frac{|\operatorname{tr}AB|}{2\sqrt p}
+      &\le L\cos\theta\cos\beta+M\sin\theta\sin\beta
+       =x\cos(\omega-\beta),\qquad \cos\omega=L\cos\theta/x .
+ \end{aligned}
+\]
+不等式只用三角不等式，两个酉矩阵分别取旋转 $\theta,-\beta$ 即可取等。
+
+\sect{2\quad 选择伸缩程度}
+
+令 $f(z)=\sqrt{(z^2-M^2)/(L^2-z^2)}$。对固定 $x,y$ 和 $\Delta=\omega-\beta$ 直接求导，
+\[
+ \begin{aligned}
+ (L^2-M^2)\partial_L\Delta&=-L f(y)+M f(x)\le0,\\
+ (L^2-M^2)\partial_M\Delta&=-M/f(y)+L/f(x)\ge0 .
+ \end{aligned}
+\]
+内部求导后取端点极限。$x=y$ 时直接用核范数界即可。因此正角差在 $L=L_0,M=1$ 时最小，负角差只须用 $\cos\Delta\le1$。
+
+在 (R8) 中 $x\le\sqrt{H+2p}/(2\sqrt p)$，而 $p\ge p_0>l^2$ 保证 $y\ge(l+p/l)/(2\sqrt p)$。这两个界依次非降排列，因为 $(p/l-l)^2\ge H-2p$。增大 $x$、减小 $y$ 只会使正角差变小。取上述边界值与 $L_0,1$，正是 (R9) 的角。
+
+令 $A=\operatorname{diag}(1,\sqrt p),\ B=R_\theta A R_{-\min(\alpha,\phi)}$，其中 $R$ 为实旋转，$\cos\theta=\sqrt{H-2p}/(1-p)$。有 $1+p^2-H>0$，因该式在 $p_0$ 为 $(1-l^2)(1-H+l^2)>0$。故角度存在。缩小第二个角只会增大 $y$、降低 $BA$ 的小奇异值。构造达到 (R9)。
+\par\endgroup
+\page{11}{最优点与数值}{一个严格单调的方程与四个数值实例}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 最大值唯一}
+
+置 $\Delta=\alpha-\phi$。在 $(p_0,p_1)$ 上，$\alpha$ 递增、$\phi$ 递减，由下列导数可见，
+\[
+ \begin{aligned}
+ (H+2p)\alpha'\sin\alpha
+   &=\frac{2[H(1-H)+(4-H)p^2]}
+           {(1-p)^2\sqrt{(H-2p)(H+2p)}},\\
+ -\phi'&=\frac{\sqrt{1-l^2}}{(1-p)\sqrt{l^2-p^2}} .
+ \end{aligned}
+\]
+第一式方括号为 $H(1+p^2-H)+(4-2H)p^2>0$。两式右端均严格递增。$\Delta$ 在 $p_0$ 为负，在 $p_1$ 为正。仅当 $\Delta>0$ 时计算
+\[
+             J=(H+2p)(\alpha'-\phi')\tan\Delta .
+\]
+它从零严格增至无穷。对含 $\alpha'$ 的项，另用 $\sin\Delta/\sin\alpha=\cos\phi-\cot\alpha\sin\phi$ 递增。终点至少一个导数发散。因 (R9) 的目标函数在此区间的对数导数为 $(1-J)/(H+2p)$，唯一最大点就是 $J=1$ 的根。
+
+\sect{2\quad 从可行值到精确最优值}
+
+随附前稿 F《当压缩只能逐个坐标进行》第 04 节前四例使用同样的两段限制。旧值是某组矩阵达到的迹，本次求两个全局最优值。表中小数为近似值，最后一列为倍率。
+\[
+ \begin{array}{c|rrrr}
+  \qcc{例}&\qcc{旧值}& D& V& V/D\\\hline
+   1&0.740000&0.723416&0.745535&1.030575\\
+   2&0.272000&0.242824&0.277440&1.142556\\
+   3&0.099621&0.079669&0.100119&1.256689\\
+   4&0.013542&0.009903&0.013546&1.367900
+ \end{array}
+\]
+全部输入、达到最优的矩阵近似值和有理数区间见复核包。严格夹逼没有用浮点三角函数。在正角差区，目标函数为
+\[
+ \frac{(1+p)(p-l^2)\sqrt{H-2p}
+       +2\sqrt{p(1-l^2)(l^2-p^2)(1+p^2-H)}}{l(1-p)^2}.
+\]
+求导后比较两个有理数乘平方根之和的符号。仅在异号时平方。由单峰性二分，再对分子各因式和分母作向外取整。
+\par\endgroup
+\page{12}{四次方损失}{只有两条约束时，首项降到四次}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 对任意复矩阵的上界}
+
+只在 (R8) 的两项预算中取上确界，记为 $M_{\rm pair}(B)$。令 $t=|\operatorname{tr}AB|=V=2-\eta>1$。有正差距时，由 (R9) 可以取两项都紧的最优矩阵，$\sigma_2(BA)=l<\sigma_2(AB)$。通过奇异值分解与调相取
+\[
+ A=\operatorname{diag}(a,b)=\operatorname{diag}(c+h,c-h),\quad
+ B_{\rm mat}=\begin{pmatrix}x&y\\z&w\end{pmatrix},
+ \qquad ax+bw=t,\qquad v=(z+\bar y)/2,\quad f=(z-\bar y)/2 .
+\]
+这里 $B_{\rm mat}$ 为第二个矩阵。记 $s=\sigma_1(BA)$，$S=s+l$。有
+\[
+ \|BA\|_F^2-H=16ch\Re(v\bar f),\qquad
+ S^2-t^2\ge |az-b\bar y|^2=4|hv+cf|^2 .
+\]
+第二式用 $|\det B_{\rm mat}|\ge\Re\det B_{\rm mat}$ 展开。又 $s+\sqrt{H-l^2}\ge t$，因为两项均至少为 $\sigma_1(AB)$。由 $S+t\le4$ 并配方，
+\[
+ t-D\le(16/t)\Re((hv)\overline{cf})-|hv+cf|^2
+       \le16(4-t)h^2|v|^2/t^2 .
+\]
+置 $\rho=2-a-b\le\eta$。由 $I-\Re B_{\rm mat}\succeq0$ 得 $2(1-\rho)|v|\le\eta-\rho$，且 $2h\le\rho$。故 $h|v|\le(1-\sqrt{1-\eta})^2/4$，由在 $[0,\eta]$ 上最大化 $\rho(\eta-\rho)/(4(1-\rho))$ 得出。于是 $t-D\le\eta^4/32+O(\eta^5)$。
+
+\sect{2\quad 取到首项的实矩阵}
+
+取 $h>0$ 充分小，$c=1-h,\ f=3h^2/c,\ x=\sqrt{c^2-f^2}$。取 $A=\operatorname{diag}(1,1-2h)$，第二个矩阵两对角元均为 $x$，非对角元为 $h-f,h+f$。其算子范数为 $c+h=1$。预算按实际两段取。可行迹 $t=2cx$，上面两条平方差分别为 $48h^4,64h^4$。因此 $t-D\ge(24-32/t)h^4$，这里用 $s+\sqrt{H-l^2}\le2$ 和 $S+t\ge2t$。
+
+选 $2cx=2e^{-B}$，有 $h=B/2+O(B^2)$。结合上界与 $\eta\le2(1-e^{-B})$ 得
+\[
+                 M_{\rm pair}(B)=B^4/4+O(B^5).                  \tag{R10}
+\]
+式 (R2) 允许更多观测约束。两条预算的极值不代表所有测量方案。
+\par\endgroup
+\page{13}{等和分组}{把能否无损简化化为等和分组}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 指定一族观测限制}
+
+取 $n\ge2$，$m\ge n$，$k=m+1,\ d=m$。步数从 0 到 $m$。令 $L>0$，$q=e^{-L}$。规定
+\[
+          0<L_i\le L,\qquad \sum_{i=1}^m L_i=nL .
+\]
+以 $Q_i$ 表示漏掉第 $i$ 步的观测段。只用总量与秩一压缩误差，约束为
+\[
+ \begin{aligned}
+ \|Q_0\|_F^2&\le n q^2,\\
+ \|Q_i\|_F^2&\le q^2(n-1+e^{2L_i}),\qquad
+ e_1(Q_i)^2\le(n-1)q^2\qquad(1\le i\le m).
+ \end{aligned}                                                   \tag{R11}
+\]
+一般矩阵总能取到 $V=nq$。非负对角解能达到同一值，当且仅当 $L_1,\ldots,L_m$ 能分为 $n$ 组，每组的和恰等于 $L$。
+
+\sect{2\quad 证明对角解的必要性}
+
+总量约束与柯西不等式给出 $V\le nq$。若对角解取等，则整圈的前 $n$ 个坐标必须全为 $q$，漏 0 后也必须如此，第 0 步的这 $n$ 个因子都是 1。其余步骤的对应对角元记为 $e^{-x_{ij}}$。于是 $\sum_{i=1}^m x_{ij}=L$。
+
+漏掉 $i>0$ 后各项成为 $q e^{x_{ij}}$。由 (R11) 的秩一误差条件，除最大项外，所有项都只能等于 $q$，即第 $i$ 步至多缩小一个坐标。由总量条件，该步缩小的对数幅度不超过 $L_i$。因总需求和总容量都是 $nL$，每步必用满。按其缩小的坐标分组就得到要求的等和划分。矩形矩阵多出的坐标不能放松这些必要条件。
+
+反之，给定等和分组，每步只在所属组的坐标取 $e^{-L_i}$，其余取 1，第 0 步取单位，直接满足 (R11)。一般矩阵如何精确达到 $nq$ 见下一节。
+\par\endgroup
+\page{14}{实矩阵实现}{一般矩阵可以把一次缩放分给两个方向}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 指定前缀乘积的谱}
+
+先取 $n$ 阶实方阵。按原次序读入 $w_i=L_i/L\in(0,1]$，记累计和 $s_j=\sum_{i=1}^j w_i$。令 $u(s)$ 从左到右尽量填 1，其后放余数，再补零，总长 $n$，总和为 $s$。构造正定矩阵 $X_j$，使
+\[
+ X_0=I,\quad X_m=q^2 I,\qquad
+ \operatorname{spec}X_j=\{\exp(-2L u_a(s_j)):1\le a\le n\},
+ \quad X_{j-1}-X_j\succeq0\ \qcc{且秩为 1}.
+\]
+若只涉及一个尚未填满的坐标，直接减小对应特征值。若跨过整数，恰有两个坐标参与。在原正交特征基中，旧值为 $a,1$，新值为 $b,c$，满足 $0<b\le a\le c\le1$。其中 $b=q^2$，且 $c\ge a$ 源自 $w_j\le1$。
+
+在这两个坐标从 $\operatorname{diag}(a,1)$ 减去 $vv^\top$，其中
+\[
+          v_1^2=(a-b)(c-a)/(1-a),\qquad
+          v_2^2=(1-b)(1-c)/(1-a).
+\]
+真正跨越时 $a<1$。代入特征多项式即得两个根 $b,c$。每步都能保持实数。
+
+\sect{2\quad 由这些谱还原因子}
+
+置 $A_0=I,\ A_j=X_{j-1}^{-1/2}X_j^{1/2}$。因 $I-A_jA_j^\top$ 半正定且秩一，$A_j$ 是收缩，恰有一个奇异值小于 1。由行列式比值知该值为 $e^{-L_j}$。同时
+\[
+ A_1\cdots A_j=X_j^{1/2},\qquad A_1\cdots A_m=qI .
+\]
+因子都可逆，循环改变起点仍为 $qI$。故 $Q_0=qI,\ Q_i=qA_i^{-1}$，(R11) 每项都恰好取等。若原尺寸不同，只在前 $n$ 个坐标实施构造。
+
+例如 $n=2$、三次缩放都取 $2L/3$，任意子集之和都不等于 $L$。一般矩阵由上述过程得到 $2q$，而对角方案严格低于它。若换成 $L/2,L/2,L$，两者又相等。
+\par\endgroup
+\page{15}{分散缩放}{二阶时精确计算分组造成的损失}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 两坐标都不超过平均值}
+
+设 $n=2,m\ge3$，定义
+\[
+ \Delta=\min_{T\subseteq\{1,\ldots,m\}}
+          \left|\sum_{i\in T}L_i-L\right| .
+\]
+将整圈两个对角乘积写作 $qu,qv$。我们先处理 $u,v\le1$。这个分支的最大迹恰为
+\[
+                 q(1+e^{-\Delta/m}).                           \tag{R12}
+\]
+可忽略零乘积，因为此时这一分支的值不超过 $q$。每个漏 $i>0$ 的观测段选择一项为较大，允许并列。必有一个坐标在作为较大项的那些位置上，$L_i$ 之和不超过 $L-\Delta$。称该坐标为第一坐标，位置集为 $T$。有 $|T|\le m-1$。
+
+记第 0 步第一对角元为 $a_0$。由漏 0 的约束 $a_0\ge u/\sqrt{2-v^2}$。对 $i\in T$，第一项不超过 $q\sqrt{1+e^{2L_i}-v^2}\le q e^{L_i}/v$，其余不超过 $q$。对所有 $i>0$ 相乘，
+\[
+      (qu)^{m-1}a_0\le q^m e^{L-\Delta}v^{-|T|}.
+\]
+用 $\sqrt{2-v^2}\le1/v$ 得 $(uv)^m\le e^{-\Delta}$，故 $u+v\le1+uv\le1+e^{-\Delta/m}$。
+
+\sect{2\quad 达到上界}
+
+选取最接近 $L$ 且和不超过 $L$ 的子集 $T$，其和为 $L-\Delta$。置 $u=e^{-\Delta/m}$，第 0 步取 $(u,1)$。其余对角元取
+\[
+      (u e^{-L_i},1)\quad(i\in T),\qquad
+      (u,e^{-\beta_i})\quad(i\notin T),
+      \qquad\beta_i=L_i L/(L+\Delta).
+\]
+整圈乘积为 $(qu,q)$。漏 0 得 $(q,q)$。漏 $i\in T$ 得 $(q e^{L_i},q)$，漏 $i\notin T$ 得 $(q,q e^{\beta_i})$。所有预算均满足。这就证明了 (R12)。
+\par\endgroup
+\page{16}{集中缩放}{若一个坐标超过平均值}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 用一个实变量表示全部限制}
+
+仍取 (R11) 的二阶问题。若 $u>1$，必有 $v<1$。记 $x=\log u,\ y=-\log v$，第 $i$ 步对角元为 $(e^{-x_i},e^{-y_i})$。因存在 (R12) 的正值构造，零坐标另需比较。若 $v=0$，则 $u\le\sqrt2$ 且 $u\le1/q$，可把第二坐标各步改成足够小的正数，只要第一坐标各约束有余量。先将第一坐标各步等比例缩小，再取极限即可。所以取正坐标的上确界足够。
+
+取 $c$ 为 $\sum_{i=1}^m\min(c,L_i/L)=1+c$ 的最小非负根。有 $0<c\le1$，且至少两项 $L_i\ge cL$。这是因为左边减右边从 $-1$ 出发，在第二大权重处已非负。定义
+\[
+ \begin{gathered}
+ x_c=\tfrac12\log(2-e^{-2cL}),\qquad S(x)=-\tfrac12\log(2-e^{2x}),\\
+ \theta_i(x)=\max(0,-\tfrac12\log(1+e^{2L_i}-e^{2x})),\\
+ Y(x)=\big(L+S(x)+\sum_{i=1}^m\theta_i(x)\big)/m,\qquad
+ y(x)=\max(S(x),Y(x)).
+ \end{gathered}
+\]
+则完整答案是
+\[
+       \frac Dq=\max\left\{1+e^{-\Delta/m},
+                \ \max_{0\le x\le x_c}(e^x+e^{-y(x)})\right\}.    \tag{R13}
+\]
+
+\sect{2\quad 必要条件和达到方法}
+
+漏 0 得 $y-y_0\ge S(x)$，因第一项至少为 $q e^x$。漏掉 $i>0$ 时第二项必不大于 $q$，结合总量条件得 $y_i\le y-\theta_i(x)$。而 $\sum_{i>0}y_i=L+y-y_0\ge L+S(x)$，故 $y\ge y(x)$。
+
+对 $0\le x\le x_c<cL$，取 $x_0=0,\ y_0=y(x)-S(x)$。把 $L+S(x)$ 分到各区间 $[0,y(x)-\theta_i(x)]$，因 $\theta_i\le S$ 且总容量足够。把 $L-x$ 分到 $[0,(L_i-x)_+]$。总容量足够由 $\sum_i\min(x,L_i)\le L+x$ 得出。若 $L_i<x$，第一坐标的步长 $x_i=0$，由 $\theta_i$ 的定义保证总量。若 $L_i\ge x$，两项分别至多为 $q e^{L_i},q$。构造成立。
+\par\endgroup
+\page{17}{计算最优值}{只需一个交点和一次导数判别}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 为什么可以在指定区间停下}
+
+在 $x=x_c$ 时 $S=cL$。有 $\theta_i(x_c)\le(cL-L_i)_+$，因
+\[
+             e^{2L_i}-1+e^{-2cL}\ge e^{2L_i-2cL}.
+\]
+由 $c$ 的定义，$\sum_i(cL-L_i)_+=(m-1)cL-L$，故 $Y(x_c)\le S(x_c)$。任何 $x>x_c$ 都有 $u+v\le e^x+e^{-S(x)}$，而这个上限对 $0<x<\log\sqrt2$ 严格递减。因在 $x_c$ 处已达到它，不必再往右。$x=0$ 时构造同样可行，即使必要条件只对 $x>0$ 推出，也不影响 (R13)。
+
+\sect{2\quad 怎样计算最大点}
+
+$S-Y$ 从负值严格增至非负。事实上 $S'=e^{2x+2S}$，$\theta_i$ 仅在 $x>L_i$ 时有正导数 $e^{2x+2\theta_i}\le S'$，同时至多 $m-2$ 项为正。故存在唯一交点 $x_*$，其后目标严格递减。交点之前考察
+\[
+               K(x)=e^{-x-Y(x)}Y'(x).
+\]
+目标导数的符号为 $1-K(x)$ 的符号。把 $S$ 与各个导数为正的 $\theta_i$ 的一阶导数记为 $a_j$。在每个光滑区间，
+\[
+     (\log K)'=1+2\frac{\sum a_j^2}{\sum a_j}-Y'>0,
+\]
+因 $Y'=\sum a_j/m$。在导数跳变处 $K$ 只向上跳。故取 $K$ 首次达到或跳过 1 的位置与 $x_*$ 中较早者。若此前未达到 1，便用 $x_*$。
+
+\sect{3\quad 强信号的可手算情形}
+
+当 $e^{x_c+cL}<m/(m-1)$，由 $Y'\le(m-1)S'/m$ 知交点前 $K<1$。置 $z=e^{-2S(x_*)}$，则
+\[
+ z^{m-1}=q^2\prod_{i=1}^m\min(1,e^{2L_i}-1+z).
+\]
+取交点对应的根，第二分支的值为 $\sqrt{2-z}+\sqrt z$。例如三个等重步长时，$c=1/2,\ \Delta=L/3$，$z=q$。对充分小的 $L$，第二分支胜出，故最优倍率为 $2/(\sqrt{2-q}+\sqrt q)=1+L^2/8+O(L^3)$。
+\par\endgroup
+\page{18}{极端权重}{固定信号，在这族二阶例子里找最坏输入}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 只需要三步非平凡缩放}
+
+固定 $L>0$，允许在 (R11) 的二阶模型中改变 $m$ 与步长。因为 $V=2q$ 固定，求最大倍率等于求最小 $D$。$m=2$ 时必能等分。其余情形只须考虑
+\[
+     m=3,\qquad (L_1,L_2,L_3)=(L-\Delta,L-\Delta,2\Delta),
+                \qquad 0\le\Delta\le L/3 .                     \tag{R14}
+\]
+若有一步至少 $2L/3$，立知 $\Delta\le L/3$。否则把步长累加到刚达到 $2L/3$，和小于 $4L/3$，结论仍成立。(R14) 的最小分组偏差恰为 $\Delta$。
+
+各步均不超过 $L-\Delta$。故 (R14) 补零后按降序的所有前缀和都不小于原向量，总和相等。对固定 $x$，函数 $a\mapsto\max(0,-\tfrac12\log(1+e^{2a}-e^{2x}))$ 在 $a\ge0$ 上凸，因未截断的部分二阶导数非负。由凸函数的主序不等式，换为该向量只会增加 $\sum\theta_i(x)$。同理，因 $\min(x,a)$ 关于 $a$ 凹，$x_c$ 只会增大。
+
+在原 $[0,x_c]$ 上，第二分支目标因而不会上升。超出部分不超过原端点的 $e^{x_c}+e^{-S(x_c)}$。零步长可视为极限，也可直接代入 $\theta_i=S$。去掉补零时 $Y-S$ 的分子不变、分母从 $m$ 减到 3，故 $\max(S,Y)$ 不会减小。同时 $1+e^{-\Delta/m}$ 不会增大。这样就证明了 (R14)。$\Delta=0$ 对应可等分的边界，不会产生严格损失。
+
+\sect{2\quad 只比较两个单调函数}
+
+在 (R14) 中，增大 $\Delta$ 使向量在主序下变得更均匀。由相同论证，第二分支最优值连续且不减，而第一分支严格递减。连续性也可由 (R13) 将区间线性缩放到 $[0,1]$ 后直接得到，此时 $c=\max(1/2,1-2\Delta/L)$。
+
+若两支相交，取交点即最坏输入。若不相交，取 $\Delta=L/3$。这是该族输入的全局结论。它没有对所有观测预算同时求精确的有限信号最优值。
+\par\endgroup
+\page{19}{分界与范围}{不同结论分别适用于哪些输入}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 为什么接近零的分组偏差仍值得注意}
+
+对 (R14) 取 $L\downarrow0$。在 $\Delta=O(L^2)$ 时，$c=1-2\Delta/L$，且第 17 节的交点先于导数停止。前两个大步长处 $\theta_i=0$，故交点的 $z$ 满足
+\[
+        z^2=q^2\min(1,e^{4\Delta}-1+z).
+\]
+若取到 1 则 $z=q$，与 $e^{4\Delta}-1+q<1$ 矛盾。故由二次方程，$z=q^2+O(L^2)$。第二分支的值为 $2-L^2+O(L^3)$，第一分支为 $2-\Delta/3+O(\Delta^2)$。
+
+取 $\Delta=2L^2$ 和 $4L^2$ 时两支次序互换，故最坏交点满足 $\Delta=3L^2+O(L^3)$。对应倍率为 $1+L^2/2+O(L^3)$。令 $B=L$，这也独立达到 (R2) 的二阶首项，所需的只有四步看三步。直接令 $\Delta=0$ 却没有任何差距，取极限时不能提前把小项删掉。
+
+\sect{2\quad 主结论的边界}
+
+第 01 至 08 节允许改变整个测量表，(R1) 的常数不依赖维度。固定维度时误差按二次方缩小，$n$ 在 $1/B$ 附近时进入另一个范围。$n>2$ 的最佳首项尚未求出。有限信号界中为了使反证简短使用了保守的常数。
+
+第 09 至 12 节只限制两个起点上的总量和秩一误差。每组预算可由一个单调方程算出最优值。高信号的四次方结论限于这一模型。
+
+第 13 至 19 节把等和分组嵌入一族矩阵预算。允许坐标混合时的等号构造适用于任意维度，精确的非零损失公式限于二阶。这个例子也说明，知道某一表格能够取到满值，不能推出邻近表格也能取到。
+
+\sect{3\quad 证据的范围}
+
+以上推导针对矩阵乘积和迹。未测量实际图像、神经网络或物理设备的行为。附带计算能检验具体输入、符号和误差范围，不替代对全部参数的证明。未核实首创性，未经独立同行评审。
+\par\endgroup
+\end{document}

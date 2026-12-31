@@ -1,0 +1,18 @@
+{
+  "name": "cyclic-hierarchy-local.zip",
+  "sha256": "3f20fe92a93155976064bdb8b409af6416d9861cc10817c33ed4d33e72d06da9",
+  "results": {
+    "files": 29,
+    "checks": [
+      "lower_test",
+      "transport_test",
+      "schedule_test",
+      "audit_test"
+    ],
+    "equations": 503,
+    "layouts": 4571,
+    "pairs": 4236,
+    "schedules": 554,
+    "scope": "Finite checks only. No formal proof, independent review or priority claim."
+  }
+}

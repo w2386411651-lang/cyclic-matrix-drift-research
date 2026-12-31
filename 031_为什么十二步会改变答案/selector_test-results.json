@@ -1,0 +1,58 @@
+{
+  "status": "pass",
+  "counts": {
+    "direct_graphs": 56,
+    "direct_cycles": 6856,
+    "parameter_pairs": 1521,
+    "visible_pairs": 196,
+    "beyond_one": 761,
+    "feasible_types": 2479,
+    "paths": 4235,
+    "arcs": 55022,
+    "direct_triples": 3093,
+    "multisegment_triples": 190,
+    "windows": 206532,
+    "slider_points": 40
+  },
+  "tolerance": 1e-08,
+  "max_absolute_or_excess": {
+    "integer_checks": 0
+  },
+  "first": [
+    12,
+    9
+  ],
+  "examples": [
+    [
+      9,
+      6,
+      "1"
+    ],
+    [
+      12,
+      9,
+      "4/3"
+    ],
+    [
+      14,
+      9,
+      "1"
+    ],
+    [
+      15,
+      11,
+      "4/3"
+    ],
+    [
+      15,
+      12,
+      "3/2"
+    ],
+    [
+      18,
+      15,
+      "8/5"
+    ]
+  ],
+  "scope": "Direct search through k=17. Exact arithmetic comparison through k=80. No asymptotic proof."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "counts": {
+    "intervals": 146848,
+    "anchor_problems": 25488,
+    "positive_allocations": 5712,
+    "sharp_positive_energy": 4752,
+    "inputs": 5456
+  },
+  "arithmetic": "integer"
+}

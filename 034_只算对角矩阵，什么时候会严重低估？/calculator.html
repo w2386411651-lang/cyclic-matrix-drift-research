@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>低估的代价 · 矩阵实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142f38;font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1032px;margin:auto;padding:25px 34px 42px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:14px;border-bottom:1px solid #739590;padding:0 0 13px}
+header b{letter-spacing:.08em}header span,p,small,footer,.muted{color:#47646c}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.22;margin:27px 0 9px;letter-spacing:-.04em}
+h2{margin:0 0 8px;font-size:21px}p{margin:0 0 16px}
+a{color:#006157;text-underline-offset:4px}
+section{display:grid;grid-template-columns:36% minmax(0,1fr);background:white;border-top:3px solid #00675e;border-bottom:1px solid #bdd0cb;margin:21px 0}
+article,aside{padding:23px 26px}aside{background:#e7f0ed}article{min-width:0}
+label{font-size:15px;font-weight:600}output{color:#00635b;font:bold 21px/1.5 Consolas,monospace}
+input[type=range]{width:100%;accent-color:#00675e;display:block;margin:8px 0 16px;cursor:pointer}
+button{cursor:pointer;background:white;border:1px solid #88a8a6;font:inherit;font-size:.9rem;min-height:34px;border-radius:5px;color:inherit;padding:3px 8px}
+button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+button:hover{border-color:#00675e;box-shadow:inset 0 0 0 1px #00675e}
+nav{display:flex;gap:6px;margin-top:-4px;margin-bottom:19px}nav button{flex:1}
+:focus-visible{outline:3px solid #a85428;outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.65}.result{font:600 clamp(23px,6.2vw,44px)/1.08 Consolas,monospace;color:#00675e;letter-spacing:-.04em;margin:6px 0 12px}
+.hint{background:#fff3dc;padding:10px 13px;font-size:14px;color:#744022}
+.kpi{display:flex;gap:12px 25px;flex-wrap:wrap;margin-bottom:11px}.kpi b{font:600 18px/1.55 Consolas,monospace}
+svg{display:block;width:100%;overflow:visible;font:14px Consolas,sans-serif;color:#46636a}
+details{border-top:1px solid #abc5c1;margin:14px 0 4px;padding-top:13px}
+summary{cursor:pointer;font-weight:bold;color:#005850}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;text-align:right;font:15px/1.5 Consolas,monospace}
+th,td{padding:7px 10px;border-bottom:1px solid #ccdad8}th:first-child,td:first-child{text-align:left}th{font:600 14px/1.6 "Microsoft YaHei",sans-serif}tr.special{background:#fff2d9}
+#second{margin-top:29px;padding-top:21px;border-top:2px solid #10333c}
+#second b{color:#006157}#bounds{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:end}
+select{display:block;font:inherit;color:inherit;min-width:96px;margin-top:5px;padding:6px 10px;background:white;border-radius:4px;border:1px solid #94aaa8}
+#ratio{font-size:28px;color:#006157;margin-left:8px}
+footer{margin-top:21px;padding-top:17px;border-top:1px solid #739590;font-size:13px;flex-wrap:wrap}
+@media(max-width:730px){main{padding:17px 15px 26px}section{display:block}article,aside{padding:17px}header{font-size:12px}th,td{padding:7px 4px;font-size:13px}#ratio{margin-left:0}svg{font-size:17px}h1{margin:21px 0 9px}}
+#trace{white-space:nowrap}#gamma{margin-top:20px}#gamma input{display:block;width:min(100%,540px)}.g{color:#00675e;font-weight:bold}#trace sup{font-size:12px}#extra{margin-bottom:16px}#math{padding:11px 0}#result{font-size:1.11rem}
+@media(max-width:890px){section{display:block}} @media(max-width:400px){header span{font-size:11px}nav button{padding:5px 1px}}
+</style></head><body><main>
+<header><b>矩阵分析　/　交互实验</b><span>本地研究稿　·　2026.12.30</span></header>
+<h1>只算对角矩阵，会低估多少？</h1>
+<p>六个变换连成环，每一步都不能拉长向量。每次观察连续四步，限制一段的总大小，以及另一段压缩到秩一后的误差。看一看，允许各方向混合后，整圈的最大绝对迹能提高多少。</p>
+<section><aside>
+<div class="line"><label for="n">矩阵维度 n</label><output id="on" for="n"></output></div><input type="range" min="2" max="256" id="n" value="4">
+<nav aria-label="示例参数"><button>4 维</button><button>16 维</button><button>64 维</button><button>256 维</button></nav>
+<div class="line"><label for="d">参数 δ</label><output id="od" for="d"></output></div><input type="range" min="1" max="50" id="d" value="25">
+<div class="line"><label for="x">参数 x</label><output id="ox" for="x"></output></div><input type="range" min="4" max="2000" id="x" value="9">
+<small>减小 δ 或增大 x，构造出的比值会更接近上限。同时，能实际得到的迹也会变小。</small>
+</aside><article aria-live="polite">
+<small>本例能证明的最低倍率 · 向下取四位小数</small><div class="result" id="best"></div>
+<div class="kpi"><div><small>同维度最坏上限</small><b id="lim"></b></div><div><small>本例构造出的绝对迹</small><b id="trace"></b></div></div>
+<svg viewBox="0 0 480 163" role="img" aria-label="固定另外两个参数，随维度变化的倍率下界与最坏上限。" id="plot"></svg>
+<small id="extra">虚线为理论上限 √n，实线为本例保证的倍率，圆点为当前维度。</small>
+<div class="hint" id="note"></div>
+</article></section>
+<details><summary>怎样核对这两个数？</summary>
+<div id="math"></div><p>令 t = (δ/x) 的 n−1 次方。一般矩阵的可行迹为 n(1−δ)t。对角矩阵的绝对迹不超过 [√n + (n−1)(1−δ)/(x−1)]t。相除时可以消掉 t，得到倍率下界。页面用对数计算迹，避免极小值被直接算成零。</p>
+<p>论文第 5 页给出约束和矩阵。当 n = 4、δ = 1/4、x = 9，倍率至少为 96/73，可行迹恰为 1/15552。页面显示的是可行迹和比值下界，一般最优值可能更高。</p></details>
+<div id="second"><h2>追求大倍数要付出什么代价？</h2>
+<p>这条必要条件适用于所有只限定同一个压缩秩、每段至少覆盖半圈的情形。它与上方具体构造的参数无关。</p>
+<div id="gamma"><div class="line"><label for="r">假设低估至少多少倍</label><output id="or" for="r"></output></div>
+<input id="r" type="range" min="4" max="100" value="10">
+<div id="result"></div></div></div>
+<footer><span>
+</main><script>
+'use strict'
+const samples=[[4,25,9],[16,10,41],[64,5,161],[256,1,1601]]
+function calc(n,d,x){
+ const a=1-d/100,t=(n-1)*Math.log10(d/(100*x))
+ const ratio=Math.max(1,n*a/(Math.sqrt(n)+(n-1)*a/(x-1)))
+ const log=t+Math.log10(n*a)
+ return {ratio,log,t,cap:Math.sqrt(n)}
+}
+function lower(n,d,x){
+ const N=BigInt(n),A=BigInt(100-d),B=BigInt(x-1),num=N*A*B*10000n
+ function enough(i){
+  const q=BigInt(i),left=num-q*(N-1n)*A
+  return left>=0 && left*left>=N*(100n*B*q)**2n
+ }
+ let l=10000,h=160001
+ while(h-l>1){let m=Math.floor((h+l)/2);if(enough(m))l=m;else h=m}
+ return l/10000
+}
+function cost(r){return ((r*r-3)*Math.log(r)-1)/Math.LN10}
+const el=id=>document.getElementById(id),num=id=>+el(id).value,show=(id,v)=>{el(id).textContent=v}
+function graph(n,d,x){
+ const ax=i=>38+417*(i-2)/254,ay=v=>133-7.65*v
+ let lines='',hi=[],lo=[]
+ for(let j of [0,4,8,12,16])lines+='<path d="M38 '+ay(j)+'h417" stroke="#dde6e4"/><text fill="#47646c" x="29" y="'+(4+ay(j))+'" text-anchor="end">'+j+'</text>'
+ for(let h of [2,64,128,192,256])lines+='<text x="'+ax(h)+'" y="154" text-anchor="middle" fill="#47646c">'+h+'</text>'
+ for(let i=2;i<=256;i++){
+  const f=calc(i,d,x)
+  hi.push(ax(i)+','+ay(f.cap));lo.push(ax(i)+','+ay(f.ratio))
+ }
+ el('plot').innerHTML=lines+'<polyline points="'+hi.join(' ')+'" stroke-dasharray="5 4" stroke="#869791" stroke-width="2" fill="none"/><polyline points="'+lo.join(' ')+'" stroke="#00675e" stroke-width="2.6" fill="none"/><circle cx="'+ax(n)+'" cy="'+ay(calc(n,d,x).ratio)+'" r="4.6" fill="#b54b1c" stroke="white"/><text x="471" y="154" fill="#47646c">n</text>'
+}
+function update(){
+ const n=num('n'),d=num('d'),x=num('x'),r=num('r')
+ const f=calc(n,d,x),l=lower(n,d,x),p=Math.floor(f.log)
+ show('on',n);show('od',(d/100).toFixed(2));show('ox',x);show('or',r+' 倍')
+ show('best',l.toFixed(4)+' 倍');show('lim',f.cap.toFixed(4)+' 倍')
+ el('trace').innerHTML=(10**(f.log-p)).toFixed(4)+' × 10<sup>'+p+'</sup>'
+ show('note',f.log< -324?'构造出的迹太小，普通双精度会显示为零。这里先约去共同因子，再算倍率。':l>1?'在同一组约束下，这个例子已经超过所有对角解。':'这组参数只能保证至少 1 倍，可以试试上方的预设。')
+ show('math','本例的 log₁₀ t 约为 '+f.t.toFixed(6)+'，log₁₀ 绝对迹约为 '+f.log.toFixed(6)+'。')
+ graph(n,d,x)
+ el('result').innerHTML='一般最优值除以受限的秩，必须小于 <span class="g">10<sup>−'+Math.floor(cost(r))+'</sup></span>。'
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',samples[i].join()===[n,d,x].join()))
+}
+document.querySelectorAll('button').forEach((b,i)=>b.addEventListener('click',()=>{[el('n').value,el('d').value,el('x').value]=samples[i];update()}))
+for(let id of ['n','d','x','r'])el(id).addEventListener('input',update)
+update()
+</script></body></html>

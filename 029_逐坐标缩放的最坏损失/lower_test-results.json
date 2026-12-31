@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "counts": {
+    "long": 1600,
+    "containing_both": 11622,
+    "layouts": 3160,
+    "two_d_equals_k": 39,
+    "two_d_equals_k_plus_one": 40,
+    "short": 1560,
+    "tangent_tests": 10428,
+    "scalar_cases": 474,
+    "ratio_checks": 18
+  },
+  "arithmetic": "78-digit decimal",
+  "C1": [
+    {
+      "t": "0.25",
+      "certificate": "0.1245117187500000000000"
+    },
+    {
+      "t": "0.025",
+      "certificate": "0.2374296386718750000000"
+    },
+    {
+      "t": "0.00025",
+      "certificate": "0.2498749921953120117188"
+    },
+    {
+      "t": "2.5E-7",
+      "certificate": "0.2499998749999921875078"
+    },
+    {
+      "t": "2.5E-13",
+      "certificate": "0.2499999999998750000000"
+    },
+    {
+      "t": "2.5E-19",
+      "certificate": "0.2499999999999999998750"
+    }
+  ]
+}

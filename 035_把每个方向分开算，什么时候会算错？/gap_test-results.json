@@ -1,0 +1,46 @@
+{
+  "certificate": {
+    "D_strictly_below": "32013/500",
+    "V_over_D_strictly_above": "128000/32013",
+    "d": 4,
+    "delta": "1/1000",
+    "k": 6,
+    "m0": 1,
+    "n": 256,
+    "root_bounds": [
+      "1000001/1000000",
+      "1/9999"
+    ],
+    "x": 100000000
+  },
+  "counts": {
+    "Cy10_diagonal_witnesses": 96,
+    "Cy12_feasible_diagonals": 216,
+    "comparisons": 2430,
+    "exact_Cy11_roots": 3,
+    "exact_diagonal_ceiling": 1,
+    "exact_fourth_root_bound": 1,
+    "exact_orbit_closures": 9,
+    "exact_ratio_bound": 1,
+    "exact_recovered_segments": 38,
+    "exact_square_root_bound": 1,
+    "exact_trace_n": 3
+  },
+  "max_absolute_or_excess": {
+    "Cy10_attained_lower": 1.1102230246251565e-15,
+    "Cy10_norms": 1.2212453270876722e-15,
+    "Cy10_ratio": 1.1102230246251565e-15,
+    "Cy11_tail": 0.0,
+    "Cy12_norm_budget": 2.9103830456733704e-11,
+    "Cy12_part": 0.0,
+    "Cy12_restricted_Holder": 2.220446049250313e-16,
+    "Cy12_tail_budget": 5.551115123125783e-17,
+    "Cy12_total": 0.0,
+    "J_delta_F_squared": 0.0,
+    "recovered_diagonal_products": 6.661338147750939e-16,
+    "recovered_diagonal_segments": 2.9103830456733704e-11
+  },
+  "seed": 30123072,
+  "status": "pass",
+  "tolerance": 1e-08
+}

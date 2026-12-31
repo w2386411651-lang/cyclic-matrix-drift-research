@@ -1,0 +1,24 @@
+{
+  "name": "cyclic-closure-local.zip",
+  "sha256": "2195f8274d711657678511ae3bba33ec7dcbe301cdff5d21d443941d7e40f952",
+  "results": {
+    "files": 45,
+    "checks": [
+      "counter_test",
+      "geometry_test",
+      "selector_test",
+      "joint_test",
+      "price_test"
+    ],
+    "equations": 862,
+    "price_cases": 120,
+    "direct_triples": 3093,
+    "parameter_pairs": 1521,
+    "first": [
+      12,
+      9
+    ],
+    "exact_cases": 3,
+    "scope": "Finite checks only. No formal proof, independent review or priority claim."
+  }
+}

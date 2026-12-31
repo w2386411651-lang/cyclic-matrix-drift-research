@@ -1,0 +1,304 @@
+{
+  "status": "pass",
+  "scope": "Two tables, four rows, ABAA/AABA/ABBA/ABAB, all interval checks",
+  "scale": 100000000000000,
+  "medium_total": 112466,
+  "ranges": [
+    {
+      "X": [
+        "3",
+        "4"
+      ],
+      "step": ".25",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 4,
+          "accepted": 202,
+          "depth": 10,
+          "min_margin": 60403673614
+        },
+        {
+          "word": "ABAA",
+          "slices": 4,
+          "accepted": 205,
+          "depth": 10,
+          "min_margin": 11099795492
+        },
+        {
+          "word": "ABBA",
+          "slices": 4,
+          "accepted": 257,
+          "depth": 12,
+          "min_margin": 28727863993
+        },
+        {
+          "word": "ABAB",
+          "slices": 4,
+          "accepted": 168,
+          "depth": 9,
+          "min_margin": 27370539666
+        }
+      ]
+    },
+    {
+      "X": [
+        "4",
+        "6"
+      ],
+      "step": ".5",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 4,
+          "accepted": 337,
+          "depth": 9,
+          "min_margin": 29010312150
+        },
+        {
+          "word": "ABAA",
+          "slices": 4,
+          "accepted": 234,
+          "depth": 9,
+          "min_margin": 21600652767
+        },
+        {
+          "word": "ABBA",
+          "slices": 4,
+          "accepted": 305,
+          "depth": 12,
+          "min_margin": 6730347954
+        },
+        {
+          "word": "ABAB",
+          "slices": 4,
+          "accepted": 192,
+          "depth": 8,
+          "min_margin": 137446932572
+        }
+      ]
+    },
+    {
+      "X": [
+        "6",
+        "12"
+      ],
+      "step": "1",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 6,
+          "accepted": 834,
+          "depth": 13,
+          "min_margin": 7615715647
+        },
+        {
+          "word": "ABAA",
+          "slices": 6,
+          "accepted": 950,
+          "depth": 14,
+          "min_margin": 31378963551
+        },
+        {
+          "word": "ABBA",
+          "slices": 6,
+          "accepted": 953,
+          "depth": 18,
+          "min_margin": 7182157390
+        },
+        {
+          "word": "ABAB",
+          "slices": 6,
+          "accepted": 686,
+          "depth": 13,
+          "min_margin": 9574141476
+        }
+      ]
+    },
+    {
+      "X": [
+        "12",
+        "20"
+      ],
+      "step": "2",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 4,
+          "accepted": 831,
+          "depth": 17,
+          "min_margin": 105564862276
+        },
+        {
+          "word": "ABAA",
+          "slices": 4,
+          "accepted": 1747,
+          "depth": 19,
+          "min_margin": 54701611248
+        },
+        {
+          "word": "ABBA",
+          "slices": 4,
+          "accepted": 1266,
+          "depth": 22,
+          "min_margin": 8601231957
+        },
+        {
+          "word": "ABAB",
+          "slices": 4,
+          "accepted": 813,
+          "depth": 17,
+          "min_margin": 105564862276
+        }
+      ]
+    },
+    {
+      "X": [
+        "20",
+        "40"
+      ],
+      "step": "5",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 4,
+          "accepted": 1323,
+          "depth": 25,
+          "min_margin": 11135828439
+        },
+        {
+          "word": "ABAA",
+          "slices": 4,
+          "accepted": 3954,
+          "depth": 26,
+          "min_margin": 2420039033
+        },
+        {
+          "word": "ABBA",
+          "slices": 4,
+          "accepted": 2418,
+          "depth": 30,
+          "min_margin": 4840880067
+        },
+        {
+          "word": "ABAB",
+          "slices": 4,
+          "accepted": 1305,
+          "depth": 25,
+          "min_margin": 11135828439
+        }
+      ]
+    },
+    {
+      "X": [
+        "40",
+        "80"
+      ],
+      "step": "10",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 4,
+          "accepted": 1886,
+          "depth": 32,
+          "min_margin": 8475436259
+        },
+        {
+          "word": "ABAA",
+          "slices": 4,
+          "accepted": 9113,
+          "depth": 33,
+          "min_margin": 2740138458
+        },
+        {
+          "word": "ABBA",
+          "slices": 4,
+          "accepted": 4369,
+          "depth": 36,
+          "min_margin": 4433937862
+        },
+        {
+          "word": "ABAB",
+          "slices": 4,
+          "accepted": 1883,
+          "depth": 32,
+          "min_margin": 8475436259
+        }
+      ]
+    },
+    {
+      "X": [
+        "80",
+        "160"
+      ],
+      "step": "20",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 4,
+          "accepted": 2744,
+          "depth": 38,
+          "min_margin": 197556264719
+        },
+        {
+          "word": "ABAA",
+          "slices": 4,
+          "accepted": 20340,
+          "depth": 39,
+          "min_margin": 315987568
+        },
+        {
+          "word": "ABBA",
+          "slices": 4,
+          "accepted": 8936,
+          "depth": 44,
+          "min_margin": 30442871
+        },
+        {
+          "word": "ABAB",
+          "slices": 4,
+          "accepted": 2738,
+          "depth": 38,
+          "min_margin": 197556264719
+        }
+      ]
+    },
+    {
+      "X": [
+        "160",
+        "256"
+      ],
+      "step": "40",
+      "summary": [
+        {
+          "word": "AABA",
+          "slices": 3,
+          "accepted": 2569,
+          "depth": 42,
+          "min_margin": 46910976848
+        },
+        {
+          "word": "ABAA",
+          "slices": 3,
+          "accepted": 26842,
+          "depth": 43,
+          "min_margin": 277648465
+        },
+        {
+          "word": "ABBA",
+          "slices": 3,
+          "accepted": 9501,
+          "depth": 48,
+          "min_margin": 2084439
+        },
+        {
+          "word": "ABAB",
+          "slices": 3,
+          "accepted": 2565,
+          "depth": 42,
+          "min_margin": 46910976848
+        }
+      ]
+    }
+  ]
+}

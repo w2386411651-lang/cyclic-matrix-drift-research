@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Many-sided coverage: cost, compression and finite rows},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.5pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.5pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 连续优化 \quad / \quad 多侧覆盖的成本极限}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 多侧优化 \quad / \quad 本地研究稿}\par\vspace{15pt}
+{\cf 多侧覆盖的成本极限}\par\smallskip
+{\cc\color{accent} 允许更多侧参与，最多能省下多少}\par\vspace{14pt}
+\sect{一个有上限的改进}
+有多张表可供检查，每次取通过检查的最长前缀。全部表都要计入成本。目标很大时，如果把两张表的最低成本折算成 100，三张表只需 75。即使表的数量可以任意增加，最终仍至少要付出约 72.71。\par
+\medskip
+\begingroup\setlength{\unitlength}{1pt}
+\begin{picture}(455,135)
+\put(0,109){\makebox(58,15)[l]{\cb 两侧}}
+\put(67,116){\color[HTML]{436B81}\linethickness{13pt}\line(1,0){300}}
+\put(378,109){\makebox(74,15)[l]{$100$}}
+\put(0,77){\makebox(58,15)[l]{\cb 三侧}}
+\put(67,84){\color{accent}\linethickness{13pt}\line(1,0){225}}
+\put(303,77){\makebox(78,15)[l]{$75$}}
+\put(0,45){\makebox(58,15)[l]{\cb 四侧}}
+\put(67,52){\color{accent}\linethickness{13pt}\line(1,0){218.237}}
+\put(297,45){\makebox(85,15)[l]{$72.74575$}}
+\put(0,13){\makebox(58,15)[l]{\cb 不限}}
+\put(67,20){\color[HTML]{B85026}\linethickness{13pt}\line(1,0){218.130}}
+\put(297,13){\makebox(85,15)[l]{$72.70989$}}
+\end{picture}\par\endgroup
+{\cnsmall\color{graytext} 横条从零开始。比较的是目标长度趋于无穷时的模型成本。行数允许任意增加。}\par
+\sect{有限行也能做到多少}
+目标取一百万，三张表中两张各填一行，第三张留空。只靠这两行，就能比任意两侧方案至少节省 $24.09\%$。留空一张表会缩小必须检查的范围。第 16 节逐项核算，并解释这一条件。\par
+\sect{反复交替有没有必要}
+固定任意有限侧数，目标充分大时，存在一个最低成本的连续方案，每侧只需负责一个区间。这个结论给出精确的结构。适用门槛可以依赖侧数。\par
+\vfill
+{\cnsmall\color{graytext} 作者说明 \quad 数学尚待独立同行复核。}\par\page{01}{核心结论}{侧数与行数共同决定成本}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+固定目标 $X$，允许 $n\ge2$ 侧，合计至多 $k\ge1$ 行。记最低总成本的下确界为 $J_{n,k}(X)$。连续问题允许每侧任取非负平方可积的斜率，最低成本记为 $J_n(X)$。完整规则见第 02 节。
+
+\sect{1\quad 与侧数和行数无关的误差界}
+
+定义 $m=\min(n-1,k)$，在连续问题中用 $m=n-1$。令
+\[
+ C_m=\min_{0=x_0\le\cdots\le x_m=1}
+           \sum_{i=1}^{m} x_i(1-x_{i-1})^2 .                       \tag{M1}
+\]
+\badge{定理一}\quad 对所有 $X\ge128$，上述任一种成本 $J$ 均满足
+\[
+ \frac{C_m}{4}(X-4\sqrt X-1)^3\le J\le \frac{C_m}{4}X^3 .         \tag{M2}
+\]
+两端使用同一个常数。即使 $n,k$ 随 $X$ 变化，也有 $4J/X^3=C_m+O(X^{-1/2})$，误差常数统一。$C_1=1$，$C_2=3/4$。$C_m$ 严格递减，极限为 $0.72709891882938784255\ldots$。
+
+\sect{2\quad 精确结构和下一项}
+
+\badge{定理二}\quad 固定 $n$，对所有充分大的 $X$，连续问题存在每侧只负责一段的最优方案。允许任意可测的交替方式也不能进一步降低成本。第 09 至 13 节给出证明。
+
+\badge{定理三}\quad 固定 $m=n-1$，连续成本低于首项的量为 $A_m X^2\log X+O(X^2)$。若总行数恰限于 $m$，这个量仅为 $B_m X+O(1/X)$。第 14、15 节给出系数和更精细的展开。
+
+附录另证每侧只接手一次时，第三侧产生严格收益的目标分界。附录的记号独立定义。
+\par\endgroup
+\page{02}{模型}{一张空表也会改变规则}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 右端点与严格门槛}
+
+每张表从零开始，行长为正，行内斜率 $V$ 为非负常数。行用完后斜率延拓为零。每侧分别记
+\[
+ H(y)=\int_0^y V^2,\quad E=H(\infty),\quad
+ m(y)=\frac{1+\int_0^y V}{y},\quad Z(y)=ym(y)^2-H(y).
+\]
+这里带自变量的 $m(y)$ 表示状态，整数 $m$ 只表示分段数量。$Z'=-(m(y)-V(y))^2$，故右端点 $Z>z$ 的所有行构成前缀，长度记为 $Q(z)$。空表有 $E=Q=0$。以 $e=\min_i E_i$，要求
+\[
+ \max_{1\le i\le n}Q_i(z)\ge X-z\qquad(z>-e).                     \tag{M3}
+\]
+总成本为 $\sum_i E_i$。若有空表，只需检查正门槛。若每侧都有正能量，还要检查负门槛。这一差别贯穿全文。
+
+\sect{2\quad 连续问题}
+
+允许非负 $L^2(0,\infty)$ 斜率。称一侧覆盖 $y$，若
+\[
+ \delta(y)=Z(y)+y-X\ge0 .
+\]
+要求每个 $y>0$ 至少有一侧覆盖。有限可行表满足此条件。当 $y<X+e$ 用 $z=X-y$，其后由最小能量侧自动覆盖。空表在连续问题中对应零斜率。
+
+连续极小值存在。取极小化序列，总能量有界，各侧斜率有共同的弱收敛子列。非负性保留。每个固定位置的斜率积分收敛，平方积分弱下半连续，有限侧的最大余量因而在极限中仍非负。总成本弱下半连续，给出极小值。
+
+本文比较同一目标下的最低成本。前稿另有对目标长度加权后求最高分的问题，两者的分界参数不能混用。
+\par\endgroup
+\page{03}{唯一极小链}{分段泛函只有一个极小点}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 每新增一段都有收益}
+
+(M1) 的可行集紧。$m=1$ 时值为 1。若末段为 $x$ 到 1，插入 $y=1-(1-x)^2/2$，成本下降
+\[
+ (1-x)^2-y(1-x)^2-(1-y)^2=(1-x)^4/4>0 .
+\]
+对 $x<1$ 有 $x<y<1$。相邻两点相等时可删去重复点而不增加成本。因此归纳得到 $C_{m+1}<C_m$，且任一极小链严格递增。
+
+\sect{2\quad 为什么不会有两组解}
+
+记 $t_i=1-x_i$，则 $t_0=1,t_m=0$。当 $m\ge2$，极小点在内部，满足
+\[
+ 2t_i(1-t_{i+1})=t_{i-1}^2,\qquad 1\le i<m .                    \tag{M4}
+\]
+若有两个极小点，沿连线的目标是至多三次的多项式。减去最小值后两个端点都是二重根，故全段恒为零。连线上每一点都满足 (M4)。第一式要求两个仿射函数 $t_1$ 和 $1-t_2$ 之积恒为正的常数，所以两者都恒定。依次代入可知所有坐标相同。
+
+极小点处的海森矩阵正定。它半正定，若存在非零零方向，沿该方向的一、二阶项均为零，三阶项若非零便不可能极小。于是又出现一整段极小点，矛盾。
+
+\sect{3\quad 前三个系数}
+
+两段时 $x_1=1/2$，$C_2=3/4$。三段时 $t_1=(\sqrt5-1)/2$，$t_2=t_1^2/2$。代入得到 $C_3=0.7274575140626314\ldots$。这三种分段分别对应行数足够时的两侧、三侧和四侧。
+\par\endgroup
+\page{04}{侧数不限}{任意多侧的收益也有上限}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 剩余长度迅速缩小}
+
+当 $m\ge3$，海森矩阵除以 2 后，左上两行两列的主子式为 $x_2x_3-t_1^2>0$。代入 (M4) 得 $4t_1t_2<1$。又 $t_2=1-1/(2t_1)$，故 $t_1<3/4,\ t_2<1/3$。后面每个 $x_{i+1}$ 至少为 $2/3$，因而
+\[
+ t_i\le t_{i-1}^2,\quad i\ge3,\qquad
+ t_i\le 3^{-2^{i-2}},\quad i\ge2 .                               \tag{M5}
+\]
+$m=2$ 直接满足相应上界。取任意更长的极小链，将第 $m$ 个点改为 1 并删去后续各项，代价至多增加 $t_m t_{m-1}^2$。因此当 $m\ge3$，
+\[
+ 0<C_m-C_\infty\le 3^{-2^{m-1}},\qquad C_\infty=\inf_j C_j.       \tag{M6}
+\]
+
+\sect{2\quad 用整数区间夹住极限}
+
+由 (M5) 初始化各坐标的上下界。用 (M4) 的 $t_i=t_{i-1}^2/[2(1-t_{i+1})]$ 更新，右侧对两个相邻坐标都不减。因此下端用两下界，上端用两上界，每一步向外取整，再和旧区间相交。直接把坐标上下界代入 (M1)，乘积各因子非负。
+
+取 $m=8$，再扣除 (M6) 的尾界。将结果向外保留二十位得到
+\[
+ 0.72709891882938784255<C_\infty<0.72709891882938784256 .
+\]
+二侧到三侧节省 25 个百分点。再增加任意多侧，合计最多再节省约 2.29011 个百分点。基准始终是两侧的首项。
+\par\endgroup
+\page{05}{有限行上界}{每个有效分段只填一行}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 显式构造}
+
+取 (M1) 的极小链，令 $b_i=Xx_i$，$b_0=0$。每个 $1\le i\le m$ 使用单独一张表，其中只填一行。该行从零开始，长度为 $b_i$，斜率为
+\[
+ V_i=\frac12\left(X-b_{i-1}-\frac1{b_i}\right)_+,
+ \qquad q_+=\max(q,0).                                           \tag{M7}
+\]
+$m\le n-1$，故至少留有一张空表。对任意 $z>0$，若 $u=X-z>0$，取满足 $b_{i-1}<u\le b_i$ 的段。对应行的右端点满足
+\[
+ Z_i(b_i)=2V_i+1/b_i\ge X-b_{i-1}>z .
+\]
+于是 $Q_i(z)\ge u$。严格门槛在段端点也成立。成本满足
+\[
+ \sum_{i=1}^{m} b_i V_i^2\le
+ \frac14\sum_{i=1}^{m} b_i(X-b_{i-1})^2=\frac{X^3}4 C_m .
+\]
+这就证明了 (M2) 的上界。连续问题同样可用这些斜率。
+
+\sect{2\quad 为什么少量行已经有用}
+
+不同表的起点全是零，实际行长是右端点 $b_i$。一行负责任务的范围才是 $(b_{i-1},b_i]$。两者若混淆，会算出过低的成本。
+
+对任意固定侧数，当行数达到侧数减一时，增加行数对三次方首项已无影响。它仍可改善较低阶成本。第 14、15 节给出这种改善的数量级。此处没有预设任意优秀方案都按单段分配，证明下界时仍要允许同一侧反复接手。
+\par\endgroup
+\page{06}{两点约束}{从两个达标点控制中间的全部空隙}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 覆盖时的状态}
+
+以下分析单独一侧。记 $v=m-V,\ M=m-\delta/(2y),\ F=M+\log y$。在远离零的紧区间上，各积分状态绝对连续。几乎处处
+\[
+ m'=-v/y,\qquad \delta'=1-v^2,\qquad
+ F'=\frac{(v-1)^2}{2y}+\frac{\delta}{2y^2}.                         \tag{M8}
+\]
+在覆盖集合上 $F'\ge0$。柯西不等式给出 $H(y)\ge y(m(y)-1/y)^2$，故 $Z\le2m-1/y$。在覆盖点 $y\ge1$ 有
+\[
+ M(y)\ge t(y)+(1-1/y)\delta(y)/2\ge t(y),
+ \qquad t(y)=(X-y+1/y)/2 .                                       \tag{M9}
+\]
+这里 $t(y)$ 是随实际长度变化的函数，区别于第 03 节的链坐标 $t_i$。
+
+\sect{2\quad 任意两点之间}
+
+若同一侧覆盖 $l,h$，$1\le l<h$，则由 $m'$ 和柯西不等式，
+\[
+ m(l)-m(h)\le\sqrt{(h-l+\delta(l)-\delta(h))(1/l-1/h)} .
+\]
+按根号内第一因子在 $h-l$ 处的切线放大。换成 $M(h)-M(l)$ 的下界后，$\delta(l),\delta(h)$ 的系数分别为 $(1/l-1/\sqrt{lh})/2$ 与 $(1/\sqrt{lh}-1/h)/2$。两者均非负。舍去后得到
+\[
+ M(h)\ge M(l)-\frac{h-l}{\sqrt{lh}}\ge (X-l)/2-\sqrt{h/l}.      \tag{M10}
+\]
+这一步完全不要求该侧在 $l,h$ 之间持续达标。它使我们能够在不知道交替次数时估计成本。
+\par\endgroup
+\page{07}{保留一侧}{为什么必须为远处保留一侧}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+设 $X\ge128$，记 $Y=X-4\sqrt X$，$P=X^2/8$。有 $Y\ge X/2>1$，$P>X$。只考察成本至多 $X^3/4$ 的方案。由 (M7)，较贵方案无需用于证明最低成本或其下界。
+
+\sect{1\quad 不能同时承担两种任务}
+
+若某一侧覆盖 $u\in[1,Y]$，又覆盖 $P$，由 (M10) 得
+\[
+ M(P)\ge (X-u)/2-\sqrt{P/u} .
+\]
+右端关于 $u$ 凹，在区间端点处分别为
+\[
+ (1/2-1/\sqrt8)X-1/2,\qquad
+ (2-\sqrt{X/(8Y)})\sqrt X .
+\]
+二者对 $X\ge128$ 均至少为 $3\sqrt X/2$。覆盖时 $m(P)\ge M(P)$，故
+\[
+ E+X\ge H(P)+X=P(1+m(P)^2)-\delta(P)
+       \ge P(1+M(P)^2)\ge 9X^3/32 .
+\]
+中间一步用了 $M(P)\ge1$，展开 $m=M+\delta/(2P)$ 即得。这与总成本上限矛盾。
+
+\sect{2\quad 对参与侧数的后果}
+
+连续问题要求 $P$ 也被覆盖。有限问题中，即使 $P$ 已超出实际检查范围，最小能量侧也会自动在连续意义上覆盖它。因此至少有一侧从未覆盖 $[1,Y]$ 中任何一点。
+
+有限表若为空，则在这段上 $y+1/y-X<0$。参与这段的每一侧都至少使用一行。因此参与侧数至多为 $m=\min(n-1,k)$。连续问题中则至多为 $n-1$。
+
+这里选用的远点 $P$ 只服务于证明。它无需对应某一行的右端点。
+\par\endgroup
+\page{08}{一致下界}{把所有交替方案压到同一个下界}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 用区间包住每侧的覆盖集合}
+
+对每个参与 $[1,Y]$ 的侧，取它在这段的首、末覆盖点 $u,v$。闭性保证端点存在。即使两者相等，下列估计也成立。由 (M9)、(M10) 得
+\[
+ M(v)\ge (X-u)/2-\sqrt X=(Y-u)/2+\sqrt X .
+\]
+故 $H(v)+X\ge v(1+M(v)^2)$。因 $v\ge1$，单是平方中的 $vX$ 就足以抵消左侧的 $X$。因此
+\[
+ E\ge H(v)\ge\frac{v}{4}(Y-u)^2 .                                \tag{M11}
+\]
+
+\sect{2\quad 由包围区间抽出一条链}
+
+这些 $[u,v]$ 的并集覆盖 $[1,Y]$。从 $b_0=1$ 出发，每次在 $u\le b_{i-1}$ 的区间中选取右端点最远者，令其右端点为 $b_i$。若尚未到 $Y$，有限个闭区间不可能在当前位置之后留下空隙，故一定能严格前进。最终 $b_j=Y$，选出的各侧不同，$j\le m$。
+
+对被选中的各侧分别应用 (M11)，令 $x_i=(b_i-1)/(Y-1)$，有
+\[
+ \begin{aligned}
+ 4\sum E_i&\ge\sum_{i=1}^j b_i(Y-b_{i-1})^2\\
+ &\ge(Y-1)^3\sum_{i=1}^j x_i(1-x_{i-1})^2
+ \ge (Y-1)^3 C_m .
+ \end{aligned}                                                     \tag{M12}
+\]
+最后用了 $C_j\ge C_m$。结合第 05 节得到 (M2)。
+
+这里用区间填平了所有内部空隙，只用于建立下界。要得到固定侧数下的精确最优方案，还需证明这些空隙可以在不增加成本的条件下消除。
+\par\endgroup
+\page{09}{接近最低成本时}{接近最低成本时，区间位置被确定}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+以下固定 $n$，令 $m=n-1$。考虑任意 $X\to\infty$ 的连续方案序列，假定总成本为 $C_m X^3/4+o(X^3)$。第 07 节的矛盾有固定比例的余量，所以对这类序列仍然成立。记唯一极小链为 $x_0,\ldots,x_m$。
+
+\sect{1\quad 没有一侧可以跳过}
+
+(M12) 中必有 $j=m$，否则 $C_j>C_m$ 与首项矛盾。按抽取顺序重新编号。前 $m$ 侧在 $[1,Y]$ 上的包围区间记为 $[u_i,v_i]$。余下一侧记为 $n$，它在 $[1,Y]$ 上没有任何覆盖点。
+
+正规化后的链位于紧集内，任一子列极限都达到 (M1) 的最小值，故 $v_i/X\to x_i$。又有
+\[
+ u_i/X\longrightarrow x_{i-1}.
+\]
+事实上 $u_i\le v_{i-1}$，第一侧 $u_1=1$。若任何一步在极限中仍有正比例的重叠，(M11) 中 $(Y-u_i)^2$ 就严格大于 (M12) 使用的对应项，且 $x_i>0$。这会造成三次方量级的额外成本。
+
+\sect{2\quad 能量几乎全在原区间结束前付清}
+
+(M11) 的下界之和已达到总成本的首项。各项差非负，所以对每个 $1\le i\le m$，
+\[
+ \frac{H_i(v_i)}{X^3}\longrightarrow
+ \frac{x_i(1-x_{i-1})^2}{4}>0,\quad
+ E_i-H_i(v_i)=o(X^3),\quad E_n=o(X^3).                            \tag{M13}
+\]
+这一步把单个区间的几何信息变成逐侧的能量结论。下一节将用它排除早先退出的侧在很远处重新接手。
+\par\endgroup
+\page{10}{排除远处重入}{早先结束的侧不能远距离返回}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+令 $L=X+E_n$。第 $n$ 侧在 $[L,\infty)$ 自动覆盖，故只需看 $[1,L]$。将前 $m$ 侧的包围区间扩大到这段，记为 $[a_i,b_i]$，显然 $a_i=u_i$。第 $n$ 侧的对应区间为 $[a_n,L]$。
+
+\sect{1\quad 末端仍在原有比例附近}
+
+若某子列 $b_i/X\to\infty$，则由柯西不等式及 (M13)，
+\[
+ 1+\int_0^{b_i} V_i
+ \le 1+\sqrt{v_iH_i(v_i)}
+     +\sqrt{b_i(E_i-H_i(v_i))}
+ =O(X^2)+\sqrt{b_i\,o(X^3)} .
+\]
+平方再除以 $b_i$ 得 $o(X^3)$。但 $H_i(b_i)$ 至少为正的常数乘 $X^3$，且 $b_i\le L=o(X^3)$，所以 $\delta_i(b_i)<0$，矛盾。
+
+因此 $b_i=O(X)$。由 (M10)，$M_i(b_i)\ge(X-a_i)/2-O(\sqrt X)$。与 (M13) 比较，$b_i/X$ 的任何子列极限都不能超过 $x_i$。又 $b_i\ge v_i$，故
+\[
+ b_i/X\to x_i,\qquad M_i(b_i)\ge c_i X
+\]
+对某些固定 $c_i>0$ 成立。
+
+\sect{2\quad 只剩相邻重叠}
+
+有 $a_n>Y$。若 $a_n>\max_{i\le m} b_i$，中间会出现无人覆盖的区间，故 $a_n/X\to1$。由于 $x_0<\cdots<x_m$，充分大时非相邻的包围区间不交，相邻的必相接或重叠。每处重叠为 $[a_{i+1},b_i]$，其对数长度趋于零。每一侧的内部空隙都只能落在相邻的重叠区中。
+\par\endgroup
+\page{11}{单段成本}{连续负责一段需要的斜率}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 有限段}
+
+记 $p(y)=X/2-\log y$，$D(x)=\sinh x-x$，则 $t(a)=p(a)-D(\log a)$。对 $1\le a\le b$，令
+\[
+ U=t(a)-\log(b/a).
+\]
+当 $U\ge1$ 时，从零到 $a$ 取常数斜率 $w=t(a)-1/a$，随后在 $(a,b)$ 取 $t(a)-1-\log(y/a)$，其后取零。因为 $w\ge0$，这是可行斜率。由 (M8) 在 $[a,b]$ 有 $\delta=0$，$m(b)=U$，故能量为
+\[
+ C_X(a,b)=b(1+U^2)-X .                                           \tag{M14}
+\]
+若 $a=1$，该侧在 $(0,1)$ 的余量为 $(y-1)^2/y$，也能覆盖起点之前。
+
+\sect{2\quad 一直负责到最后}
+
+令 $z=t(a)-1$。若 $w\le0$，零斜率就能覆盖 $[a,\infty)$。若 $w>0$ 且 $z\le0$，在 $a$ 之前取常数 $w$，以后取零，此后 $\delta$ 不减。若 $z>0$，在 (M14) 中取 $b=a e^z$，此后 $\delta(y)=(y-b)^2/y$。三种构造依次给出
+\[
+ B_X(a)=
+ \begin{cases}
+ 0,&w\le0,\\
+ aw^2,&w>0,\ z\le0,\\
+ 2a e^z-X,&z>0 .
+ \end{cases}                                                     \tag{M15}
+\]
+这些式子只需在各自的条件下使用。第 12 节要用到的前 $m$ 段均有 $U$ 随 $X$ 线性增长，故始终属于 (M14) 的范围。
+\par\endgroup
+\page{12}{消除全部交替}{在重叠区选出唯一一次交接}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 空隙的损失}
+
+定义 $\omega(d)=2\sinh(d/2)-d$。由 (M10) 的第一个不等式，任一端点都达标的间隙 $(l,h)$ 满足
+\[
+ F(h)-F(l)\ge-\omega(\log(h/l)).
+\]
+$D,\omega$ 在非负轴上凸增且在零处消失，故各自超可加，$D\ge\omega$。在重叠区 $[a_{i+1},b_i]$ 上，记侧 $i$ 的失守集合的对数长度为 $r_i$，侧 $i+1$ 的为 $l_{i+1}$。即对相应集合积分 $dy/y$。它们不交，故
+\[
+ s_i=a_{i+1}e^{l_{i+1}}\le b_i e^{-r_i},
+ \qquad s_0=1,\quad l_1=0 .                                      \tag{M16}
+\]
+在每侧的闭覆盖集合上积分 (M8)，对至多可数个空隙使用上界。绝对连续性保证可以求和。由 (M9)，对 $i\le m$ 有
+\[
+ M_i(b_i)\ge p(b_i)-D(\log a_i)-\omega(l_i)-\omega(r_i).
+\]
+
+\sect{2\quad 左边的空隙推迟开始，右边的空隙提前结束}
+
+$D(\log s_{i-1})\ge D(\log a_i)+\omega(l_i)$。令 $U=t(s_{i-1})-\log(s_i/s_{i-1})$，$q=\sqrt{b_i/s_i}$。由 (M16) 可得 $M_i(b_i)\ge U-q+1/q$。右边随 $X$ 线性增长，因 $q\to1$ 且 $U/X\to(1-x_{i-1})/2$。用恒等式
+\[
+ q^2[1+(U-q+1/q)^2]-(1+U^2)=(q^2-1)(U-q)^2                       \tag{M17}
+\]
+得 $E_i+X\ge b_i(1+M_i(b_i)^2)\ge s_i(1+U^2)$。所以把这侧改为连续负责 $[s_{i-1},s_i]$，其成本不会上升。
+\par\endgroup
+\page{13}{末侧的成本}{最后一侧怎样接住全部余下任务}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 找到最后一次失守}
+
+若第 $n$ 侧在 $a_n$ 之后有失守点，令 $S$ 为这些点的上确界，否则令 $S=a_n$。第 10 节说明 $S\le b_m$。由连续性、$a_n>1$ 和首次覆盖的定义，$\delta_n(S)=0$，且从 $S$ 起一直覆盖。
+
+该侧失守集合的对数长度 $l_n$ 至多为 $\log(S/a_n)$，故 $s_m\le S$。与第 12 节相同的积分给出
+\[
+ m_n(S)\ge p(S)-D(\log a_n)-\omega(l_n)
+          \ge t(s_m)-\log(S/s_m).                                \tag{M18}
+\]
+
+\sect{2\quad 由状态求成本下界}
+
+定义单调不减函数
+\[
+ g(u)=\begin{cases}1+\max(0,u)^2,&u\le1,\\2e^{u-1},&u\ge1.\end{cases}
+\]
+若 $m_n(S)\le1$，由 $\delta_n(S)=0$ 得 $E_n+X\ge Sg(m_n(S))$。若 $m_n(S)>1$，由 (M8) 在 $h=S e^{m_n(S)-1}$ 处有 $M_n(h)\ge1$，故 $E_n+X\ge2h$，仍为相同下界。
+
+逐段有 $g-g'\ge0$。因此 $e^d g(u-d)$ 随 $d$ 不减。结合 (M18)，
+\[
+ E_n+X\ge s_m g(t(s_m))\ge B_X(s_m)+X .
+\]
+末步对 $t\le0$ 用 $s_m\ge X$，对 $0<t\le1$ 用 $s_m(1+t^2)-X=s_m(t-1/s_m)^2$，对 $t>1$ 用 (M15)。
+
+对任意趋于无穷的目标序列取连续极小解。以上构造最终都给出成本不增的单段链。若定理二不成立，就能选取一列趋于无穷的反例，与此矛盾。证明没有给出所有 $n$ 通用的起效门槛。
+\par\endgroup
+\page{14}{交接与下一项}{最后一次交接离目标多远}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 末段的驻点方程}
+
+记 $t_i=1-x_i,\ \lambda=t_{m-1}^2/4>0$。由定理二，最优成本等于各段 (M14) 之和加 (M15)。有 $s_i/X\to x_i$。对 $s=s_m$ 求导，前一段贡献 $(U-1)^2\sim\lambda X^2$，其中 $U=t(s_{m-1})-\log(s/s_{m-1})$。若末侧在零成本支或二次支，导数至多为 $O(X)$，无法抵消。故必在指数支。置 $T=s e^{t(s)-1}$，驻点方程给出
+\[
+ (1-1/s)^2T=(U-1)^2,\quad T\sim\lambda X^2,\quad
+ X-s=2\log X+2+2\log\lambda+o(1).                                \tag{M19}
+\]
+这些变化均可双向进行，因为相邻交接点之间的距离与 $X$ 同阶，(M14) 的状态远离 1，(M15) 各支一阶相接。
+
+\sect{2\quad 把驻点代回成本}
+
+记 $y_i=s_i/X$（$1\le i<m$）。固定末端 $s$，将前 $m$ 段成本乘 $4/X^3$，在极小链的固定小邻域内，其值和一阶导数与 (M1) 相差 $O(\log X/X)$。这由 (M14) 直接展开，第一段中 $U=X/2-\log s_1$，其余段只含相邻坐标的对数比和 $1/(2s_{i-1})$ 的修正。
+
+由第 03 节的正定性及驻点条件，$y_i=x_i+O(\log X/X)$。将内部坐标换回 $x_i$ 引起的成本误差为 $O(X\log^2 X)$。$m=1$ 时无内部坐标。保留平方中的交叉项并用 (M19)，得到
+\[
+ \begin{aligned}
+ J_n(X)&=C_m X^3/4-A_m X^2\log X+D_m X^2+o(X^2),\\
+ A_m&=x_1+2\lambda,\\
+ D_m&=-x_1\log x_1-\sum_{i=2}^m x_i t_{i-1}\log(x_i/x_{i-1})
+            -2\lambda\log\lambda .
+ \end{aligned}                                                     \tag{M20}
+\]
+末端缩短带来的 $-2\lambda X^2$ 与尾段 $2T$ 的首项相消。
+\par\endgroup
+\page{15}{行数恰好够用时}{仅有最少行数时，第二项变了}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 每侧恰好一行}
+
+固定 $k=m=n-1$。对达到首项的任一序列，第 09 节强制 $m$ 侧参与。每个参与侧至少一行，因此最终每侧只有一行，另有一张空表。这个结论对全部充分大的 $X$ 下成本不超过第 05 节方案的表都成立，否则可从反例中抽出违背第 09 节的序列。
+
+同长或被较长且门槛更高的行支配的行可以删去。可把超过 $X$ 的行截到 $X$，因 $Z=2V+1/b$，缩短不损害门槛。上述操作若导致少用一行，会与前段矛盾。由 (M3) 令 $z\downarrow0$ 知最末行至少达到 $X$。于是可把各行按长度严格排序，记为 $0=b_0<b_1<\cdots<b_m=X$。
+
+有效行的门槛随行长严格下降。在需求刚超过 $b_{i-1}$ 时，要求 $2V_i+1/b_i\ge X-b_{i-1}$。因此 (M7) 对给定端点精确最优。
+
+\sect{2\quad 精确展开}
+
+取 $y_i=b_i/X$，$y_0=0$，$y_m=1$。由 (M7) 除以 $X^3$ 可见成本一致趋近 (M1) 的四分之一。即使某个 $y_i$ 很小，截断引起的单项差也至多 $1/(2X^2)$。故近优坐标收敛到唯一极小链。其邻域内所有斜率为正，成本恰为
+\[
+ \frac{X^3}4\sum_i y_i(1-y_{i-1})^2
+ -\frac X2\sum_i(1-y_{i-1})+\frac1{4X}\sum_i\frac1{y_i}.
+\]
+由紧邻域内的极小点存在性和正定性，驻点较 $x_i$ 平移 $O(X^{-2})$。代入得
+\[
+ J_{m+1,m}(X)=C_m X^3/4-B_m X+O(1/X),\qquad
+ B_m=\tfrac12\sum_{i=1}^m t_{i-1}.                                \tag{M21}
+\]
+\par\endgroup
+\page{16}{两行的可行证书}{目标一百万，只填两行}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 逐项检查}
+
+取 $X=1\,000\,000$。给三张表，其中一张留空。取 $b_1=X/2$，$b_2=X$，按 (M7) 给另两张各填一行。
+\[
+ \begin{array}{c|rrr}
+ &\qcc{行长}&\qcc{斜率}&Z\\ \hline
+ 1&500000&499999.999999&1000000\\
+ 2&1000000&249999.9999995&500000
+ \end{array}
+\]
+当门槛 $z$ 等于 500000 时，第二行不合格，第一行长度恰好达到要求。$0<z<500000$ 时第二行能负责全部需求。$z\ge1000000$ 时无正长度要求。留空一侧使最小能量为零，所以这些情况已覆盖全部门槛。
+
+\sect{2\quad 和任意两侧方案比较}
+
+记这个方案的成本为 $E$。两侧即使允许连续变化，仍须服从 (M2) 且 $C_1=1$。因此
+\[
+ E=\frac{3X^3}{16}-\frac{3X}{4}+\frac{3}{4X},\qquad
+ 1-\frac{E}{J_2(X)}\ge 1-\frac{4E}{995999^3}>0.2409 .              \tag{M22}
+\]
+这是在指定有限目标处的严格比较，未使用极限百分比代替有限数值。没有声称这个具体两行方案是该目标的精确最优解。
+
+\sect{3\quad 改变侧数和行数}
+
+复算程序交叉检查 2 至 9 侧、1 至 8 行与六档目标，共 384 组。行长取第 04 节坐标区间的有理中点，再对每个门槛实际检查右端点。空表是模型规则的一部分，若要求所有侧都有正能量，上例的检查范围就会改变。
+\par\endgroup
+\page{17}{反例与范围}{一种会失败的简化方法}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 总长度相同也不能随意平移}
+
+一种看似直接的方法是把每侧承担的各段合并，再按相同的对数长度任意平移。下面的例子说明这样做可能增加成本。
+
+取 $X=6$。一侧在 $[0,1]$ 取斜率 $2.001$，在 $[1,5.76]$ 取 $0.601$，之后取零。它的总能量为
+\[
+ E=2.001^2+4.76(0.601)^2=\frac{2235671}{390625}<\frac{49}8 .
+\]
+在第二段上，
+\[
+ \delta'(y)=1-(2.4/y)^2 .
+\]
+直接代入得到 $\delta(1.0001)>0$ 和 $\delta(5.759)>0$。因此这侧可负责 $[1,1.0001]$ 与 $[5.759,5.76]$。若把两段改成从 2 开始的同对数长度单段，它就必须覆盖 2。由 (M9) 的柯西界，单是这一点就需要
+\[
+ H(2)\ge 2\left(\frac{6-2-1/2}{2}\right)^2=\frac{49}8 .
+\]
+该例排除了指定位置的任意平移。定理二用相邻重叠区内的空隙来确定交接点，避免了这种损失。
+
+\sect{2\quad 还没有证明什么}
+
+定理一对 $X\ge128$ 和任意侧数、行数统一有效。定理二证明固定侧数下最终可以消除反复交替。这里没有给出定理二的统一数值门槛，也未涵盖任意小目标下的所有交替方案。
+
+百分比衡量本模型中的平方积分成本。要将结论用于某个现实系统，仍需证明该系统满足这里的前缀、门槛和计费规则。当前没有做实际设备实验或首创性认定。
+\par\endgroup
+\page{18}{得分的推论}{由最低成本回到最高分}
+\begingroup\parskip=7.2pt\baselineskip=22.4pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 固定权重时的另一种比较}
+
+前稿的得分等于收入减成本。令 $p=r-1>0$，定义 $U(p)=\sup_{X\ge0}\{pX-J(X)\}$。把 (M2) 对应的 $C_m$ 简记为 $C$。对主项优化得
+\[
+ X_p=2\sqrt{p/(3C)},\qquad
+ U(p)=\frac4{3\sqrt{3C}}p^{3/2}+O(p^{5/4}).                      \tag{M23}
+\]
+误差对侧数和行数统一。事实上 $C\ge C_\infty>0$，故由 (M2) 可将取上确界的范围限制为 $X=O(\sqrt p)$。在这个范围里，用 $CX^3/4$ 替换成本的误差为 $O(p^{5/4})$。小于 128 的目标由 (M7) 和成本非负直接控制。
+
+\sect{2\quad 固定侧数时的修正}
+
+固定 $m=n-1$。在连续问题中令 $X=X_p v$。最高分的首项要求 $v\to1$，因为主项的归一化目标在 1 取得唯一最大值。在 $v=1$ 附近，主项下降至少为正常数乘 $p^{3/2}(v-1)^2$。式 (M20) 的显式修正随 $v$ 变化至多为 $O(p\log p)|v-1|$。配方得重新选点的额外增益至多 $O(\sqrt p\log^2 p)+o(p)$。因此
+\[
+ U(p)=\frac4{3\sqrt{3C}}p^{3/2}
+        +X_p^2(A_m\log X_p-D_m)+o(p) .
+\]
+对仅有 $m$ 行的情形，同样用 (M21) 得修正项 $B_mX_p+O(p^{-1/2})$。
+
+行数充足时，相对两侧，三侧的最高分首项增加约 $15.47\%$，侧数不限时最多增加约 $17.27\%$。这与固定目标时的成本降幅不同，原因是最高分还允许改变目标长度。
+\par\endgroup
+\end{document}

@@ -1,0 +1,61 @@
+{
+  "certificate": {
+    "D_upper_over_t": "517049/32000",
+    "V_over_D_at_least": "8110080/517049",
+    "V_over_D_strictly_above": "15.685",
+    "d": 4,
+    "delta": "1/100",
+    "k": 6,
+    "m": 1,
+    "r": 256,
+    "t": "160100^-255",
+    "trace_interval": [
+      "1e-1325",
+      "1e-1324"
+    ],
+    "trace_over_t": "6336/25",
+    "x": 1601
+  },
+  "counts": {
+    "attaining_diagonals": 10,
+    "comparisons": 616,
+    "constructions": 10,
+    "exact_contraction_certificates": 30,
+    "exact_first_segment": 10,
+    "exact_rank_one_residual": 10,
+    "exact_ratio_cancellation": 1,
+    "exact_ratio_interval": 1,
+    "exact_special_segment": 10,
+    "exact_t_scale": 1,
+    "exact_trace": 10,
+    "exact_trace_scale": 1,
+    "padded_cases": 4,
+    "parallel_cases": 8,
+    "primitive_matrices": 255,
+    "random_signed_diagonals": 120,
+    "special_segment_index_checks": 8001,
+    "strict_gap_witnesses": 5,
+    "two_level_optima": 8,
+    "uniform_optima": 1,
+    "unit_head_optima": 1
+  },
+  "max_absolute_or_excess": {
+    "attained_relative": 1.1102230246251565e-16,
+    "diagonal_crude_bound": 0.0,
+    "diagonal_norm_ratio": 2.220446049250313e-16,
+    "diagonal_optimum_ratio": 0.0,
+    "diagonal_single_step": 0.0,
+    "diagonal_tail_ratio": 2.220446049250313e-16,
+    "ratio_lower_bound": 0.0,
+    "second_singular_ratio": 0.0,
+    "single_step_norms": 0.0,
+    "special_relative": 1.044548152367906e-16,
+    "tail_ratio": 0.0,
+    "total_norm_relative": 2.220446049250313e-16,
+    "trace_relative": 2.220446049250313e-16,
+    "unpadded_ratio": 2.220446049250313e-16
+  },
+  "seed": 30123074,
+  "status": "pass",
+  "tolerance": 1e-08
+}

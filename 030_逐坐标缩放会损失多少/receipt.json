@@ -1,0 +1,21 @@
+{
+  "name": "cyclic-exact-local.zip",
+  "sha256": "d9565c2df92fba5a9961456415b7fdd09d1732b6656eb9da7b00f8acac28d0a0",
+  "results": {
+    "files": 45,
+    "checks": [
+      "projection_test",
+      "blocks_test",
+      "pair_test",
+      "balance_test",
+      "viewer_test",
+      "flat_test"
+    ],
+    "equations": 715,
+    "cuts": 6180,
+    "tail_tests": 375144,
+    "interactive": 1066,
+    "exact_cases": 4,
+    "scope": "Finite checks only. No formal proof, independent review or priority claim."
+  }
+}

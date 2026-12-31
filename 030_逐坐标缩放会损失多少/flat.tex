@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Flat products and the pairing deficit},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 10.7pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 10.7pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 附注　等长乘积与配对界}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 30 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=16.7pt
+
+
+\page{01}{等长乘积}{一个乘积在所有方向上等长时}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 维度任意的一条迹不等式}
+
+本文是《逐坐标缩放会损失多少》的独立附注，取 $n$ 阶实或复收缩矩阵 $A,B$，设 $X=AB$ 的所有奇异值都等于 $c$，其中 $0<c<1$。令 $Y=BA$ 的奇异值为 $y_1\ge\cdots\ge y_n$。置
+\[
+        u_i=\frac{y_i-c^2/y_i}{1-c^2},\qquad
+        f(t)=1-\sqrt{1-t^2}\quad(0\le t\le1).
+\]
+有 $c^2\le y_i\le1$，且
+\[
+ \frac{|\operatorname{tr}X|}{c}\le
+ \sum_i\sqrt{1-u_i^2}-\frac1{16}\sum_i(u_i+u_{n+1-i})^2 .        \tag{S1}
+\]
+若 $y_i y_{n+1-i}=c^2$ 对每个 $i$ 成立，则最后一项为零，给定这些奇异值后，右侧可以由实矩阵达到。若配对条件失败，最后一项严格为负，说明省略它所得的上界无法达到。未证明 $1/16$ 是最佳系数。
+
+另有一条只用单个奇异值的界。令 $a=\max_i |u_i|$，在 $n\ge2$ 时
+\[
+       |\operatorname{tr}X|/c\le n-2+2\sqrt{1-a^2}.              \tag{S2}
+\]
+若只规定 $a$，对每个 $a\in[0,1]$ 都能精确达到。特别地，若只要求 $\sigma_n(Y)\le l\in[c^2,c]$，其最优值即由 (S2) 取 $a=(c^2/l-l)/(1-c^2)$ 给出。若 $l<c^2$ 则不可行。
+
+\sect{2\quad 把问题变成对角相似变换}
+
+对 $A$ 作奇异值分解，并分别在两个空间换基，可设 $A=D=\operatorname{diag}(e^{h_i})$，$X=cU$，其中 $U$ 酉。由 $B=cD^{-1}U$ 为收缩，$-L\le h_i\le0$，$L=-\log c$。因此 $Y=cD^{-1}UD$ 的最大奇异值至多 1，最小奇异值至少 $c^2$。定义
+\[
+ W=\frac{Y-c^2(Y^{-1})^*}{1-c^2},\qquad
+ W_{ij}=U_{ij}\,\frac{\sinh(h_j-h_i)}{\sinh L}.
+\]
+对 $Y$ 作奇异值分解可知，$W$ 的奇异值是 $|u_i|$ 的重排。下文把 $W$ 写为只保留酉矩阵跨过某些阈值的项的平均。
+\par\endgroup
+\page{02}{阈值分解}{用阈值切分酉矩阵}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 一个精确的平均公式}
+
+令 $P_t=\operatorname{diag}(1_{h_i\ge t})$，$\delta_t Z=ZP_t-P_t Z$，$W_t=\delta_t U$。随机取正奇数 $m$，概率为 $L^m/(m!\sinh L)$。给定 $m$，在 $[-L,0]$ 独立均匀取 $m$ 个阈值 $t_1,\ldots,t_m$。逐元相乘后取平均，每个阈值给出 $(h_j-h_i)/L$ 这一因子。由双曲正弦级数，
+\[
+               W=\mathbb E[\delta_{t_m}\cdots\delta_{t_1}U].
+\]
+每个样本只保留同时跨过全部阈值的条目。因 $m$ 奇，其符号与首个阈值相同。即样本为 $W_{t_1}$ 在高度小于最小阈值或不小于最大阈值的坐标上的双边压缩。其算子范数至多为 1。
+
+\sect{2\quad 单个切分一定成对}
+
+把 $U$ 按 $P_t$ 和补空间分块为 $\left(\begin{smallmatrix}E&F\\G&H\end{smallmatrix}\right)$。则 $FF^*=I-EE^*$，$G^*G=I-E^*E$，故 $F,G$ 的非零奇异值相同。$W_t$ 的非零奇异值因此出现两次，且若定义 $\mathcal F(Z)=\sum_i f(\sigma_i(Z))$，则
+\[
+        n-\mathcal F(W_t)=\|E\|_*+\|H\|_*\ge|\operatorname{tr}U|.
+\]
+这里星号范数为奇异值之和。即得 $|\operatorname{tr}U|\le n-2f(\|W_t\|_{\rm op})$。由上一节压缩和期望公式，有 $\|W\|_{\rm op}\le\mathbb E_t\|W_t\|_{\rm op}$。利用 $f$ 凸且递增就得到 (S2)。
+
+\sect{3\quad 保留二次项的代价}
+
+函数 $\mathcal F_0(Z)=\mathcal F(Z)-\|Z\|_F^2/2$ 在收缩上凸，且受双边压缩不增。事实上 $f(t)-t^2/2$ 展开为系数非负的偶次幂级数，每项对应 Schatten 范数的相应次幂，边界由连续性得到。故 $\mathcal F_0(W)\le\mathbb E_t\mathcal F_0(W_t)$。
+
+逐元看 $\mathbb E_t W_t$ 的系数为 $(h_j-h_i)/L$，与 $W$ 的系数同号且绝对值不小于后者。故 $\Re\langle W,\mathbb E_tW_t\rangle\ge\|W\|_F^2$。展开平方得
+\[
+ \mathcal F(W)+\tfrac12\mathbb E_t\|W-W_t\|_F^2
+              \le\mathbb E_t\mathcal F(W_t)\le n-|\operatorname{tr}U|. \tag{S3}
+\]
+\par\endgroup
+\page{03}{配对误差}{不配对时有多少额外损失}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 将高度换成两个端点}
+
+令 $D_t$ 在 $P_t$ 上为 1，在其余坐标上为 $c$，$Y_t=cD_t^{-1}UD_t$。于是 $W_t=(Y_t-c^2(Y_t^{-1})^*)/(1-c^2)$。记 $Y_t$ 的降序奇异值为 $y'_i$，相应的带符号值为 $u'_i$。
+
+有 $y'_i y'_{n+1-i}=c^2$。为看出这一点，在 $P_t$ 及补空间分别更换左右正交归一基。酉矩阵的余弦正弦分解将 $U$ 写为二维旋转块及单位块。这些换基与 $D_t$ 交换。每个旋转块跨两个空间，经相似变换再乘 $c$ 后奇异值之积为 $c^2$，其余奇异值为 $c$。故 $u'$ 关于中心反对称。
+
+\sect{2\quad 传回原来的奇异值}
+
+同一位置上，$Y-Y_t$ 与 $c^2((Y^{-1})^*-(Y_t^{-1})^*)$ 都是 $U_{ij}$ 乘实系数，两个系数符号相反或同时为零，因为 $e^a-e^b$ 和 $e^{-a}-e^{-b}$ 符号相反。由此
+\[
+ \|Y-Y_t\|_F^2+c^4\|(Y^{-1})^*-(Y_t^{-1})^*\|_F^2
+                         \le (1-c^2)^2\|W-W_t\|_F^2 .
+\]
+用奇异值向量的欧氏距离不超过矩阵差的 Frobenius 范数，分别处理正向与逆向的奇异值，逆向同时倒序。由 $(a-b)^2\le2(a^2+b^2)$，
+\[
+ \tfrac14\sum_i (u_i+u_{n+1-i})^2\le\|u-u'\|_2^2\le2\|W-W_t\|_F^2 .
+\]
+左边用到 $u'$ 反对称。代入 (S3) 即得 (S1)。
+
+\sect{3\quad 给定配对谱时的实矩阵}
+
+对每一对 $y\ge c,\ c^2/y$，取 $D=\operatorname{diag}(1,c)$ 和二维旋转 $U$，令正弦等于 $(y-c^2/y)/(1-c^2)$，余弦非负。则 $W$ 的两个奇异值都为此正弦，$Y$ 的行列式为 $c^2$，故奇异值正是指定的一对。取这些块的直和，剩余 $c$ 用一维单位块处理，置 $A=D,\ B=cD^{-1}U$。这就取到 (S1)。只用一个非平凡块即取到 (S2)。
+\par\endgroup
+\end{document}

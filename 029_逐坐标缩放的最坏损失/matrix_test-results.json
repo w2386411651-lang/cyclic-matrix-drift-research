@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "seed": 301226,
+  "tolerance": 1e-09,
+  "counts": {
+    "real": 392,
+    "problems": 4256,
+    "long_problems": 2352,
+    "long_tails": 102144,
+    "two_axis_tails": 376656,
+    "complex": 392
+  },
+  "max_absolute_or_excess": {
+    "loss": 4.440892098500628e-12,
+    "log_spectrum_l1": 0.0,
+    "prefix": 9.748002405274292e-11,
+    "cost_sum": 6.661338147750939e-16,
+    "long_gap": 0.0,
+    "allocation": 4.996114633115667e-12,
+    "cut": 0.0,
+    "A": 5.694333893302428e-13,
+    "B": 0.0,
+    "long_tail": 0.0,
+    "contraction": 5.161873689489507e-16,
+    "squared_tails": 7.105427357601002e-15,
+    "gap": 0.0,
+    "gap_refined": 0.0
+  }
+}

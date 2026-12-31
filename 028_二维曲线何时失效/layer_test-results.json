@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "counts": {
+    "real": 150,
+    "budgets": 1140,
+    "tails": 80280,
+    "binary_windows": 2676,
+    "complex": 150,
+    "two_windows": 10704
+  },
+  "seed": 301227,
+  "tolerance": 1e-08,
+  "max_absolute_or_excess": {
+    "trace": 2.220446049250313e-16,
+    "layer": 7.771561172376096e-16,
+    "greedy": 8.265957363029486e-16,
+    "capacity": 1.6653345369377348e-16,
+    "contraction": 0.0,
+    "cost": 0.0,
+    "actual_log": 0.0,
+    "ky_fan": 1.2231902206136865e-15,
+    "retained": 2.958093492377856e-11,
+    "ordered_square": 0.0,
+    "tail": 0.0,
+    "binary_axis": 2.498001805406602e-16,
+    "two_mass": 0.0,
+    "two_prefix": 7.730361489821647e-16
+  }
+}

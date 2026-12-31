@@ -1,0 +1,581 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={The price of forbidding returns in finite coverage},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.5pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.5pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 离散优化 \quad / \quad 有限覆盖中的返回代价}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 离散优化 \quad / \quad 三行覆盖}\par\vspace{16pt}
+{\cf 有限覆盖中的返回代价}\par\smallskip
+{\cc\color{accent} 位置能否移动，决定了反复切换有没有价值}\par\vspace{15pt}
+\sect{问题}
+两套方案接力完成一项覆盖任务，最多分成三段。第一套方案让出任务以后，最后一段还需要它回来吗？\par
+\sect{允许自由选择位置}
+不需要。换一组位置、重新分配投入，总能让每套方案只管一段，总成本不增加。即使增加方案数量，只要总行数仍不超过三，结论依然成立。\par
+\sect{位置只能从指定清单中选}
+{\cf\color{accent} 573.54 \quad $\longrightarrow$ \quad 3009.63}\par
+目标为 10，可选位置为 7、180 和 35000。允许返回时，最低成本约为 573.54。禁止返回后，即使可以跳过某个位置，最低成本也升至约 3009.63。\par
+\medskip
+两套方案下，本文求出目标至少为 64 时的最坏比值。它随目标的平方增长。若能选到位置 4 和目标右侧一个单位以内的位置，则在同一目标范围内，禁止返回的代价为零。\par
+\medskip
+{\cnsmall\color{graytext} 第 01 至 06 节给出模型与算法。第 07 至 13 节讨论可移动位置。第 14 至 20 节求解指定位置的最坏情况。}\par
+\vfill
+{\cnsmall\color{graytext} 仅在本地交付，尚待独立复核。}\par\page{01}{结论}{位置限制怎样改变最优解}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+给定目标 $X>0$。每套方案用一张表描述。所有表合在一起最多填三行。按覆盖任务的先后，用字母标明每一段由哪张表负责。$ABA$ 表示先交给 $A$，再给 $B$，最后回到 $A$。
+
+每个字母用掉一行。定义 $J$ 为所有合格分配的成本下确界，$K$ 为每个字母只能连续出现时的成本下确界。两者都可少用行、跳过可选位置、留空表。第 02、03 节给出精确定义。
+
+\sect{1\quad 自由位置定理}
+
+不限制正实数位置时，对任意有限张表及任意正目标，
+\[
+                         J=K. \tag{D1}
+\]
+只需排除返回次序的严格优势。证明在中间的有界参数区域使用整数区间运算，另给出两表情形的第二份有理数证书。
+
+\sect{2\quad 指定位置定理}
+
+限两张表。若 $X\ge64$，位置清单中有 $4$ 和至少一个 $t\in[X,X+1]$，仍有 $J=K$。若允许任意有限清单，要求至少一个位置不小于 $X$，则
+\[
+ \sup_{\mathcal D} K/J
+ = X^2/8-X/2+5/4+O(X^{-2}) \quad (X\to\infty). \tag{D2}
+\]
+第 15 节给出每个实数 $X\ge64$ 的精确公式。仅用三个指定位置就能任意逼近上确界。该结论不涉及实际设备的效率。
+\par\endgroup
+\page{02}{覆盖规则}{要一直检查到哪里}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+每张表从原点出发，每行有一个正长度和一个非负常斜率。右端位置取该表各行长度的累加值。在最后一行以后将斜率 $V$ 延拓为零。对每张表分别记
+\[
+ \begin{aligned}
+ H(y)&=\int_0^y V(t)^2\,dt,\qquad E=H(\infty),\\
+ m(y)&=\frac{1+\int_0^y V(t)\,dt}{y},\qquad
+ Z(y)=ym(y)^2-H(y).
+ \end{aligned} \tag{D3}
+\]
+$E$ 是该表成本。空表的成本为零。直接微分得到
+\[
+ m'=(V-m)/y,\qquad Z'=-(m-V)^2
+\]
+在行内部成立，两个状态在任意正位置连续。
+
+\sect{1\quad 覆盖条件}
+
+令 $Q_i(z)$ 为第 $i$ 张表中右端满足 $Z>z$ 的各行总长。由于 $Z$ 不增，这些行恰好排在最前面。空表取 $Q_i=0$。以 $e=\min_i E_i$，要求
+\[
+ \max_i Q_i(z)\ge X-z\qquad\qcc{对每个 } z>-e. \tag{D4}
+\]
+总成本为 $\sum_i E_i$。写 $y=X-z$，需要覆盖的正位置恰为 $0<y<X+e$。
+
+\sect{2\quad 容易漏掉的部分}
+
+只要有一张空表，检查到 $X$ 即可。若每张表都花了成本，检查范围还要向右增加 $e$。第 14 节算例中，恰好是超出 180 的那一小段迫使方案发生变化。
+\par\endgroup
+\page{03}{化为有限约束}{用一串端点代替所有门槛}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+取 $0=b_0<b_1<\cdots<b_k$，用 $i_j$ 标明端点 $b_j$ 所属的表。要求每张表的行恰好在分给它的端点结束，并且
+\[
+ Z_{i_j}(b_j)\ge X-b_{j-1}\quad(1\le j\le k),\qquad
+ b_k\ge X+e . \tag{D5}
+\]
+这里 $b_{j-1}$ 是全局前一个端点，可能来自另一张表。设 $0<y<X+e$，取首个 $b_j\ge y$。由于 $b_{j-1}<y$，该端点满足 $Z>X-y$，故 (D5) 足以推出 (D4)。
+
+\sect{1\quad 如何从原表提取}
+
+把所有行的右端写成点 $(b,Z)$。若另一点两坐标均不小于它，就可用另一点满足它所能满足的全部需求。删掉被支配点，重合点只留一个。余下的点按 $b$ 严格递增，$Z$ 严格递减。
+
+由 (D4)，最后一个横坐标至少是 $X+e$。保留至首次达到这个长度。对刚超过 $b_{j-1}$ 的 $y$，可选端点中第 $j$ 个的 $Z$ 最大。令 $y$ 从右趋向 $b_{j-1}$ 即得 (D5)。
+
+\sect{2\quad 删行后的成本}
+
+每张表在相邻保留位置之间取原斜率的平均值，首段从原点算起，末端外清零。各保留处的斜率积分不变，平方积分不增。故 $Z$ 不降，$e$ 不增。提取没有增加成本或行数。
+
+本文的禁止返回指 (D5) 中每张表只出现一段连续的字母。限三行时，唯一需要排查的返回次序是 $ABA$。
+\par\endgroup
+\page{04}{两点估计}{返回一次至少要花多少}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+记 $[x]_+=\max(x,0)$。柯西不等式给出 $H(y)\ge y(m(y)-1/y)^2$，从而 $Z(y)\le 2m(y)-1/y$。在 $Z(y)\ge h$ 的条件下，
+\[
+ H(y)\ge S(y,h):=\tfrac y4[h-1/y]_+^2. \tag{D6}
+\]
+取常斜率 $[h-1/y]_+/2$ 可取等。$S$ 对 $y$ 和 $h$ 均不减。
+
+\sect{1\quad 同一张表上的两点}
+
+设 $a<c$，$Z(a)=h+u$，$u\ge0$，且 $Z(c)\ge h-v$，$v\ge0$。记 $D=1/a-1/c$。积分第 02 节的导数并用柯西不等式，
+\[
+ \begin{aligned}
+ |m(c)-m(a)|^2&\le D\bigl(Z(a)-Z(c)\bigr),\\
+ 2m(c)&\ge h+u+1/a-2\sqrt{D(v+u)}.
+ \end{aligned} \tag{D7}
+\]
+把右边配成平方，取 $u\ge0$ 的最小值，得到
+\[
+ 2m(c)\ge h-v+1/c+[\sqrt v-\sqrt D]_+^2. \tag{D8}
+\]
+若 $v\ge D$，右端等于 $h+1/a-2\sqrt{vD}$。无论 $v$ 多小，都有 $m(c)\ge h/2-\sqrt{v/a}$。
+
+\sect{2\quad 三行的记号}
+
+以下用 $a<b<c$ 表示 $ABA$ 的三个位置。对 $A$ 取 $h=X,v=b$。必有 $E_A\ge F:=S(a,X)$ 和 $E_B\ge G:=S(b,X-a)$。
+\par\endgroup
+\page{05}{固定次序算法}{一次扫描求出整张表的最优投入}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+暂不限行数。给定位置和次序后，先搁置 (D5) 中的末端长度条件。各张表分别求最低成本。若这些最低成本都算出后仍达不到长度要求，增加任何一张表的成本也无济于事。
+
+对一张非空表，按顺序记它的端点为 $r_1,\dots,r_k$，各自的全局前点为 $\ell_i$。要求 $Z(r_i)\ge X-\ell_i$。构造
+\[
+ L(p)=\min_i\{\ell_i+p^2/r_i\},\qquad p\ge1. \tag{D9}
+\]
+若 $X\le L(1)$，全部取零即可。否则以 $j(p)$ 表示取到最小值的行，交点处任取。唯一的 $\beta>1$ 由
+\[
+ X=L(1)+2\int_1^\beta\frac{dp}{r_{j(p)}} \tag{D10}
+\]
+确定。令 $\Delta_i$ 为行 $i$ 在 $[1,\beta]$ 上取到最小值的区间长度，无贡献时为零。最优斜率和成本为
+\[
+ V_i=\sum_{j=i}^k\Delta_j/r_j,\qquad E=L(\beta)-X. \tag{D11}
+\]
+\sect{1\quad 为什么只要线性步数}
+
+以 $p^2$ 为横坐标，诸直线的斜率严格递减。顺序加入新线，若它与末线的交点不晚于末线开始处，就移除末线，继续向前比较。清空时从 1 开始。每条线最多进出各一次。按交点顺序累加 (D10)，再逆序累加 (D11)，共用线性次实数运算。这不包括选择位置和次序的工作。
+\par\endgroup
+\page{06}{最优性证明}{为什么扫描给出全局最低成本}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+置 $p_i=1+\sum_{j<i}\Delta_j$，$p_{k+1}=\beta$，$V_{k+1}=0$。直接累加得到
+\[
+ m_i=m(r_i)=V_i+p_i/r_i=V_{i+1}+p_{i+1}/r_i.
+\]
+因此 $Z(r_1)=2V_1+1/r_1$，以后每行 $Z$ 的增量为 $p_i^2(1/r_i-1/r_{i-1})$。又有 $L(p_{i+1})-L(p_i)=(p_{i+1}^2-p_i^2)/r_i$。由 (D10) 归纳，
+\[
+ Z(r_i)=X-L(p_i)+p_i^2/r_i\ge X-\ell_i. \tag{D12}
+\]
+若 $\Delta_i>0$，上式取等。最后一行用 $p_{k+1}$ 替换 $p_k$ 不改等式的值，代回 $H(r_k)$ 得到 (D11)。
+
+\sect{1\quad 一个给出同一下界的乘子}
+
+令 $\lambda_i=\beta(1/p_i-1/p_{i+1})$。这些数非负。考虑
+\[
+ E+\sum_i\lambda_i\{X-\ell_i-Z(r_i)\}.
+\]
+它在每个可行解处都不超过成本，在所构造的解处恰等于成本。柯西不等式表明 $Z(r_i)$ 对斜率向量为凹函数，故整个式子严格凸。
+
+对 $V_j$ 的偏导除以两倍行长为 $(1+\sum_{i\ge j}\lambda_i)V_j-\sum_{i\ge j}\lambda_i m_i$。第一项是 $\beta V_j/p_j$，第二项由 $m_i$ 的两个写法相消后也等于这个数。故偏导全零，构造给出唯一最优解。
+\par\endgroup
+\page{07}{自由位置 · 小目标}{目标不超过 2 时的直接比较}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+令 $\phi=(1+\sqrt5)/2$。当 $X\le\phi$，单表在 $1/\phi,1,\phi$ 结束三行，斜率全零即可。对 $\phi<X\le2$，取
+\[
+ Y-Y/(Y^2-1)=1/X,\quad P=1/Y,\quad Q=Y/(Y^2-1).
+\]
+左端在 $Y>1$ 严格递增，故 $1.57<Y\le\phi$，$1\le Q<1.1$。用一张表，端点为 $P,Q,X$，全程斜率 $v/2=(X-Y)/2$。代入 $Z(y)=v+1/y$，三处刚好达标，成本为 $Xv^2/4$。
+
+\sect{1\quad 若返回能做到同样便宜}
+
+记 $U=2\sqrt{E_A}, W=2\sqrt{E_B}$。设 $U^2+W^2\le Xv^2$。由 (D6) 和 $c\ge X$，
+\[
+ U\ge\sqrt a(X-1/a),\quad W\ge\sqrt b(X-a-1/b),
+ \quad U\ge\sqrt X(X-b-1/X).
+\]
+末式给出 $b\ge Q$。设 $l=1/(bQ)\le1$，依次乘以 $P\sqrt a,1/\sqrt b,l/\sqrt X$ 并相加，得到
+\[
+ v(1+aP+l)\le(P\sqrt a+l/\sqrt X)U+W/\sqrt b.
+\]
+用柯西不等式并消去 $v^2$，右侧系数应足够大。然而
+\[
+ \begin{aligned}
+ &(1+aP+l)^2-X[(P\sqrt a+l/\sqrt X)^2+1/b]\\
+ &=(1+aP)^2-XaP^2+l[2(1+aP-P\sqrt{aX})-XQ]\\
+ &\ge 1+\min(0,2-PX/2-XQ)>0 .
+ \end{aligned} \tag{D13}
+\]
+这里用到 $a-\sqrt{aX}\ge-X/4$。矛盾。
+\par\endgroup
+\page{08}{两套方案 · 区间证明}{两张表都要计入末端长度}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+对 $2\le X\le32$ 用分点 $2,2.2,3.3,4,8,16,32$ 划为六段。前三段依次取 $Y=1.55,1.50,1.48$，后三段取 $Y=1.41$。沿用第 07 节的单表，只需 $Y-Q\le1/X$，各段在右端检查即可。以下将成本都乘以 $4/X^3$，对照值为 $(1-Y/X)^2$。
+
+\sect{1\quad 覆盖整个候选范围}
+
+若返回不更贵，$4E_A\ge aX^2-2X$ 推出 $d=X-a\ge2Y-(Y^2+2)/X>0.8$。由 $4E_B\ge bd^2-2d$，在 $X\le T$ 的一段内有 $b/X<(T^2+2)/0.8^2<3T^2$。
+
+取闭盒 $X\in[x,H], r=a/X\in[l,L], s=b/X\in[p,P]$，从 $[0,1]\times[0,3T^2]$ 开始。设 $w=1/x^2$，$f(t,z,v)=t[z-v/t]_+^2$，$f(0,z,v)=0$。由 (D6) 得两张表的归一化下界 $I=f(l,1,w), J_0=f(p,1-L,w)$。再令
+\[
+ h=-P+[\sqrt P-\sqrt{w/l}]_+^2
+\]
+在 $l=0$ 时取 $-P$。由 (D8)，$2m_A(c)/X\ge1+h$。因 $c/X\ge C$，可反复更新
+\[
+ \begin{aligned}
+ C&=1+\min(I,J_0)/(4w),\\
+ I&\gets\max\{I,f(C,1-P,w),f(C,1+h,2w)\}.
+ \end{aligned} \tag{D14}
+\]
+每盒重复五轮。若 $I+J_0>(1-Y/H)^2$ 即通过，否则分割。共 8019 盒通过，最大深度 31。另一套有理数三分法用 5925 盒通过。
+\par\endgroup
+\page{09}{两套方案 · 大目标}{大目标下返回方案的统一下界}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+以下两节限两张表。设 $X\ge32$，在 $32\le X<64$ 取 $\delta=3$，在 $X\ge64$ 取 $\delta=2.3$。要证任意 $ABA$ 都满足
+\[
+           4(E_A+E_B)\ge X^3-\delta X^2. \tag{D15}
+\]
+反设严格小于右边。用第 08 节的两个单点下界，得 $0<d=X-a<X$ 且
+\[
+ b<\frac{(d-\delta+4/X)X^2}{d^2}
+ \le\frac{X^2}{4(\delta-4/X)}< X^2/8 .
+\]
+若 $b\ge2X$，由 $G$ 的上限得 $a>X-1/b-X/\sqrt2>X/4$。写 $m=m_A(c)$，由 (D8) 有 $m-1/c\ge X/2-\sqrt{X/2}-1/X>0.37X$。这使 $4E_A\ge4c(m-1/c)^2>X^3$。故 $b<2X$。
+
+\sect{1\quad 先排除首点不小于 8}
+
+若 $a\ge8$，则 $m-1/c\ge X/2-\sqrt{X/4}-1/X>0.4X$，故 $c<25X/16$。若 $E_A\le E_B$，则 $E_A\le c-X$，推出 $m\le1+1/c$，矛盾。于是 $E_B\le c-X<9X/16$。由 $G$ 得
+\[
+ d\le1/8+1.5\sqrt{X/8}<0.1X.
+\]
+由 (D7) 在 $u=0$ 的下界，$m\ge X/2-\sqrt{c/a-1}>X/2-0.87$。故 $c/X<(1-2/X)^{-2}\le256/225$。再代一次得 $\sqrt{c/a-1}<0.52$，故 $4E_A>X(X-1.12)^2$，矛盾。
+\par\endgroup
+\page{10}{两套方案 · 收尾}{首点很小时的两种可能}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+沿用上节反设，现有 $a<8,\ b<2X$。关键是两张表中较便宜的一张必须满足 $E_i\le c-X$。
+
+\sect{1\quad 中点早于目标的三分之一}
+
+若 $b<X/3$，由 (D6) 之前的状态界，$m>(X-b)/2>X/3$，故 $c<3X$。同上节，$E_A\le E_B$ 不可能，因而 $E_B\le c-X<2X$。
+
+若 $b\ge1$，则 $4E_B\ge(X-9)^2>8X$。若 $b<1$，则 $m>(X-1)/2$，给出 $4E_A>X(X-1-2/X)^2$。两者都矛盾。
+
+\sect{2\quad 中点达到目标的三分之一}
+
+现在 $b\ge X/3$。若 $E_A\le E_B$ 则 $m\le1+1/X$。否则 $c\ge E_B$，而
+\[
+ 4E_B\ge (X/3)(X-8-3/X)^2>0.18X^3.
+\]
+故 $m\le1/c+\sqrt{E_A/c}<3$ 在两种情况下都成立。由 (D8)，$b>X-6$ 且 $a\le b/(X/2-3)^2<13/X$。于是
+\[
+ 4E_B>(X-6)(X-15/X)^2>X^3/2.
+\]
+故 $E_A<E_B$，从而 $m\le1+1/X,\ b\ge X-2-2/X$。再用 $a\le b/(X/2-m)^2<10/X$ 得 $b<X/(1-12/X^2)^2<1.03X$。
+
+重新代入得 $a<4.8/X$，故 $4E_B>(X-2-2/X)(X-6/X)^2\ge X^3-2X^2-14X$。这与两段的反设都矛盾，证毕。
+\par\endgroup
+\page{11}{整数位置}{两个可选位置就能消除返回优势}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 一个可直接使用的判据}
+
+两张表，$X\ge32$。只要能选择 $4$ 和 $t\ge X$，就可以把两行都放到第一张表，斜率分别为
+\[
+ V_1=(X-1/4)/2,\quad
+ V_2=(X+1/4)/2-\sqrt{t/(t-4)}.
+\]
+第一行在 4 结束，第二行在 $t$ 结束。两斜率都为正。第一行的 $Z$ 为 $X$，第二行内的降幅为 $4(t-4)(m(4)-V_2)^2/t=4$。另一表留空。因此
+\[
+ 4E\le4(X-1/4)^2+(t-4)(X-7/4)^2 . \tag{D16}
+\]
+若右边低于 (D15)，则对这份清单，允许返回不能省钱。
+
+\sect{2\quad 自由位置与整数位置}
+
+自由选点时取 $t=X$。上界为
+\[
+ X^3-3.5X^2+15.0625X-12<X^3-3X^2 .
+\]
+这就补齐了两张表的自由位置证明。
+
+若 $X\ge64$，甚至可取任意 $X\le t\le X+1$。将 $t=X+1$ 代入 (D16)，上界为
+\[
+ X^3-2.5X^2+11.5625X-8.9375<X^3-2.3X^2 .
+\]
+当允许从 1 到 $\lceil X\rceil$ 的整数位置中挑选时，$4$ 和 $\lceil X\rceil$ 就足够排除返回的优势。这两个位置构成一个有用的对照，不必恰好是最佳选择。
+\par\endgroup
+\page{12}{多套方案 · 区间证明}{至少三张表时如何利用空表}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+出现 $ABA$ 必有空表。若 $b\ge X$，删去最后一行即可。否则把 $c$ 截到 $X$，由 $Z$ 不增仍可行。设 $r=a/X,\ s=b/X,\ u=1/X,\ w=u^2$。用 (D8) 和 $H(X)\ge X(m(X)-1/X)^2$ 得
+\[
+ \begin{aligned}
+ 4E_A/X^3&\ge\max\{f(r,1,w),[1-s-w+R]_+^2\},\\
+ R&=[\sqrt s-\sqrt{w(1-r)/r}]_+^2,\\
+ 4E_B/X^3&\ge f(s,1-r,w).
+ \end{aligned} \tag{D17}
+\]
+这里 $f$ 见第 08 节。$-s+R$ 随 $s,w$ 不增，随 $r$ 不减。对 $0\le r\le s\le1$，每个闭盒用 $r$ 下端、$s,w$ 上端估计此项，$r=0$ 时令 $R=0$。
+
+\sect{1\quad 两组对照}
+
+目标不超过 2 时已由第 07 节解决。对 $2,2.2,3.3,4,6$ 相邻的四段取第 08 节的单表对照，$Y$ 分别为 $1.55,1.50,1.48,1.45$。
+
+当 $X\ge6$，改用 $AAB$，端点取 $2,X/2,X$。三行的斜率分别为
+\[
+ (X-1/2)/2,\quad (X+1/2)/2-\sqrt{X/(X-4)},\quad
+ (X/2-1/X)/2 .
+\]
+三处 $Z$ 依次为 $X,X-2,X/2$。第二个斜率不超过 $(X-1.5)/2$，展开得归一化总成本至多
+\[
+ P(u)=3/4-1.5u+(33/8)u^2-3u^3. \tag{D18}
+\]
+两类上界均随 $X$ 增大。在 $[2,64]$ 用盒内下界与右端上界比较，10714 盒全部严格通过。
+\par\endgroup
+\page{13}{多套方案 · 大目标}{多张表与大目标}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+令 $X\ge64$，因此 $0<u\le1/64$。以下将 (D17) 与 (D18) 分三段比较，写 $T=4(E_A+E_B)/X^3$。有 $P(u)<3/4$。
+
+\sect{1\quad 首点很早}
+
+若 $r\le32u^2$，直接使用末点和中点的单点下界。因 $s\le1$，
+\[
+ \begin{aligned}
+ T&\ge (1-s)^2-2u^2+s(1-r)^2-2u^2\\
+ &\ge(1-s)^2+s-68u^2 \ge 3/4-68u^2>P(u).
+ \end{aligned}
+\]
+末步用到 $(68+33/8)/64<1.5$。
+
+\sect{2\quad 首点在中间}
+
+若 $32u^2\le r\le1/4$，令 $v=u\sqrt{(1-r)/r}\le1/\sqrt{32}$。无论 $\sqrt s$ 是否超过 $v$，均有 $R\ge s-2v\sqrt s$。故
+\[
+ \begin{aligned}
+ T&\ge(1-2\sqrt{s/32})^2+9s/16-4u^2\\
+ &=1-\sqrt{s/2}+11s/16-4u^2\\
+ &\ge1-2/11-4u^2>3/4.
+ \end{aligned}
+\]
+\sect{3\quad 首点较晚}
+
+若 $r\ge1/4$，则 $v\le2u$。同一不等式给出 $T\ge(1-4u)^2-2u^2>3/4$。
+
+综上，任何可能返回的次序都有不更贵的无返回替代。只有一张表时结论直接成立。由此证明了自由位置定理。
+\par\endgroup
+\page{14}{指定位置 · 反例}{只差二十八分之一，成本升至五倍多}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+取 $X=10$，清单只有 $a=7,b=180,c=35000$，限两张表。两张表各自第一次出场，最低成本是
+\[
+ F=4761/28,\qquad G=290521/720 .
+\]
+若用 $AB$ 到 180 为止，最后必须达到 $X+\min(F,G)=180+1/28$。差得虽少，仍不合格。
+
+\sect{1\quad 让第一张表回来}
+
+在 $a,b$ 分别用达到 $F,G$ 的斜率，最后让 $A$ 从 $a$ 到 $c$ 取零斜率。由于
+\[
+ Z_A(c)=\frac{(71/2)^2}{35000}-F\ge-170,
+\]
+这样就能补齐末端，不用再花成本。故 $ABA$ 的最低成本为 $F+G$，约为 $573.5371$。
+
+\sect{2\quad 其余次序没有更便宜的}
+
+\par{\color{accent}$\bullet$}\enspace 若跳过 $b$，必须用 $c$，成本至少为 $S(c,3)>78000$。
+\par{\color{accent}$\bullet$}\enspace 若从 $b$ 开始，可在 $a$ 把首行按原斜率切开，$Z(a)\ge Z(b)$。和 $AA,AAA,AAB$ 一样，前两点在同表上的成本至少为下节的 $C$。单用 $AA$ 就能做到 $C$。
+\par{\color{accent}$\bullet$}\enspace 若为 $ABB$，对 $B$ 在 $b,c$ 用 (D8)，得 $m_B(c)\ge(3+1/b)/2-\sqrt{1-a/b}$，从而 $E_B>9551$。
+
+加上单独在 $a$ 收尾不可行，已包含对调表名后的所有情况。算得
+\[
+ J\approx573.537103,\qquad K\approx3009.627528,\qquad
+ K/J\approx5.247485. \tag{D19}
+\]
+\par\endgroup
+\page{15}{最坏比值}{指定清单上的精确上确界}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+两张表，目标 $X\ge64$。清单 $\mathcal D$ 有限，含至少一个不小于目标的正位置。允许任意选择其中至多三点。定义
+\[
+ \begin{aligned}
+ f_0(a)&=(aX+1)^2/(4a),\\
+ M(a,b)&=(X+1/a)/2-\sqrt{1-a/b},\\
+ C(a,b)&=bM(a,b)^2-X+a .
+ \end{aligned} \tag{D20}
+\]
+取 $a_*\in(X-2,X)$ 为下式唯一根，并令 $b_*=f_0(a_*)$，
+\[
+ a_*=X-2+\frac{4(a_*(X-1)+1)}{(a_*X+1)^2}.
+\]
+右边严格递减，两边之差在区间两端异号。所求上确界为
+\[
+ \boxed{\displaystyle R_*=\sup_{\mathcal D} K/J=
+ \frac{C(a_*,b_*)}{2(b_*-X)}} . \tag{D21}
+\]
+\sect{1\quad 同表前两点的成本}
+
+考虑 $Z(a)\ge X,\ Z(b)\ge X-a$。在 $a\ge1,\ X\ge1$ 且两斜率非负时，取 $(X-1/a)/2$ 和 $(X+1/a)/2-1/\sqrt{1-a/b}$，两处取等，成本为 $C$。
+
+这也是最低值。设两处超额为 $u,w\ge0$，置 $q=\sqrt{1-a/b}$。在 (D7) 用 $\sqrt{a+u-w}$ 在 $a$ 处的切线上界，有 $m(b)\ge M+(1-q/a)u/2+qw/(2a)$。当 $bMq/a\ge1$，代入 $H(b)=bm(b)^2-X+a-w$ 即得下界 $C$。此条件正由第二斜率非负保证。
+\par\endgroup
+\page{16}{排除外围}{只有靠近一条边界才会损失很大}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+若 $K>J$，取最优的 $ABA$ 及其 $a<b<c$。有限清单的最小值由第 05 节保证，且 $X\ge64$ 排除零成本。因 $AB$ 在前两点不能收尾，必有
+\[
+ F>b-X,\qquad G>b-X. \tag{D22}
+\]
+否则各自用最低斜率就能达标，成本至多 $J$。以下排除比值不超过 $X^2/10$ 的情形。由 $M(a_*,b_*)>X/2-1$ 和 $b_*>X^3/16$ 可知 $R_*>X^2/10$。
+
+\sect{1\quad 中点较早}
+
+若 $b\le X/2$，则 $E_A\ge S(c,X-b)\ge cX^2/25$。单用 $c$ 的成本至多 $cX^2/4$。
+
+若 $X/2<b\le X^2/32$ 且 $a\le1/2$，达到 $G$ 的常斜率在 $a$ 也达标，因为 $1/a\ge a+1/b$。把这张表切为两行，再用另一表从头覆盖至 $c$，所需 $S(c,X-b)\le E_A$。两张表的成本逐一不增，矛盾。若 $a>1/2$，由 (D8) 有 $m_A(c)\ge X/2-\sqrt{b/a}\ge X/4$，仍得 $E_A\ge cX^2/25$。
+
+\sect{2\quad 中点较晚}
+
+现在 $b\ge X^2/32\ge2X$，单用 $b$ 使 $K\le bX^2/4$。若 $a\le X-4$，则 $G>3.9b$，$F>b/2$。若 $a>X-4$ 且 $b\le X^3/16$，则 $F>X^3/5\ge3.2b$。两者都给出 $K/J<X^2/10$。
+\par\endgroup
+\page{17}{确定极值}{沿两条方向把比值推到边界}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+剩下 $b>X^3/16,\ a>X-4$。由 (D22) 得
+\[
+ b<f_0(a),\qquad a<H_0(b):=X-1/b-2\sqrt{1-X/b}.
+\]
+第 15 节的 $AA$ 可行。故 $K/J\le C/(F+G)=N/D_0$，其中
+\[
+ N=M^2+(a-X)/b,\qquad D_0=F/b+(X-a-1/b)^2/4 .
+\]
+\sect{1\quad 固定中点，向右移动首点}
+
+直到 $a=H_0(b)$ 都有 $0<D_0\le8,\ N>X^2/5,\ 0<M<X/2$。由 $M_a\ge-1/(2a^2)$ 和 $F'\le X^2/4$，
+\[
+ N_a\ge-1/X,\quad
+ (D_0)_a\le X^2/(4b)-\sqrt{1-X/b}<-0.9.
+\]
+因此比值严格递增。
+
+\sect{2\quad 沿边界向右移动中点}
+
+取 $a=H_0(b)$，则 $a'=(1-X/\sqrt{1-X/b})/b^2$ 在 $[-2X/b^2,0]$ 内。此时 $D_0=1+(F-X)/b$，而 $F-X>X^3/5$，故
+\[
+ D_0'\le-X^3/(5b^2),\qquad
+ M'=-\frac{a'}{2a^2}+\frac{a'/b-a/b^2}{2\sqrt{1-a/b}}\ge-X/b^2.
+\]
+所以 $N'\ge-2X^2/b^2$，仍有 $N'D_0-ND_0'>0$。由 $b<f_0(H_0(b))$ 且右端递减，最多走到等号处。化简 $a=H_0(f_0(a))$ 得第 15 节的根。此处 $F=G=b_*-X$，上界得证。
+\par\endgroup
+\page{18}{逼近上界}{三个位置就能逼近这个上界}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+先固定 $X-2<a<a_*$，记 $b_0=f_0(a)$。由第 15 节的根方程，$a<H_0(b_0)$，因此 $G(a,b_0)>b_0-X$。令 $\varepsilon>0$ 很小，取
+\[
+ b=b_0-\varepsilon,\qquad
+ c=\frac{(1+aV_1)^2}{\varepsilon},\quad V_1=(X-1/a)/2 .
+\]
+此时 $F=b_0-X$ 且 $G>b-X$。用第 14 节的零斜率返回构造，恰有 $Z_A(c)=\varepsilon-F=X-b$。末端也足够远，因此 $ABA$ 最低成本恰为 $F+G$。
+
+\sect{1\quad 为什么其他分配不能一起变便宜}
+
+若跳过 $b$，则要付出至少 $S(c,X-a)$，它趋向无穷。若从 $b$ 开始，切开首行可知成本至少为 $C$。若前两点在同一张表上，直接用 $C$ 作下界，且 $AA$ 可达到它。$AB$ 不能在 $b$ 收尾。
+
+最后只剩 $ABB$。在 $b,c$ 用 (D8)，得
+\[
+ m_B(c)\ge (X-a+1/b)/2-\sqrt{1-a/b}.
+\]
+右边趋于严格正数，因为两项的平方差为 $(G+X-b)/b$，在 $b_0$ 时仍为正。故 $E_B$ 趋于无穷。
+
+\sect{2\quad 取极限的顺序}
+
+在此范围内 $C>F+G$，由上节 $N>X^2/5,\ D_0\le8$ 即知。先令 $\varepsilon$ 趋零，保持 $a$ 不动，再让 $a$ 从左趋向 $a_*$，所得比值趋向 $R_*$。边界上 $AB$ 恰能收尾，所以不把上确界写成达到的最大值。
+\par\endgroup
+\page{19}{临界点}{只移动中点，最低成本也会跳变}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+固定 $X,a,c$，只让中点 $b$ 移动。记两种最低成本为 $J(b),K(b)$。在第 18 节的构造中，其实可以先选定一个足够大的有限 $c$，以后一直保持不变。
+
+\sect{1\quad 固定末端的证明}
+
+仍取 $X\ge64,\ X-2<a<a_*$ 和 $b_0=f_0(a)$。在 $b_0$ 处，上一节对 $m_B(c)$ 的下界严格为正。先选定 $c>b_0$ 足够大，使跳过中点以及 $ABB$ 的成本下界都严格大于 $C(a,b_0)$。这两个严格不等式在中点的一个邻域里保持成立。
+
+当 $0<b_0-b\le(1+aV_1)^2/c$ 时，$A$ 可以零斜率返回。把邻域缩小到该范围，在左侧有 $J(b)=F+G(a,b)$，$K(b)=C(a,b)$。到达 $b_0$ 时，$AB$ 恰可收尾，$K(b_0)=J(b_0)=F+G(a,b_0)$。故
+\[
+ \lim_{b\uparrow b_0}\frac{J(b)}{J(b_0)}=1,\qquad
+ \lim_{b\uparrow b_0}\frac{K(b)}{K(b_0)}
+ =\frac{C(a,b_0)}{F+G(a,b_0)}. \tag{D23}
+\]
+让 $a$ 趋向 $a_*$，第二个极限可逼近 $R_*$。在 $J$ 左连续且为正的点，(D21) 又保证这样的跳变比值不超过 $R_*$。
+
+\sect{2\quad 小目标的例子}
+
+第 14 节中只把 180 改成 $180+1/28$，两种最低成本就都约为 $573.617460$。同样的严格比较在新中点成立。实际计算时应先检查末端是否够长，再舍入显示的数字。
+\par\endgroup
+\page{20}{数值与边界}{数值有多大，结论有多远}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 上确界与实际清单}
+
+对第 15 节的根作有理数二分，平方根用整数平方根向外包住。下列数字为上确界的下界，每个上界只需在末位加一。
+\[
+ \begin{array}{r|r}
+ X & R_* \qcc{ 的下界}\\ \hline
+ 64 &481.250028517025\\
+ 100 &1201.250011984595\\
+ 1000 &124501.250000124498
+ \end{array}
+\]
+在 $X=64$ 时，取 $a=62.00099,\ b=f_0(a)-10^{-20},\ c=10^{22}$。按第 14 节逐一检查，得到实际比值
+\[
+              481.249534620976<K/J<481.249534620977.
+\]
+这里末端极远，且 $AB$ 的长度缺口只有 $10^{-20}$。把中点略向右移到 $f_0(a)$，就能直接用 $AB$ 收尾。用普通浮点数判断可行性容易漏掉这项差别。
+
+\sect{2\quad 增长速度}
+
+令 $M_*=M(a_*,b_*)$，$t=1/X$。由根方程，$a_*=X-2+O(t^2)$。代入得
+\[
+ \begin{aligned}
+ M_*&=X/2-1+t/2+3t^2+2t^3+O(t^4),\\
+ X/b_*&=4t^2+8t^3+O(t^4).
+ \end{aligned}
+\]
+由 $R_*=(M_*^2+(a_*-X)/b_*)/(2-2X/b_*)$ 展开即得 (D2)。
+
+\sect{3\quad 仍未解决}
+
+三行只允许一次返回。四行起还要处理 $ABAB$ 等次序，本文未证明自由位置下仍能消去全部返回。对目标小于 64 的指定清单也未求出完整上确界。
+\par\endgroup
+\end{document}

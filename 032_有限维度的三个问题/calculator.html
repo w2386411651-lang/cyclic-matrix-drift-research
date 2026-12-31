@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>有限矩阵中的低估倍数</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142f38;font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1032px;margin:auto;padding:25px 34px 42px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:14px;border-bottom:1px solid #739590;padding:0 0 13px}
+header b{letter-spacing:.08em}header span,p,small,footer,.muted{color:#47646c}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.22;margin:27px 0 9px;letter-spacing:-.04em}
+h2{margin:0 0 8px;font-size:21px}p{margin:0 0 16px}
+a{color:#006157;text-underline-offset:4px}
+section{display:grid;grid-template-columns:36% minmax(0,1fr);background:white;border-top:3px solid #00675e;border-bottom:1px solid #bdd0cb;margin:21px 0}
+article,aside{padding:23px 26px}aside{background:#e7f0ed}article{min-width:0}
+label{font-size:15px;font-weight:600}output{color:#00635b;font:bold 21px/1.5 Consolas,monospace}
+input[type=range]{width:100%;accent-color:#00675e;display:block;margin:8px 0 16px;cursor:pointer}
+button{cursor:pointer;background:white;border:1px solid #88a8a6;font:inherit;font-size:.9rem;min-height:34px;border-radius:5px;color:inherit;padding:3px 8px}
+button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+button:hover{border-color:#00675e;box-shadow:inset 0 0 0 1px #00675e}
+nav{display:flex;gap:6px;margin-top:-4px;margin-bottom:19px}nav button{flex:1}
+:focus-visible{outline:3px solid #a85428;outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.65}.result{font:600 clamp(23px,6.2vw,44px)/1.08 Consolas,monospace;color:#00675e;letter-spacing:-.04em;margin:6px 0 12px}
+.hint{background:#fff3dc;padding:10px 13px;font-size:14px;color:#744022}
+.kpi{display:flex;gap:12px 25px;flex-wrap:wrap;margin-bottom:11px}.kpi b{font:600 18px/1.55 Consolas,monospace}
+svg{display:block;width:100%;overflow:visible;font:14px Consolas,sans-serif;color:#46636a}
+details{border-top:1px solid #abc5c1;margin:14px 0 4px;padding-top:13px}
+summary{cursor:pointer;font-weight:bold;color:#005850}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;text-align:right;font:15px/1.5 Consolas,monospace}
+th,td{padding:7px 10px;border-bottom:1px solid #ccdad8}th:first-child,td:first-child{text-align:left}th{font:600 14px/1.6 "Microsoft YaHei",sans-serif}tr.special{background:#fff2d9}
+#second{margin-top:29px;padding-top:21px;border-top:2px solid #10333c}
+#second b{color:#006157}#bounds{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:end}
+select{display:block;font:inherit;color:inherit;min-width:96px;margin-top:5px;padding:6px 10px;background:white;border-radius:4px;border:1px solid #94aaa8}
+#ratio{font-size:28px;color:#006157;margin-left:8px}
+footer{margin-top:21px;padding-top:17px;border-top:1px solid #739590;font-size:13px;flex-wrap:wrap}
+@media(max-width:730px){main{padding:17px 15px 26px}section{display:block}article,aside{padding:17px}header{font-size:12px}th,td{padding:7px 4px;font-size:13px}#ratio{margin-left:0}svg{font-size:17px}h1{margin:21px 0 9px}}
+#trace{white-space:nowrap}#gamma{margin-top:20px}#gamma input{display:block;width:min(100%,540px)}.g{color:#00675e;font-weight:bold}#trace sup{font-size:12px}#extra{margin-bottom:16px}#math{padding:11px 0}#result{font-size:1.11rem}
+@media(max-width:890px){section{display:block}} @media(max-width:400px){header span{font-size:11px}nav button{padding:5px 1px}}
+article p{margin-top:13px}.metric{display:flex;justify-content:space-between;gap:4px;font-size:.92rem;margin:14px 0 5px}.metric b{font-family:Consolas,monospace}.track{background:#e4eeea;height:16px;border-radius:2px;overflow:hidden}.track div{height:100%;background:#00766a}#dia{background:#af5723}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:15px 0}
+#choices button{padding:7px 5px;min-height:43px;font-size:14px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:0 21px}#grid select{width:100%;margin-bottom:12px}
+#numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px}#numbers b{display:block;font-size:22px;color:#00675e}#link{margin:10px 0}.line output{font-size:19px}
+@media(max-width:530px){#grid{display:block}.metric{font-size:.83rem}}
+</style></head><body><main>
+<header><b>矩阵分析　/　交互实验</b><span>本地研究稿　·　2026.12.30</span></header>
+<h1>只按坐标缩放，会漏掉多少？</h1>
+<p>四个变换首尾相接，每次看连续三步。第一个位置限制总大小，第三个位置限制压成秩一后丢失的部分。</p>
+<section>
+<aside><h2>选一组例子</h2><small>n 是矩阵维度。B 越大，允许的平均迹下限越低。</small>
+<div id="choices"></div><small id="params"></small></aside>
+<article aria-live="polite">
+<small>一般方案与最佳对角方案的比值</small><div class="result" id="result0"></div>
+<div class="metric">一般矩阵已能做到<b id="w"></b></div><div class="track"><div style="width:100%"></div></div>
+<div class="metric">对角方案的最大值<b id="D"></b></div><div class="track"><div id="dia"></div></div>
+<p id="desc"></p>
+<div class="hint">两条横条按本例的一般矩阵结果归一化。一般矩阵还有可能做得更好。图中两项显示的是绝对迹。</div>
+<details><summary>核算这两个数</summary><p id="ex"></p><small>计算采用论文公式 F3 至 F5。网页显示近似值，论文表格中的严格下界另用分数验证。</small></details>
+</article></section>
+<h2 id="second">只用一部分坐标时</h2>
+<p>仍须允许对角方案使用剩下的坐标。下方比较计入这部分代价前后的两个选择问题，公式见第 05 章。</p>
+<section><aside>
+<div id="grid"><label>总维度 n<select id="n"><option>32</option><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label>
+<label>第二个秩<select id="m"><option>2</option><option>4</option><option selected>8</option><option>16</option></select></label></div>
+<label>测量布局<select id="place" style="width:100%;margin-bottom:15px"><option value="4">六步看五步 · 分开</option><option value="3">六步看五步 · 相邻</option><option value="2">六步看五步 · 同一段</option></select></label>
+<div class="line"><label for="cost">代价上限 B</label><output id="cv"></output></div>
+<input type="range" min="1" max="512" value="64" id="cost">
+<small id="placements"></small></aside>
+<article><div id="numbers"><div>只按用到的维度 Ψ<b id="psi"></b></div><div>计入剩余坐标 Φ<b id="phi"></b></div></div>
+<p id="link"></p><div class="hint" id="witness"></div>
+<small style="margin-top:14px">Φ 与 Ψ 比较可行选择的规模。它们不能直接当成低估倍数。某个例子中两数相同，也可能有其他同分选法。</small>
+</article></section>
+<footer><b>私人研究稿 · 有限检验</b><a href="frontier.pdf">18 页论文 ↗</a><a href="proofs.html">完整分章证明 ↗</a></footer>
+</main><script>
+"use strict";
+const rows=[[1,2,"2/5","39/16","1443/1600","1.022"],[2,2,"1/2","25/4","17/20","1.120"],[3,2,"7/18","369/20","919/1000","1.250"],[5,2,"1/5","144","39/40","1.367"],[8,3,"3/10","53","19/20","1.571"],[10,4,"5/13","109/4","23/25","1.6668"],[20,6,"1/3","539/10","47/50","2.107"],[50,12,"8/25","187/2","47/50","2.996"],[100,21,"3/10","148","19/20","4.006"],[256,47,"2/7","260","19/20","6.052"]];
+function asNumber(v){let [a,b]=v.split("/");return +a/(+b||1)}
+function finite(row){
+ const [B,n,h,r,z,c]=row,d=asNumber(h),rho=asNumber(r),t=asNumber(z)*rho**(1-n),x=rho*d;
+ let H=0,E=0;
+ for(let j=0;j<n;j++){H+=(n-j)*d**(2*j);if(j)E+=(n-j)*x**(-2*j)}
+ if(B===1)E=25/64;
+ const D=t*(Math.sqrt(H-E)+Math.sqrt((n-1)*E)),w=n*t;
+ let lo=2.8,hi=B+10;
+ for(let i=0;i<60;i++){
+   const a=(lo+hi)/2,u=Math.max(3.513,a-1/a);
+   if((a*a-1)*(1+Math.log(u))-a*u>=B)hi=a;else lo=a
+ }
+ return {H,E,t,D,w,guarantee:w/D,dim:Math.sqrt(n),signal:Math.min(hi,Math.exp(B))}
+}
+// The table contains [position, measured positive rank] pairs. Every position also measures rank 0.
+function frontier(k,d,n,B,pairs){
+ const choices=pairs.filter(([i,m])=>m<n).sort((a,b)=>a[1]-b[1]);
+ const mask=Array.from({length:k},(_,p)=>{
+   let b=0;for(let j=0;j<=k-d;j++)b|=1<<((p+k-j)%k);return b
+ });
+ let phi={number:1,lower:1},psi={number:1},best=phi;
+ for(let N=2;N<=n;N++){
+   const K=choices.find(([i,m])=>m>=N)?.[1]??n;
+   const memo=new Map();
+   function walk(used,start,m,cost,chain){
+     if(cost>B)return;
+     const key=[used,start,m].join("|");
+     if((memo.get(key)??Infinity)<=cost)return;
+     memo.set(key,cost);
+     const next=r=>cost+(Math.ceil(N/m)-1)*Math.log(2+2*Math.sqrt(r/start));
+     const number=Math.sqrt(N/start),lower=number/(chain.length+1);
+     if(next(K)<=B){
+       const q={chain,number,lower,N,K,cost:next(K)};
+       if(number>phi.number)phi=q;
+       if(lower>best.lower)best=q
+     }
+     if(next(N)<=B&&number>psi.number)psi={chain,number,N,K,cost:next(N)};
+     for(const [j,v] of choices)if(v>m&&v<N&&!(used&mask[j]))walk(used|mask[j],start,v,next(v),chain.concat([[j,v]]))
+   }
+   for(let i=0;i<k;i++)for(const [j,m] of choices){
+     if(m<N&&!(mask[i]&mask[j]))walk(mask[i]|mask[j],m,m,Math.log(2*n/N),[[i,0],[j,m]])
+   }
+ }
+ return {phi,psi,best}
+}
+// UI
+const by=id=>document.getElementById(id);
+const dec=x=>x<1e-3?x.toExponential(6):x.toFixed(7);
+function show(i){
+ const row=rows[i],[B,n,d,r,z,c]=row,a=finite(row);
+ by('choices').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ by('params').textContent='构造参数　δ = '+d+'，ρ = '+r+'，α = '+z;
+ by('result0').textContent='> '+c+' 倍';
+ by('w').textContent=dec(a.w);by('D').textContent=dec(a.D);
+ by('dia').style.width=100/a.guarantee+'%';
+ by('desc').textContent='在 '+n+' 阶、秩一限制下，倍率不超过 '+(Math.ceil(a.dim*1000)/1000).toFixed(3)+'。保留 B = '+B+' 的信号条件，即使改变维度与单一正秩，倍率也不超过 '+(Math.ceil(a.signal*1000)/1000).toFixed(3)+'。';
+ by('ex').textContent='t ≈ '+dec(a.t)+'，H ≈ '+dec(a.H)+'，E ≈ '+dec(a.E)+'。一般矩阵构造的迹是 n × t，对角最优值是 t × (√(H − E) + √((n − 1)E))。'
+}
+rows.forEach(([B,n],i)=>{const b=document.createElement('button');b.textContent='n '+n+'　B '+B;b.onclick=()=>show(i);by('choices').append(b)});
+function update(){
+ const m=+by('m').value,n=+by('n').value,p=+by('place').value,B=+by('cost').value;
+ const {phi,psi,best}=frontier(6,5,n,B,[[2,1],[p,m]]);
+ by('cv').textContent=B;by('placements').textContent='位置 2 测秩一，位置 '+p+' 测秩 '+m+'。各段都测总量。';
+ for(const [id,q] of [['phi',phi],['psi',psi]])by(id).textContent=q.number.toFixed(4);
+ by('link').textContent=phi.chain?'Φ 的一组选法用到 '+phi.N+' 维，对角方案计到第 '+phi.K+' 项。选中的位置与测量为 '+phi.chain.map(([j,m])=>j+'（'+(m?'秩 '+m:'总量')+'）').join('、')+'。':'在当前代价上限下，没有找到符合 Φ 要求的选择。';
+ by('witness').textContent=best.chain?'用公式 F9 单独挑选最强下界，可保证最坏倍率至少为 '+(Math.floor(best.lower*1000)/1000).toFixed(3)+'。这组构造用 '+best.N+' 维，代价约为 '+best.cost.toFixed(2)+'。':'公式 F9 在这里暂时无法给出超过 1 的下界。'
+}
+for(const id of ['m','n','place','cost'])by(id).oninput=update;
+show(5);update()
+</script></body></html>

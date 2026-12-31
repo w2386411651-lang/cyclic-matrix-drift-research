@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Two transitions in a two-sided coverage problem},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.5pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.5pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 连续优化 \quad / \quad 双侧覆盖的两处分界}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 双表优化 \quad / \quad 研究手稿}\par\vspace{15pt}
+{\cf 双侧覆盖的两处分界}\par\smallskip
+{\cc\color{accent} 最优方案何时需要第二侧，又该分给它多少行}\par\vspace{14pt}
+\sect{第一道问题}
+两侧共同承担一串长度要求。每次只要有一侧达到要求就算通过，但两侧的投入都要计入成本。可以随时换侧，反复交替能节省多少？\par
+在允许无限细分的极限里，最多交接一次就能达到最低成本。证明允许任意次交替，甚至允许交接位置有聚点。\par
+\sect{第二道问题}
+如果只能分成有限行，怎样分才最接近最高分？以权重 $r=100$ 为例，行数很多时两侧应按下图的比例分配。\par
+\medskip
+\begingroup\setlength{\unitlength}{1pt}
+\begin{picture}(450,79)
+\put(0,54){\makebox(200,14)[l]{\cb 第一侧 \enspace $87.18\%$}}
+\put(280,54){\makebox(170,14)[r]{\cb 第二侧 \enspace $12.82\%$}}
+\put(0,33){\color{accent}\linethickness{17pt}\line(1,0){392.30}}
+\put(392.30,33){\color[HTML]{BC571F}\linethickness{17pt}\line(1,0){57.70}}
+\put(0,0){\makebox(450,14)[l]{\cnsmall\color{graytext} 这是行数趋于无穷时的比例。有限表还需给首尾留出额外行。}}
+\end{picture}\par\endgroup
+\sect{两处变化}
+权重超过 $5.03361\ldots$，第二侧开始提高极限得分。权重超过 $53.02374\ldots$，第二侧分到的行数比例才从零变为正数。中间这段范围里，第二侧可以靠交接前的积累完成余下任务。\par
+\medskip
+{\cnsmall\color{graytext} 第 08 节完成交接证明。第 12 节给出损失公式。第 19 节对照实际构造。}\par
+\sect{适用范围}
+下文研究一个可精确定义的数学模型。实际排出的有限表用于核验分数及误差。对现实系统是否有用，仍需要另外建立对应关系。\par
+\vfill
+{\cnsmall\color{graytext} 数学仅供本地审阅。}\par\page{01}{主定理}{两侧可以反复接手，最优解只需交接一次}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 问题和答案}
+
+设有两张表，每行记录一个长度和一个非负斜率。每次检查，取两表中合格前缀较长的那一张。收入随目标长度增加，两张表都要付出成本。第 02 节给出完整的计分规则。权重 $r>1$ 调节收入和成本的相对大小。
+
+\badge{定理一}\quad 允许任意增加行数时，固定目标 $X>2$，最低成本的下确界满足
+\[
+ J(X)=\min_{s\ge1}\{A(X,s)+B(X,s)\}.                         \tag{Q1}
+\]
+两项由第 03 节显式给出。连续极限中，第一侧负责到 $s$，第二侧负责从 $s$ 起的所有位置。固定 $X$ 的最优斜率在交换两侧和忽略零测集后唯一。交接指负责检查的侧改变，两侧可以提前同时投入。
+
+\sect{2\quad 两个变化发生在不同位置}
+
+\badge{定理二}\quad 将收入扣除上述成本，再对 $X$ 求最大。权重越过 $r_0=5.033610469\ldots$ 后，两侧的极限得分严格超过只准用一张表时的得分。再越过 $r_*=53.023747585\ldots$ 后，第二侧必须在交接之后继续投入。两处得分函数均二阶连续可微，三阶导数有跳跃。
+
+\badge{定理三}\quad 总行数至多 $G-1$ 时，最高分与极限值相差 $K(r)/G+o(1/G)$。第 12 节给出精确系数和不同侧各自应分到的行数比例。
+
+三条结论的量词不同。前两条讨论可无限细分的极限。第三条固定权重，让行数增加。有限行时，即使某一侧最终只占零比例，给它分几行也可能提高得分。
+\par\endgroup
+\page{02}{约束与连续化}{怎样从有限行过渡到连续斜率}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 行的右端点决定整行是否合格}
+
+每侧从零起依次排入正长度的行，行内斜率 $V$ 为非负常数，表尾延拓为零。对每侧分别记
+\[
+ H(y)=\int_0^y V^2,\quad E=H(\infty),\quad
+ m(y)=\frac{1+\int_0^y V}{y},\quad Z(y)=ym(y)^2-H(y).
+\]
+因 $Z'=-(m-V)^2$，右端点满足 $Z>z$ 的行构成前缀，记其总长为 $Q(z)$。空表取 $Q=0,E=0$。记 $e=\min(E_A,E_B)$。$G\ge2$ 为整数，两表合计至多 $G-1$ 行。以 $U_G(r)$ 记下列分数的上确界。
+\[
+ (r-1)X-E_A-E_B,\quad X\ge0,\quad
+ \max(Q_A(z),Q_B(z))\ge X-z\quad(z>-e).                   \tag{Q2}
+\]
+
+\sect{2\quad 每个网格点只交给一侧}
+
+允许两侧取非负平方可积的斜率。若 $\delta(y)=Z(y)+y-X\ge0$，称该侧覆盖 $y$。要求每个 $y>0$ 至少被一侧覆盖。有限方案满足此要求。在 $y<X+e$ 处用 $z=X-y$，其后能量较小的一侧自动覆盖。
+
+反向取 $h=(X+e)/G$。若 $X>h$，把 $ih$（$1\le i<G$）各指给覆盖它的一侧。每侧在自己相邻节点之间用平均斜率，首段从零开始，末节点以后清空。节点的 $m$ 不变，$H$ 不增，故 $Z$ 不减，新的 $e'\le e$。
+
+改用 $X'=X-h$。当 $z>-e'$ 且 $u=X'-z>0$，首个不小于 $u$ 的节点 $ih$ 满足 $ih-u<h$，故该侧 $Z(ih)\ge X-ih>z$。分数损失至多 $(r-1)h$。若 $X\le h$，零分即足够。由此 $U_\infty=\sup_G U_G$ 等于连续问题的上确界。
+\par\endgroup
+\page{03}{一次交接的成本}{在指定位置交接，成本能做到多少}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+$0\le X\le2$ 时，两侧取零即可。以下固定 $X>2$，自然对数记为 $\log$。对 $s\ge1$ 设
+\[
+ \begin{gathered}
+ R=e^{X/2-1},\quad p(s)=X/2-\log s,\quad
+ t(s)=(X-s+1/s)/2,\\
+ w=t(s)-1/s,\qquad b=1-1/s,\qquad z=t(s)-1 .
+ \end{gathered}
+\]
+
+\sect{1\quad 第一侧负责到交接点}
+
+在 $(0,1)$ 取斜率 $X/2-1$，此后取 $p(y)-1$ 直到 $\min(s,R)$，余下取零。首段 $\delta=(y-1)^2/y$，对数段 $\delta=0$。若走到 $R$，之后 $\delta=(y-R)^2/y$。总能量为
+\[
+ A(X,s)=
+ \begin{cases}
+ s(1+p(s)^2)-X,&s\le R,\\
+ 2R-X,&s\ge R .
+ \end{cases}                                                     \tag{Q3}
+\]
+
+\sect{2\quad 第二侧从交接点开始负责}
+
+若 $w\le0$，零斜率已覆盖 $[s,\infty)$。若 $w>0$，先用常数 $w$ 走到 $s$，此时 $m(s)=t(s)$ 且 $\delta(s)=0$。当 $t(s)\le1$，此后斜率取零，$\delta$ 不减。当 $t(s)>1$，令 $T=s e^z$。在 $(s,T)$ 取 $\log(T/y)$，此后取零。对数段 $\delta=0$，之后 $\delta=(y-T)^2/y$。于是
+\[
+ B(X,s)=
+ \begin{cases}
+ 0,&w\le0,\\
+ sw^2,&0\le w\le b,\\
+ 2s e^z-X,&w\ge b .
+ \end{cases}                                                      \tag{Q4}
+\]
+
+这给出 (Q1) 的可行方向。余下要处理两侧反复交替、交接点无限多以及一侧提前结束的情况。
+\par\endgroup
+\page{04}{覆盖与空隙}{只按空隙的对数长度扣除损失}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 覆盖处有一个单调量}
+
+对任一侧设 $v=m-V$，$M=m-\delta/(2y)$，$F=M+\log y$。在远离零的紧区间上，$m,\delta,F$ 绝对连续，几乎处处有
+\[
+ m'=-v/y,\quad \delta'=1-v^2,\quad
+ F'=\frac{(v-1)^2}{2y}+\frac{\delta}{2y^2}.                      \tag{Q5}
+\]
+覆盖处 $F'\ge0$。由柯西不等式 $H(y)\ge(ym(y)-1)^2/y$，故 $Z\le2m-1/y$。若 $y\ge1$ 且被覆盖，
+\[
+ M(y)\ge t(y)+(1-1/y)\delta(y)/2\ge t(y)
+      =p(y)-D(\log y),\quad D(x)=\sinh x-x .                     \tag{Q6}
+\]
+
+\sect{2\quad 中间发生一次失守}
+
+若 $1\le l<h$ 两端均被这一侧覆盖，在两端间对 $v/y$ 应用柯西不等式，得
+\[
+ m(l)-m(h)\le
+ \sqrt{(h-l+\delta(l)-\delta(h))(1/l-1/h)} .
+\]
+把平方根按第一因子在 $h-l$ 处的切线放大。转成 $M(h)-M(l)$ 后，右侧下界中 $\delta(l),\delta(h)$ 的系数分别为 $(1/l-1/\sqrt{lh})/2$ 和 $(1/\sqrt{lh}-1/h)/2$，都非负。舍去这两项，得到
+\[
+ F(h)-F(l)\ge-\omega(\log(h/l)),\qquad
+ \omega(x)=2\sinh(x/2)-x .                                       \tag{Q7}
+\]
+因为 $(h-l)/\sqrt{lh}=2\sinh(\log(h/l)/2)$，损失仅依赖于端点之比。开头缺失一段用 (Q6)，中间缺失一段用 (Q7)。
+\par\endgroup
+\page{05}{终止时刻}{先找出能独自收尾的一侧}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 什么时候可以停止投入}
+
+称一侧在 $y\ge1$ 可以收尾，若从这里起把斜率改成零就能覆盖余下所有位置。此时以后的余量为
+\[
+ \delta_{\rm tail}(u)=\frac{y^2m(y)^2}{u}-H(y)+u-X,\qquad u\ge y .
+\]
+最小点为 $\max(y,ym(y))$，故收尾条件恰为
+\[
+ \delta(y)\ge y(m(y)-1)_+^2,\qquad x_+=\max(0,x).                \tag{Q8}
+\]
+它是闭条件，在 $y\ge X+E$ 时一定满足。取两侧之中首次允许收尾的时刻 $\tau$，称当时可收尾的一侧为 B，另一侧为 A。把 B 在 $\tau$ 之后的斜率置零。此举保持覆盖，只会降低成本。
+
+\sect{2\quad 从终点向前看}
+
+若 B 覆盖整个 $[1,\infty)$，则由 (Q5)、(Q6) 得 $M_B(R)\ge p(R)=1$。由 $H+X=y(1+m^2)-\delta$ 得 $E_B+X\ge2R$。这已不低于 (Q1) 右端加 $X$，因为 $s$ 充分大时 (Q3)、(Q4) 总和为 $2R-X$。
+
+否则令
+\[
+ S=\sup\{y\in[1,\tau]:\delta_B(y)<0\}.
+\]
+连续性给出 $S>1$，$\delta_B(S)=0$，且 B 覆盖 $[S,\infty)$。存在一列小于 $S$ 的点趋于 $S$，其上只有 A 覆盖。它们都早于 $\tau$，故 A 在这些点尚不能收尾。再取极限，
+\[
+ m_A(S)\ge1,\qquad 0\le\delta_A(S)\le S(m_A(S)-1)^2 .            \tag{Q9}
+\]
+这样选取 $S$ 同时控制了两侧在交接时可能留有的余量。
+\par\endgroup
+\page{06}{对数长度}{用两个数概括此前所有交替}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 对覆盖集合积分}
+
+在 $[1,S]$ 指定一侧 I 覆盖 1，另一侧记为 II。把每个位置分给能覆盖它的一侧，重叠处任选可测分配。两份的对数长度记作 $a,b$，即分别对 $dy/y$ 积分，故 $a+b=\log S$。两侧都覆盖 $S$。有
+\[
+ M_{\rm I}(S)\ge P=p(S)-\omega(b),\qquad
+ M_{\rm II}(S)\ge Q=p(S)-D(a).                                    \tag{Q10}
+\]
+确实，未覆盖集合在首次覆盖之后是至多可数个开区间。各区间用 (Q7)，首次覆盖前用 (Q6)，在覆盖集合上积分 (Q5)。绝对连续性允许对所有互不相交的间隙求和。$D,\omega$ 在非负轴上凸增且在零处消失，故各自超可加，且 $D\ge\omega$。I 的空隙总长至多 $b$，II 的至多 $a$。在 (Q10) 右端还可以保留任一对应覆盖子区间上的 $\int F'$。
+
+\sect{2\quad 把状态下界换算成能量}
+
+定义
+\[
+ f(u)=1+\max(1,u)^2,\qquad
+ g(u)=\begin{cases}1+\max(0,u)^2,&u\le1,\\2e^{u-1},&u\ge1.\end{cases}
+\]
+若 $M_A(S)\ge u$，则 $E_A+X\ge S f(u)$。当 $u\le1$ 用 (Q9) 得下界 $2Sm_A(S)$。当 $u\ge1$，代入 $m\ge u+\delta/(2S)$ 并展开即得。
+
+若 $M_B(S)\ge u$，则 $E_B+X\ge Sg(u)$。当 $u\le1$ 用 $\delta_B(S)=0$。当 $u>1$，由 B 持续覆盖，在 $Y=S e^{u-1}$ 有 $M_B(Y)\ge1$，故 $H_B(Y)+X\ge2Y$。
+\par\endgroup
+\page{07}{身份交换}{开始覆盖的一侧也可能负责收尾}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+要证存在非负 $a,b$，$a+b=\log S$，使得
+\[
+ E_A+E_B+2X\ge
+ S\{f(p(S)-\omega(b))+g(p(S)-D(a))\}.                           \tag{Q11}
+\]
+若 I 就是 A，第 06 节已给出结论。若 I 是 B，目前得到的是 $S(f(Q)+g(P))$。以下处理这种顺序。
+
+\sect{1\quad 当 $P\ge Q$ 时}
+
+$g-f$ 单调不减。它在负轴上是常数，在 $(0,1)$ 上导数为 $2u$，在 $(1,\infty)$ 上导数为 $2(e^{u-1}-u)>0$。因此
+\[
+ f(Q)+g(P)\ge f(P)+g(Q).
+\]
+保留原来的 $a,b$ 即可。若 $P>Q>0$，这里有严格余量。
+
+\sect{2\quad 当 $P<Q$ 时}
+
+设 $j=\omega^{-1}\circ D$。由 $\omega(x)=2D(x/2)$，对 $x>0$ 有 $x<j(x)<2x$，且
+\[
+ j'(x)=\frac{D'(x)}{D'(j(x)/2)}>1 .
+\]
+此时 $b>j(a)$。取 $d=j^{-1}(b)>a$，$e'=a+b-d$。由 $j(x)-x$ 严格递增，$e'>j(a)\ge0$。故
+\[
+ D(d)=\omega(b),\qquad \omega(e')>D(a).
+\]
+于是 $P=p(S)-D(d)$，$Q>p(S)-\omega(e')$。由 $f$ 单调不减，把长度对换成 $(d,e')$ 就得到 (Q11)。
+
+第二种情形只改变估计用的两个数。新的数不必等于原方案中任何一侧的实际覆盖长度。这一点允许把首尾由同一侧负责的方案也纳入统一下界。
+\par\endgroup
+\page{08}{压成一次交接}{把任意交替压缩到一个位置}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+在 (Q11) 中写 $y=e^a,\ q=e^{b/2}$，故 $S=yq^2$。令 $U=p(y),\ W=t(y)$。两项的自变量简化为
+\[
+ p(S)-\omega(b)=U-q+1/q,\qquad p(S)-D(a)=W-b .
+\]
+
+\sect{1\quad 第一项吸收中途的空隙}
+
+有 $S f(U-q+1/q)\ge A(X,y)+X$，而且 $q>1$ 时严格成立。若 $U\ge1$ 且 $U-q+1/q\ge1$，直接用恒等式
+\[
+ q^2[1+(U-q+1/q)^2]-(1+U^2)=(q^2-1)(U-q)^2 .                  \tag{Q12}
+\]
+$q>1$ 时，若 $U=q$，则左侧括号中被平方的数为 $1/q<1$，与分支条件矛盾。若 $U\ge1$ 但 $U-q+1/q<1$，左边的成本固定为 $2S$，把 $U$ 提到 $1+q-1/q$ 只会增大右边的成本，便回到上一个分支。若 $U<1$，有 $2S\ge2y>2R$。
+
+\sect{2\quad 第二项允许向前移动交接点}
+
+逐段求导得 $g-g'\ge0$，故 $e^x g(W-x)$ 随 $x$ 不减。因此
+\[
+ Sg(W-b)\ge yg(W)\ge B(X,y)+X .                                 \tag{Q13}
+\]
+若 $W\le0$ 则 $y\ge X$。若 $0<W\le1$，有 $y(1+W^2)-X=y(W-1/y)^2$，足以涵盖 $w\le0$ 的部分。若 $W>1$，直接得到指数支。
+
+两式相加，原方案的总成本至少是第 03 节在 $y$ 处交接所需的成本。结合第 05 节中一侧全程覆盖的情形，(Q1) 得证。任何可达到下界的交替方案在 (Q11) 中都必须有 $b=0$。
+\par\endgroup
+\page{09}{全参数解}{给定权重，只要解一个单调方程}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+定义 $r_0>1$ 为 $r_0+1/r_0=2+2\log r_0$ 的根，令 $X_0=r_0+1/r_0$。若 $2<X\le X_0$，有 $J(X)=2R-X$。当 $1<r\le r_0$，最优长度 $X=2+2\log r$，最高分 $U_\infty=2r\log r$。此后为统一行数公式，用 $s=T=r$ 表示唯一投入侧的停止位置。
+
+\sect{1\quad 较大权重下的计算方法}
+
+对 $s\ge r_0$ 写
+\[
+ P_s=(s-1)/\sqrt{s},\quad k_s=(s-1/s)/2-\log s,\quad
+ h_s=k_s-1+1/s,\quad q_s=1+\log s-1/s .
+\]
+$k_s=P_s$ 在这段的唯一根为 $s_*=10.832098065\ldots$。取
+\[
+ \begin{cases}
+ W=h_s^2/(q_s+\sqrt{q_s^2-2h_s^2}),\quad T=s,&s\le s_*,\\
+ W=1-1/s+z,\quad T=s e^z,\quad k_s+z=P_s e^{z/2},&s>s_* .
+ \end{cases}
+\]
+后一行取唯一的正根 $z$。令 $c=h_s+W$。对 $r>r_0$，取下式的唯一解。
+\[
+ r=\rho(s)=
+ \begin{cases}
+ s(1+c+W),&s\le s_*,\\
+ s(1+c)+T-1,&s>s_* .
+ \end{cases}                                                       \tag{Q14}
+\]
+
+\sect{2\quad 回到最优分数}
+
+取 $X=s+1/s+2W$，则 $w=W,\ p(s)=1+c$。最高分为 $(r-1)X-A(X,s)-B(X,s)$。交接点恰为 $s$，第二侧正斜率止于 $T$。第二处分界为 $r_*=\rho(s_*)$。
+
+附录证明这些方程的单调性与全局最优性。其局部记号 $p,k,h$ 分别对应这里的 $P_s,k_s,h_s$，附录中的 $F$ 表示两项成本之和。
+\par\endgroup
+\page{10}{两处分界}{两处变化为何都要看三阶导数}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 只允许一张表时的基准}
+
+另一张表必须为空，故第一侧需独自覆盖到 $X$。由 (Q5)、(Q6) 在 $\min(X,R)$ 处估计，结合第 03 节构造和第 02 节单侧网格，固定 $X>2$ 时单侧成本为 $A(X,\min(X,R))$。当 $X\le R$ 时为 $Xp(X)^2$，导数为 $p(X)(p(X)+X-2)$，其余情形为 $2R-X$，导数为 $R-1$。两支在 $X=5.356693980\ldots$ 光滑相接，导数严格增加。
+
+当 $X>X_0$，设 $s_+=(X+\sqrt{X^2-4})/2$，有 $s_+<\min(X,R)$。此处 $B=0$ 且 $A$ 在到达 $R$ 前严格增加。因此在 $r>r_0$ 的单侧最优长度处，改为双侧可严格提高得分。
+
+\sect{2\quad 第一处的左右差}
+
+令 $\epsilon=X-X_0\downarrow0$。由第 09 节，$W=O(\epsilon^2)$，$s=s_++O(\epsilon^2)$，$R-s=\alpha\epsilon+O(\epsilon^2)$，其中 $\alpha=r_0/2-(1-r_0^{-2})^{-1}$。于是
+\[
+ 2R-X-J(X)=\int_s^R\log^2(R/y)\,dy-sW^2
+  =\frac{\alpha^3\epsilon^3}{3r_0^2}+O(\epsilon^4).
+\]
+两支各自解析，最优 $X$ 相对 $2+2\log r$ 的改变量为二阶小量，对得分的影响为四阶。故 $U_\infty'''$ 在 $r_0$ 的右值减左值为
+\[
+ \frac{2}{r_0^2}\left(1-\frac{2}{r_0-1/r_0}\right)^3
+ =0.0159122011\ldots .                                           \tag{Q15}
+\]
+在 $r_*$ 处，两支成本之差从 $sz^3/3$ 开始。附录算得三阶导数的跳跃为 $-0.00032303984\ldots$。两处的一阶、二阶导数均连续。
+\par\endgroup
+\page{11}{等号与唯一性}{为什么达到极值的斜率是唯一的}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 两侧都投入时}
+
+固定 $X>X_0$。由第 10 节，$J(X)<2R-X$，故必进入第 05 节有末次失守点 $S$ 的情形。由第 08 节，(Q11) 的最终 $b$ 为零，且 $S=y=s$，因为标量极小点唯一。第 07 节的第二种改换会产生严格正的 $e'$，不可能取等号。第一种交换中，若 $b=0$，则 $P=p(s)>Q=t(s)>0$，也严格损失。因此起初负责的一定是 A。
+
+A 的实际空隙长为零。由连续性它覆盖 $[1,s]$，且
+\[
+ M_A(s)=p(s)>1,\qquad \delta_A(s)=0,\qquad
+ E_A=H_A(s).
+\]
+否则第 06 节的能量界严格。沿途 (Q5) 的积分为零，故 $\delta_A=0,\ v_A=1$ 几乎处处。起点柯西不等式取等，强制 $(0,1)$ 上斜率为常数。三段正好给出 (Q3) 的构造。
+
+B 在 $s$ 处必须有 $m_B(s)=t(s)$，因为 $g$ 在正轴严格增加。由 $\delta_B(s)=0$，柯西不等式也取等，故 $(0,s)$ 上斜率恒为 $w$。当 $T>s$，从 $s$ 到 $T$ 的 (Q5) 积分必须为零。其后没有剩余能量。截去 $\tau$ 之后斜率的步骤也只能删去零能量。
+
+\sect{2\quad 只有一侧投入时}
+
+若 $2<X\le X_0$，附录第 2 节表明标量极小点必须满足 $y\ge s_+\ge R$。在有末次失守点的情形，(Q12) 及其后的严格性迫使 $y=S=R=s_+$，成本全在 A 上。在无失守点的情形，成本全在 B 上。对投入侧在 $R$ 处取等，重复上段的积分论证即得唯一性。
+\par\endgroup
+\page{12}{有限行损失}{行数增加时，离最高分还有多远}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 极限损失与分配比例}
+
+固定 $r>1$，用第 09 节的 $s,T,c$，其中 $r\le r_0$ 时补取 $c=0$。记两侧对数斜率段的长度和系数为
+\[
+ \begin{aligned}
+ L_A&=\log s,& D_A&=s(1+c),& a&=\sqrt{D_A}\,L_A,\\
+ L_B&=\log(T/s),& D_B&=T,& b&=\sqrt{D_B}\,L_B .
+ \end{aligned}
+\]
+当 $G\to\infty$，有
+\[
+ \lim G(U_\infty-U_G)=K(r)=(a+b)^2 .                             \tag{Q16}
+\]
+任何得分达到 $U_G-o(1/G)$ 的序列，按第 11 节的极限形状区分两侧后，第二侧行数除以 $G-1$ 必趋于
+\[
+ \theta_B=\frac{b}{a+b},\qquad \theta_A=1-\theta_B .             \tag{Q17}
+\]
+因此 $r_0<r\le r_*$ 时，第二侧有正能量，却只需占用趋于零的行数比例。只有 $r>r_*$ 时，两侧各自的对数斜率段才都需要大量行。
+
+\sect{2\quad 一个次序明确的极限}
+
+先令 $G$ 增大，再令 $r$ 增大。由附录的 $0<z<\log s$，有 $c=k_s+z\sim s/2$。由 $c^2=P_s^2T/s$ 得 $T\sim s^2/4$，所以
+\[
+ \lim_{r\to\infty}\theta_B=\frac1{1+\sqrt2}=0.41421356\ldots .
+\]
+权重很大时，两侧各分一半仍偏离最优比例。本节没有把两种极限同时进行。第 13 至 15 节证明任何近最优方案都要付出的损失，第 16 至 18 节构造达到该首项的有限表。
+\par\endgroup
+\page{13}{一行的代价}{一行的右端点会抬高整段成本}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 在只能由同一侧负责的区间内}
+
+取一个闭区间，内部每个 $u$ 都满足 $0<u<X+e$，而另一侧 $\delta(u)<0$。按当前侧的行界切开这段区间，考虑所得任一小段 $[l,h]$。对其内部点取 $z=X-u$。另一侧没有合格前缀能达到 $u$，故由 (Q2) 当前行的右端点一定合格。
+
+令 $u$ 从右边逼近 $l$，由 $Z$ 单调不增，哪怕 $h$ 位于行的内部，也有 $Z(h)\ge X-l$。于是
+\[
+ \delta(h)\ge h-l,\qquad
+ \delta(u)\ge u-l+\int_u^h v(t)^2\,dt,\quad l\le u\le h .
+\]
+把这个估计放进 (Q5)，交换积分次序。$v(u)^2$ 的系数合并为 $1/(2l)$。配方后得到
+\[
+ \begin{aligned}
+ F(h)-F(l)
+ &\ge\int_l^h\left[\frac{u-l}{u^2}
+             +\frac{(v(u)-l/u)^2}{2l}\right]du\\
+ &\ge\phi(\log(h/l)),\qquad \phi(d)=d+e^{-d}-1 .
+ \end{aligned}                                                     \tag{Q18}
+\]
+
+\sect{2\quad 从一个小段到整段区间}
+
+若整段的对数长度为 $L>0$，共触及 $N$ 行的内部，记 $F$ 的总增量为 $\Delta$。由 $\phi$ 严格凸，
+\[
+ \Delta\ge N\phi(L/N)=L^2/(2N)+O(N^{-2}).
+\]
+若 $\Delta$ 趋于零，必有 $N\to\infty$。这个估计对第一行和最后一行只被截取一部分的情形同样有效。它从右端点的严格门槛推出，若只要求连续曲线逐点覆盖，就会漏掉这一项。
+\par\endgroup
+\page{14}{接近最优时}{接近最高分时，哪一侧必须负责}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 近最优斜率收敛到唯一形状}
+
+取 $G\to\infty$ 的近最优序列，得分距 $U_G$ 为 $o(1/G)$。由第 02 节，它距 $U_\infty$ 为 $O(1/G)$。下标 $n$ 表示序列项。不妨只看正分项，则总能量小于 $(r-1)X_n$。在 $X_n/2$ 处取覆盖的一侧，由 $Z\le2m-1/y$ 得
+\[
+ X_n/2\le 2/X_n+2\sqrt{2(r-1)} .
+\]
+故长度和能量有界。取子列使长度收敛，两侧斜率在 $L^2(0,\infty)$ 弱收敛。非负性保留。每个固定位置的斜率积分收敛，平方积分弱下半连续，故极限仍满足至少一侧覆盖。由最优性，总能量也必收敛到极限能量。弱收敛加范数收敛给出强收敛。由第 11 节，交换两侧后极限已唯一。于是状态在远离零的紧区间上一致收敛。
+
+\sect{2\quad 对数段内部排斥另一侧}
+
+在最优形状的 $1<y<s$ 内，
+\[
+ \delta_B(y)=y+1/y-s-1/s<0
+\]
+适用于两侧投入的情形。若 B 为空，右端改为 $y+1/y-X$，因 $s\le s_+$ 仍严格为负。若 $T>s$，则在 $s<y\le T$ 有
+\[
+ \delta_A(y)=(y-s)\bigl(1-s(1+c)^2/y\bigr)<0 ,
+\]
+因为 $s c^2=P_s^2 T>T$。这些开区间都处于实际检查范围。在双侧情形，$X+E_A=s(1+(1+c)^2)$，而 $X+E_B$ 在 $T>s$ 时等于 $2T$，否则至少为 $X>s$。单侧时 $X>s$。因此每个固定内部闭区间最终满足第 13 节的条件。
+\par\endgroup
+\page{15}{行数下界}{两段增量怎样共同进入损失}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+在两段各取固定的内部闭区间，记对数长度为 $\ell_i$，(Q18) 左端的总增量为 $\Delta_i$。空段取零。令 $C_n=E_{A,n}+E_{B,n}-J(X_n)$。有
+\[
+ C_n\ge\sum_{i=A,B}(2D_i+o(1))\Delta_i .                          \tag{Q19}
+\]
+
+\sect{1\quad 交接存在时}
+
+当 $r>r_0$，极限形状在 $[1,T)$ 无一侧能收尾，$T$ 后紧邻处仅 B 严格满足 (Q8)，且 A 在 $T$ 处严格不满足。由紧区间一致收敛，$\tau_n\to T$，最终由 B 收尾。B 在 $[1,s)$ 失守，若 $T>s$，A 在 $(s,T]$ 及其右邻域失守。因此 $S_n\to s$，第 06 节有 I 为 A，$b_n\to0$。
+
+(Q10) 中 $P_n\to1+c>1$，保留 $\Delta_A$ 令能量下界增加至少 $2S_nP_n\Delta_A$。若 $T>s$，置 $Y_n=S_n e^{Q_n-1}\to T$。B 的内部闭区间最终位于 $[S_n,Y_n]$，故 $M_B(Y_n)\ge1+\Delta_B$，能量界再增 $2Y_n\Delta_B$。余下部分由 (Q11) 至 (Q13) 控制，得 (Q19)。
+
+\sect{2\quad 单侧极限及临界点}
+
+令 $S_n$ 为 $R_n=e^{X_n/2-1}$ 与 B 从 1 起首次覆盖位置的较小者，则 $S_n\to r$，A 覆盖到 $S_n$。保留增量得 $E_{A,n}\ge A(X_n,S_n)+2S_np_n(S_n)\Delta_A$。若 $S_n=R_n$，基准已足够。否则若无穷多次发生，必有 $r=r_0$，此时 $w_n\to0$，由柯西得 $E_{B,n}\ge S_n(w_n)_+^2=B(X_n,S_n)$。
+
+由 (Q18)、(Q19) 及柯西不等式，得分损失乘 $G$ 的下极限至少为 $(\sum_i\sqrt{D_i}\ell_i)^2$。让闭区间扩大到全段即得 $K$。若取等，任一行数比例子列极限 $\lambda_i$ 均须满足 $\sum_{L_i>0}D_i L_i^2/\lambda_i\le K$，故必为 (Q17)。
+\par\endgroup
+\page{16}{可行构造}{直接从行长反推斜率}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 把右端点调到恰好够用}
+
+取一段 $[a,b]$，可以是 $[1,s]$ 或 $T>s$ 时的 $[s,T]$。分为 $n$ 行，对数行长为 $d_i$，和为 $L=\log(b/a)$。令 $q_i=1-e^{-d_i}$，$q_0=q_1$。先在 $[0,a]$ 上取常数斜率
+\[
+ (X-a-1/a+a q_1)/2 .
+\]
+这样 $\delta(a)=a q_1$，$M(a)=t(a)+(a-1)q_1/2$。对第 $i$ 行 $[l,h]$ 取
+\[
+ V_i=m(l)-\sqrt{q_{i-1}/q_i} .                                    \tag{Q20}
+\]
+行内 $v(u)=l(m(l)-V_i)/u$。若 $\delta(l)=l q_{i-1}$，则 $Z$ 的下降量为 $l q_i(m(l)-V_i)^2=\delta(l)$，故 $Z(h)=X-l$，$\delta(h)=h-l=h q_i$。归纳即得每行负责 $(l,h]$。
+
+\sect{2\quad 离散增量是一个精确平方和}
+
+由 $m(h)=m(l)-\sqrt{q_{i-1}q_i}$ 得
+\[
+ F(h)-F(l)=d_i-q_i+\tfrac12(\sqrt{q_i}-\sqrt{q_{i-1}})^2 .         \tag{Q21}
+\]
+设 $m_*$ 为连续最优在 $b$ 处的 $m$，即 A 取 $1+c$，B 取 1。记 $\xi=M(b)-m_*$，则 $\xi$ 为 (Q21) 之和加 $(a-1)q_1/2$。由 $H(b)+X=b(1+m(b)^2)-\delta(b)$，相比连续最优，增加的能量恰为
+\[
+ 2b m_* \xi + b(m_*-1)q_n+b(\xi+q_n/2)^2 .                      \tag{Q22}
+\]
+这也解释了为何 A 的末端和 B 的起点有时需要更细的网格。
+\par\endgroup
+\page{17}{如何分行}{将额外成本压到首项以下}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 端点附近怎样变细}
+
+用权重 $u_i$ 设定 $d_i=L u_i/\sum_j u_j$。一般取 $u_i=1$。若 A 的 $c>0$，只在右端收窄。若 B 有对数段，只在左端收窄。记 $m_0=\lfloor\sqrt n\rfloor$，从需收窄的一端向内，依次改为
+\[
+ u_i=\left(\frac{j+\lambda}{m_0+\lambda}\right)^2,
+ \quad j=0,\ldots,m_0-1 .                                         \tag{Q23}
+\]
+$\lambda>0$ 固定，A 收窄时取 $\lambda>1/c$。由 (Q21)，行左端的 $m$ 至少为连续最优的对应值，因而至少为 $m_*$。若 $q_i$ 不减，(Q20) 非负。若 A 的 $q_i$ 递减，由 $(1-e^{-d})/d$ 递减可知
+\[
+ \sqrt{q_{i-1}/q_i}\le\sqrt{d_{i-1}/d_i}\le1+1/\lambda<1+c .
+\]
+因此全部斜率可行。
+
+\sect{2\quad 收窄只占少量行}
+
+$\sum u_i=n+O(\sqrt n)$，$\sum u_i^2=n+O(\sqrt n)$。故 $\max d_i=O(1/n)$，收窄一端的最外行 $q_i=O(n^{-2})$。函数 $x\mapsto\sqrt{1-e^{-x^2}}$ 在零的右侧导数有界，所以相邻 $\sqrt{q_i}$ 之差至多 $O(1/n)$，且只有 $O(\sqrt n)$ 处变化。于是
+\[
+ \xi=\frac12\sum_i d_i^2+O(n^{-3/2})
+     =\frac{L^2}{2n}+O(n^{-3/2}).
+\]
+起点系数 $a-1$ 非零或终点系数 $m_*-1$ 非零时，相应端点都已收窄。由 (Q22)，这一侧的能量增量为 $b m_* L^2/n+O(n^{-3/2})$。
+\par\endgroup
+\page{18}{首尾与总行数}{把首尾也做成满足严格门槛的行}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 余量足够支付首尾行长}
+
+设 $k=G-1$。有对数段的各侧按 (Q17) 分配主体行数 $n_i\asymp k$。A 在 $[0,1]$ 上的余量为 $(y-1)^2/y+q_1$，其中 $q_1\asymp k^{-1}$。若最终负责的一侧在 $b$ 处以 $m_*=1$ 结束对数段，余量为
+\[
+ \delta(y)=bq_n+(y-b)(1-bm(b)^2/y),\quad y\ge b .
+\]
+这里 $q_n\asymp k^{-1}$，$m(b)=1+O(k^{-1})$。在涵盖 $X+e$ 的固定有界区间内，配方后有 $\delta(y)\ge C(k^{-1}+(y-b)^2)$，常数 $C>0$。
+
+若 $r_0<r\le r_*$，B 只用一行走到 $s$，取斜率 $w+k^{-3/2}$。此后取零。因 $t(s)\le1$，与原常数方案比较，余量至少为 $(y-s)^2/y+C k^{-3/2}$，额外能量为 $O(k^{-3/2})$。B 的第一行只累积能量和斜率积分，交接点本身由 A 负责。
+
+\sect{2\quad 剩余行数足够}
+
+若余量下界为 $C(\eta+x^2)$，$x$ 为距端点的距离，则在 $x\le\sqrt\eta$ 用长度不超过 $C\eta$ 的等分行，其后在 $d\le x\le2d$ 上用长度不超过 $Cd^2$ 的等分行，$d$ 逐次加倍。将各层行数的几何级数相加，共需 $O(\eta^{-1/2})$ 行。每行 $[l,h]$ 都有 $Z(h)\ge X-l$，故严格覆盖 $(l,h]$ 的需求。
+
+预留 $\lceil k^{4/5}\rceil$ 行足以容纳上述 $O(k^{3/4})$ 行。余下按比例取整。由第 17 节，总损失乘 $k$ 的上极限至多 $\sum_{L_i>0}D_iL_i^2/\theta_i=K$。结合 (Q19)，定理三得证。
+\par\endgroup
+\page{19}{算例与范围}{把理论公式和实际排出的行对照}
+\begingroup\parskip=7.2pt\baselineskip=23.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 权重为 100 时}
+
+取 $r=100$，最优交接位置约为 $13.29270$。第二侧继续投入到 $25.55964$。极限分数为 $1176.472095$，只用一侧可达 $1146.858478$。计算得 $K=664.454042$，$\theta_B=0.12822989$。在下面最大的这组里，第二侧实际用了 $8582/65947$ 行，约占 $13.01\%$。
+
+\sect{2\quad 有限表的实际损失}
+
+设 $D$ 为构造的可行得分，观察 $\mathcal R=G(U_\infty-D)/K$。前三列按对数段合计行数分组，另计首尾。最右列是最大组的实际总行数 $k=G-1$。小数截至八位。
+\[
+ \begin{array}{r|rrr|r}
+ r&1024&8192&65536& k\\ \hline
+ 7/3&1.10803847&1.03779201&1.01334500&66409\\
+ 20&1.07383726&1.02464047&1.00847537&65821\\
+ 100&1.12347009&1.03800257&1.01284033&65947\\
+ 1000&1.10079279&1.03016667&1.01004893&65862
+ \end{array}
+\]
+试算采用 (Q23) 的变体，将最外权重固定为 $1/n$，对其平方根作线性插值。逐行检查非负性。若改为对权重本身线性插值、最外权重取 $n^{-1/5}$，在 $r=1000$ 最大组中比值为 $1.71915418$。两组同时改变了端点权重和插值方式，无法单独归因于其中一项。
+
+\sect{3\quad 结论的边界}
+
+数值程序用整数重新核验舍入后的行，给出可行分数。有限行的精确最高分仍待求解。原三维矩阵问题只对应 $r=7/3$。其余权重是数学推广。本稿未对外发布，未做独立同行复核或首创性认定。
+\par\endgroup
+\end{document}

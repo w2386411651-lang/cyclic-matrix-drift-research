@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>压缩秩的位置如何改变最坏误差</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142f38;font:16px/1.62 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1032px;margin:auto;padding:25px 34px 42px}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{font-size:14px;border-bottom:1px solid #739590;padding:0 0 13px}
+header b{letter-spacing:.08em}header span,p,small,footer,.muted{color:#47646c}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.22;margin:27px 0 9px;letter-spacing:-.04em}
+h2{margin:0 0 8px;font-size:21px}p{margin:0 0 16px}
+a{color:#006157;text-underline-offset:4px}
+section{display:grid;grid-template-columns:36% minmax(0,1fr);background:white;border-top:3px solid #00675e;border-bottom:1px solid #bdd0cb;margin:21px 0}
+article,aside{padding:23px 26px}aside{background:#e7f0ed}article{min-width:0}
+label{font-size:15px;font-weight:600}output{color:#00635b;font:bold 21px/1.5 Consolas,monospace}
+input[type=range]{width:100%;accent-color:#00675e;display:block;margin:8px 0 16px;cursor:pointer}
+button{cursor:pointer;background:white;border:1px solid #88a8a6;font:inherit;font-size:.9rem;min-height:34px;border-radius:5px;color:inherit;padding:3px 8px}
+button[aria-pressed=true]{background:#00675e;color:white;border-color:#00675e}
+button:hover{border-color:#00675e;box-shadow:inset 0 0 0 1px #00675e}
+nav{display:flex;gap:6px;margin-top:-4px;margin-bottom:19px}nav button{flex:1}
+:focus-visible{outline:3px solid #a85428;outline-offset:2px}
+small{display:block;font-size:14px;line-height:1.65}.result{font:600 clamp(23px,6.2vw,44px)/1.08 Consolas,monospace;color:#00675e;letter-spacing:-.04em;margin:6px 0 12px}
+.hint{background:#fff3dc;padding:10px 13px;font-size:14px;color:#744022}
+.kpi{display:flex;gap:12px 25px;flex-wrap:wrap;margin-bottom:11px}.kpi b{font:600 18px/1.55 Consolas,monospace}
+svg{display:block;width:100%;overflow:visible;font:14px Consolas,sans-serif;color:#46636a}
+details{border-top:1px solid #abc5c1;margin:14px 0 4px;padding-top:13px}
+summary{cursor:pointer;font-weight:bold;color:#005850}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;text-align:right;font:15px/1.5 Consolas,monospace}
+th,td{padding:7px 10px;border-bottom:1px solid #ccdad8}th:first-child,td:first-child{text-align:left}th{font:600 14px/1.6 "Microsoft YaHei",sans-serif}tr.special{background:#fff2d9}
+#second{margin-top:29px;padding-top:21px;border-top:2px solid #10333c}
+#second b{color:#006157}#bounds{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0;align-items:end}
+select{display:block;font:inherit;color:inherit;min-width:96px;margin-top:5px;padding:6px 10px;background:white;border-radius:4px;border:1px solid #94aaa8}
+#ratio{font-size:28px;color:#006157;margin-left:8px}
+footer{margin-top:21px;padding-top:17px;border-top:1px solid #739590;font-size:13px;flex-wrap:wrap}
+@media(max-width:730px){main{padding:17px 15px 26px}section{display:block}article,aside{padding:17px}header{font-size:12px}th,td{padding:7px 4px;font-size:13px}#ratio{margin-left:0}svg{font-size:17px}h1{margin:21px 0 9px}}
+#trace{white-space:nowrap}#gamma{margin-top:20px}#gamma input{display:block;width:min(100%,540px)}.g{color:#00675e;font-weight:bold}#trace sup{font-size:12px}#extra{margin-bottom:16px}#math{padding:11px 0}#result{font-size:1.11rem}
+@media(max-width:890px){section{display:block}} @media(max-width:400px){header span{font-size:11px}nav button{padding:5px 1px}}
+
+@media(min-width:891px){section{grid-template-columns:43% minmax(0,1fr)}}
+nav{margin:21px 0 13px;display:grid;grid-template-columns:repeat(4,1fr)}nav button{padding:9px 2px;font-weight:600}
+@media(max-width:650px){nav{grid-template-columns:repeat(2,1fr)}}
+#inputs{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}#inputs label{flex:1}#inputs select{width:100%} 
+th,td{text-align:center;padding:4px 0}td button{min-width:90%;font:500 20px/1.1 Arial}
+td button[aria-pressed=false]{background:#f4f7f6;color:#72858b;border:1px solid #d1dedb}
+td button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}
+table{margin:10px 0 12px;table-layout:fixed}th:first-child{width:21%}
+#reset{background:none;padding:0 8px;white-space:nowrap}
+#ring{max-width:348px;margin:0 auto}svg{font:600 16px Arial}
+#answer{font-weight:bold;font-size:22px;color:#00675e}
+#keys{display:flex;flex-wrap:wrap;gap:7px 15px;margin:12px 0 14px;font-size:14px;font-weight:600}
+#keys span{border-left:5px solid;padding-left:7px}
+#rate{font-family:Georgia,serif;color:#004b48;font-size:28px;line-height:1.35;padding-bottom:5px}
+#explain{margin-top:8px;font-size:15px}
+#reading{border-top:1px solid #b2c7c4;padding-top:12px}
+</style></head><body><main>
+<header><b>矩阵分析　/　交互实验</b><span>本地研究稿　·　2026.12.30</span></header>
+<h1>把一次测量移开一步</h1>
+<p>同样测两个压缩秩，把第二个从位置 3 移到 4。观察能同时选中的段数，以及最坏低估倍数的增长速度。</p>
+<nav aria-label="示例">
+<button>六步 · 相邻</button><button>六步 · 移开</button><button>六步 · 段变短</button><button>八步 · 三个秩</button>
+</nav>
+<section>
+<aside>
+<div id="inputs"><label>总步数 k<select id="k"></select></label><label>观测段长 d<select id="d"></select></label></div>
+<div class="line"><h2 style="margin:0">选择测量位置</h2><button id="reset">清空正秩</button></div>
+<table><thead><tr><th>起点</th><th>秩甲</th><th>秩乙</th><th>秩丙</th></tr></thead><tbody id="grid"></tbody></table>
+<small>每段都测总量。勾选后，额外限制该段压缩到指定秩时的误差。每列代表一个共同的正秩，甲、乙、丙的实际数值可以变化。</small>
+</aside>
+<article>
+<div id="answer" aria-live="polite"></div>
+<div id="ring"></div>
+<div id="keys"></div>
+<div id="reading"><small>秩值可变时，最坏低估倍数的渐近主项</small><div id="rate"></div>
+<small id="info"></small><small style="margin-top:10px">固定甲为 1、乙为 64、丙为 256 时</small><div id="rigid" style="font:24px/1.4 Georgia;color:#004b48"></div><small id="gain"></small></div>
+<p id="explain"></p>
+</article>
+</section>
+<h2>图上怎么选</h2>
+<p>每个起点对应一条补路。把观测段的终点沿环向前走到起点，经过的顶点都算在内。两条补路不能共用顶点，每种秩和总量也都只能用一次。图中显示一种能达到最大数量的选法。</p>
+<div class="hint">B 越大，允许的平均迹下限 exp(−B) 越小。公式描述固定测量位置、允许维度与秩值变化时的最坏情形。不能用它估计某个具体矩阵的误差。</div>
+<footer><b>本地离线演示　·　尚未独立评审</b><a href="hierarchy.pdf">15 页中文稿 ↗</a><a href="proofs.html">分章证明 ↗</a></footer>
+</main><script>
+"use strict";
+const presets=[[6,5,[0,0,1,2,0,0]],[6,5,[0,0,1,0,2,0]],[6,4,[0,0,1,0,2,0]],[8,7,[0,0,1,0,2,0,4,0]]];
+function road(k,d,i){return Array.from({length:k-d+1},(_,j)=>(i+d+j)%k)}
+function solve(k,d,mask){
+ const sets=mask.map((m,i)=>road(k,d,i).reduce((s,v)=>s|(1<<v),0));
+ let best=[];
+ function visit(a,taken,chosen){
+   if(chosen.length>best.length)best=chosen;
+   if(a>3 || chosen.length+4-a<=best.length)return;
+   for(let i=0;i<k;i++)if(!(taken&sets[i]) && (a===0 || mask[i]&(1<<(a-1))))
+     visit(a+1,taken|sets[i],chosen.concat([[i,a]]));
+   visit(a+1,taken,chosen);
+ }
+ visit(0,0,[]);return best;
+}
+function ratio(k,d,mask){
+ const ranks=[1,64,256],roads=mask.map((_,i)=>road(k,d,i).reduce((s,v)=>s|(1<<v),0));
+ let value=1,pair=[];
+ for(let i=0;i<k;i++)for(let j=0;j<k;j++){
+   const used=roads[i]|roads[j];
+   if(roads[i]&roads[j] || !roads.some(r=>!(used&r)))continue;
+   for(let a=0;a<3;a++)for(let b=a+1;b<3;b++)
+     if((mask[i]&(1<<a)) && (mask[j]&(1<<b)) && value<ranks[b]/ranks[a]){
+       value=ranks[b]/ranks[a];pair=[i,a+1,j,b+1];
+     }
+ }
+ return [value,pair]
+}
+// UI
+const by=id=>document.getElementById(id),inks=["#405760","#a64b1c","#00675e","#694397"],names=["总量","秩甲","秩乙","秩丙"];
+let k,d,mask;
+function options(lo,hi){return Array.from({length:hi-lo+1},(_,i)=>'<option>'+ (i+lo)+'</option>').join('')}
+by("k").innerHTML=options(4,12);
+function setup(s){
+ [k,d,mask]=[s[0],s[1],s[2].slice()];
+ by("k").value=k;by("d").innerHTML=options(Math.ceil((k+2)/2),k-1);by("d").value=d;
+ by('grid').innerHTML=mask.map((m,i)=>'<tr><td>'+i+'</td>'+[1,2,3].map(a=>'<td><button style="--ink:'+inks[a]+'" aria-label="位置 '+i+' '+names[a]+'"></button></td>').join('')+'</tr>').join('');
+ by('grid').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{mask[Math.floor(j/3)]^=1<<(j%3);paint()});
+ paint()
+}
+function paint(){
+ const pick=solve(k,d,mask),h=pick.length,source=presets.findIndex(([a,b,c])=>k===a&&d===b&&c.join()==mask.join());
+ document.querySelectorAll("nav button").forEach((b,i)=>b.setAttribute('aria-pressed',source===i));
+ by('grid').querySelectorAll('button').forEach((b,j)=>{
+   const active=!!(mask[Math.floor(j/3)]&(1<<(j%3)));
+   b.setAttribute('aria-pressed',active);b.textContent=active?'✓':'·'
+ });
+ const [v,p]=ratio(k,d,mask);
+ const factor=Math.sqrt(v);
+ by('rigid').textContent=h===1?'V / D = 1':(factor>1?factor+' × ':'')+'√(2B / ln B)';
+ by('gain').textContent=h===1?'总量以外没有测量。':p.length?'位置 '+p[0]+' 的'+names[p[1]]+'与位置 '+p[2]+' 的'+names[p[3]]+'可与总量同时选用。系数为 '+factor+'。':'没有两个不同的正秩能与总量同时选用。系数为 1。';
+ const pt=i=>[160+119*Math.sin(i*2*Math.PI/k),148-119*Math.cos(i*2*Math.PI/k)];
+ let out='<svg viewBox="0 0 320 296" role="img" aria-label="选出的补路"><circle cx="160" cy="148" r="119" stroke="#bed0cd" stroke-width="3" fill="none"/>';
+ const tint=Array(k).fill(null);
+ for(const [i,a] of pick){
+   const vs=road(k,d,i);vs.forEach(v=>tint[v]=inks[a]);
+   out+='<path fill="none" stroke="'+inks[a]+'" stroke-width="10" d="M'+pt(vs[0])+vs.slice(1).map(v=>' A119 119 0 0 1 '+pt(v)).join('')+'"/>'
+ }
+ tint.forEach((color,i)=>{
+   const [x,y]=pt(i);
+   out+='<circle cx="'+x+'" cy="'+y+'" r="18" fill="'+(color||'#fff')+'" stroke="'+(color||'#bed0cd')+'" stroke-width="2"/><text x="'+x+'" y="'+(y+5.5)+'" fill="'+(color?'white':'#4b6469')+'" text-anchor="middle">'+i+'</text>'
+ });
+ by('ring').innerHTML=out+'<text x="160" y="158" text-anchor="middle" style="font:italic bold 40px Georgia;fill:#14343a">h = '+h+'</text></svg>';
+ by('keys').innerHTML=pick.map(([i,a])=>'<span style="color:'+inks[a]+'">'+names[a]+'　'+road(k,d,i).join(' → ')+'</span>').join('');
+ by("answer").textContent="最多可以同时选 "+h+" 段";
+ by("rate").textContent=h===1?'V / D = 1':'√(2B / '+ 'ln '.repeat(h-1)+'B)';
+ by("info").textContent=h===1?'只限制总量时，两种最优值相同。':'分母对 B 连续取 '+(h-1)+' 次自然对数。';
+ by("explain").textContent=[
+ "位置 2 和 3 的补路共用顶点 2，两个正秩只能选一个。图中还选了位置 0 的总量。",
+ "位置 4 的补路经过 3 和 4，与位置 2 的补路分开。总量、秩甲、秩乙现在都能选。",
+ "缩短观测段后，补路要占 3 个顶点。环上只有 6 个顶点，最多放下两条。",
+ "四条补路刚好覆盖整环。三个不同的正秩可以和总量一起选中。"
+ ][source]||"每条补路占 "+(k-d+1)+" 个顶点，最多能放下 "+Math.floor(k/(k-d+1))+" 条。实际能选几条还取决于各秩所在的位置。";
+}
+by("k").onchange=()=>{const a=+by("k").value;setup([a,Math.max(Math.ceil((a+2)/2),a-(k-d)),Array.from({length:a},(_,i)=>mask[i]||0)])};
+by("d").onchange=()=>{d=+by("d").value;paint()};
+by("reset").onclick=()=>{mask.fill(0);paint()};
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>setup(presets[i]));setup(presets[1]);
+</script></body></html>

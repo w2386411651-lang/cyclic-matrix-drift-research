@@ -1,0 +1,92 @@
+{
+  "status": "pass",
+  "counts": {
+    "exact_examples": 2,
+    "standalone_transport": 1,
+    "matrix_triples": 41,
+    "rational": 1,
+    "square": 20,
+    "scales": 5796,
+    "product_residuals": 606,
+    "positive_coordinates": 66,
+    "zero_coordinates": 196,
+    "squared_tail_checks": 1818,
+    "identity": 5,
+    "zero": 5,
+    "real": 10,
+    "complex": 10,
+    "rank_deficient": 10,
+    "rectangular": 21
+  },
+  "seed": 6123006,
+  "tolerance": 1e-08,
+  "max_absolute_or_excess": {
+    "allocation_shortfall": 0.0,
+    "allocation_columns": 0.0,
+    "allocation_demand": 2.7755575615628914e-17,
+    "assigned_squared_tails": 0.0,
+    "assigned_products": 0.0,
+    "padded_trace": 4.85722573273506e-16,
+    "Si7": 2.220446049250313e-16,
+    "Si5_trace_identity": 1.3322676295501878e-15,
+    "Si5_left": 0.0,
+    "Si5_right": 0.0,
+    "Si6": 1.1102230246251565e-16,
+    "zero_padding_tail": 5.005989294920223e-17,
+    "Si8": 0.0,
+    "Si10_DM": 0.0,
+    "Si10_MD": 0.0,
+    "Si10_index": 5.551115123125783e-17,
+    "rank_2m": 1.839016348647449e-15,
+    "nuclear_tail": 1.1102230246251565e-15,
+    "Si11": 0.0,
+    "interval_order": 0.0,
+    "target_errors": 5.551115123125783e-17,
+    "Si1": 5.204170427930421e-17,
+    "six_tail_errors": 0.0
+  },
+  "exact": {
+    "ell": "31811377/30338064",
+    "k": "463619897/578207808",
+    "x2_minus_x0_squared": "6994867439/526702500000000",
+    "diagonal_squared_ratio_upper_bounds": [
+      "187272/188233",
+      "24742744919068681189/24867811563347370645"
+    ],
+    "strict_trace_ratio_lower": "401/400",
+    "integer_matrices_ABC": [
+      [
+        [
+          4212,
+          19656
+        ],
+        [
+          -19656,
+          2197
+        ]
+      ],
+      [
+        [
+          18,
+          0
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      [
+        [
+          234,
+          -1092
+        ],
+        [
+          1512,
+          169
+        ]
+      ]
+    ],
+    "integer_trace": 795284425
+  },
+  "method": "Fraction arithmetic for Si2-Si4. Numerical checks use 12-point Gauss-Legendre quadrature per active interval in log(a)."
+}

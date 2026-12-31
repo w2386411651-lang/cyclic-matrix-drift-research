@@ -1,0 +1,90 @@
+{
+  "certified_ratio_upper": {
+    "exclude_cap_n": "0.000000000000001",
+    "exclude_intersecting_mixed_q": "0.036639404336844",
+    "exclude_q0_below_two": "0.025518536567688",
+    "unit_pair_01": "0.980000000000001",
+    "unit_pair_0j": "0.000254440307618",
+    "unit_pair_1j": "0.972303206997085",
+    "unit_pair_ij": "0.000000000000001"
+  },
+  "counts": {
+    "ell_lower_domain": 554,
+    "exclude_cap_n": 554,
+    "exclude_intersecting_mixed_q": 2566,
+    "exclude_q0_below_two": 554,
+    "exponential_monotonicity": 554,
+    "finite_direct_ratio": 9,
+    "finite_linear_range": 7,
+    "parameter_domain": 554,
+    "q_range": 5507,
+    "schedules": 554,
+    "small_X_remainder": 554,
+    "theta_gap": 4953,
+    "unit_pair_01": 554,
+    "unit_pair_0j": 2012,
+    "unit_pair_1j": 2012,
+    "unit_pair_ij": 7030,
+    "unit_pairs": 11608
+  },
+  "example": {
+    "B": "exp(1024)",
+    "a": [
+      "100",
+      "7/8",
+      "100"
+    ],
+    "d": 4,
+    "delta": "1/8",
+    "direct_max_ratio_80_digit_arithmetic": "0.87500000000000000000000000000000967188521384947350243719334433452389254224775840",
+    "epsilon": "1",
+    "gamma_below_two": "1/100",
+    "k": 6,
+    "theta": "1/6"
+  },
+  "max_absolute_or_excess": {
+    "ell_lower_domain": 0,
+    "exclude_cap_n": 0,
+    "exclude_intersecting_mixed_q": 0,
+    "exclude_q0_below_two": 0,
+    "exponential_monotonicity": 0,
+    "finite_direct_ratio": 0,
+    "finite_linear_range": 0,
+    "parameter_domain": 0,
+    "q_range": 0,
+    "small_X_remainder": 0,
+    "theta_gap": 0,
+    "unit_pair_01": 0,
+    "unit_pair_0j": 0,
+    "unit_pair_1j": 0,
+    "unit_pair_ij": 0
+  },
+  "status": "pass",
+  "suites": [
+    {
+      "a_except_index_1": 100,
+      "certified_ratio_upper": "0.875254440307618",
+      "delta": "1/8",
+      "epsilon": "1",
+      "gamma_below_two": "1/100",
+      "iterated_log_lower_bound": 1024,
+      "k_max": 12,
+      "k_min": 4,
+      "schedules": 25,
+      "theta": "1/k"
+    },
+    {
+      "a_except_index_1": 100000,
+      "certified_ratio_upper": "0.980000000000001",
+      "delta": "1/50",
+      "epsilon": "1/10",
+      "gamma_below_two": "1/1000000",
+      "iterated_log_lower_bound": 16384,
+      "k_max": 48,
+      "k_min": 4,
+      "schedules": 529,
+      "theta": "1/k"
+    }
+  ],
+  "tolerance": 0
+}

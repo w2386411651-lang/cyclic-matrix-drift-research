@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "counts": {
+    "instance": 180,
+    "windows": 2280,
+    "prefixes": 10260
+  },
+  "max_absolute_or_excess": {
+    "layer": 2.4216739724636227e-12,
+    "feasibility": 0.0,
+    "identity": 1.5907551158694497e-12
+  },
+  "range_retained_over_q": [
+    0.9329600753819773,
+    0.9998579957812808
+  ]
+}

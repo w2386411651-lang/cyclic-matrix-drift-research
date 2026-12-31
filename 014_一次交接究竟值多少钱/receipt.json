@@ -1,0 +1,22 @@
+{
+  "name": "cyclic-finite-local.zip",
+  "sha256": "4c4435802725bca8c3a70a9fdad0e9cdad7647b46cee7e5f6ad754d0777ec980",
+  "results": {
+    "files": 38,
+    "checks": [
+      "free3",
+      "freeaudit",
+      "free3extra",
+      "sharp",
+      "envelope"
+    ],
+    "accepted": [
+      8019,
+      5925,
+      10714
+    ],
+    "schedules": 9207,
+    "equations": 464,
+    "scope": "Computational checks only. The analysis still needs independent review."
+  }
+}

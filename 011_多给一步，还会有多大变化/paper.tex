@@ -1,0 +1,807 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Marginal gains and boundary interactions in finite windows},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.5pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.5pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 离散优化 \quad / \quad 整窗问题的边际增量}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 离散优化 \quad / \quad 单步差分}\par\vspace{16pt}
+{\cf 整窗问题的边际增量}\par\smallskip
+{\cc\color{accent} 严格递减、最佳常数与第十六项的拟合障碍}\par\vspace{18pt}
+\sect{增加一步，还能改变多少}
+三维整窗模型中，用一个系数衡量最坏情形的大小。前稿证明允许的步数越多，系数越大。这里证明每次增加一步带来的变化都比上一次小，并给出全体步数上的最佳上下界。\par
+\sect{第六步以后发生了什么}
+设第 $G$ 步到第 $G+1$ 步的系数差为 $d_G$。把这个差乘以 $G^2$，结果从第 1 项升到第 6 项，此后一直下降。两端各自的显式递推解给出大步数证明，小步数由带上下界的有理数计算验证。\par
+\vspace{12pt}
+{\cf\color{accent} $15\quad\longrightarrow\quad16$}\par
+前 15 个差值能被 8 条按固定比例衰减的曲线精确表示。再加入第 16 个差值，无论怎样增加曲线条数，只要权重非负就无法精确拟合。最佳拟合的最大绝对误差约为 $1.84\times10^{-12}$。\par
+\sect{为什么要保留这么多精度}
+这个量级的偏差很容易被显示位数掩盖。代数证书给出了无法消除的误差，也给出了达到误差下界的办法。结论只针对本稿定义的数学序列。\par
+\vfill
+{\cnsmall\color{graytext} 数学本地研究稿，尚待独立复核。}\par\page{01}{主要结论}{每一次新增的变化都更小}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 全体正整数上的结论}
+
+第 02 节定义系数 $C_G$。给定权重 $r=7/3$，令
+\[
+ d_G=C_{G+1}-C_G,\quad A_G=G^2d_G,\qquad
+ K=\sqrt3\,r(\log r)^2 .
+\]
+本文证明
+\[
+ \begin{aligned}
+ d_1&>d_2>d_3>\cdots>0,\\
+ A_1&<A_2<\cdots<A_6>A_7>A_8>\cdots\to K .
+ \end{aligned} \tag{J1}
+\]
+原始差值最大的是第一项。乘以步数平方之后，最大的是第六项。对每个 $G\ge1$，
+\[
+ \frac{K}{G^2}<d_G\le \frac{36(C_7-C_6)}{G^2}. \tag{J2}
+\]
+上下常数约为 $2.901413531033$ 与 $6.856306973127$，两者都不能改进。第 09 节还给出一个最小平移量，使平移后再乘平方得到的序列从开头就不增。
+
+\sect{2\quad 哪些解释与数值相容}
+
+设 $m_j=d_{j+1}$，从 $j=0$ 编号。把它表示为若干个 $x^j$ 的非负线性组合，其中 $0\le x\le1$。这样的表示对前 15 项成立，前 16 项就不成立，放宽到任意非负测度也一样。第 10 至 12 节给出最短失败长度与最佳一致误差。
+
+附录 A 还证明每个固定阶差分在足够远处都有交替的严格符号。这与开头的拟合障碍并存。
+\par\endgroup
+\page{02}{有限步模型}{本文究竟在比较什么}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 可以独立定义的优化问题}
+
+令 $k=G-1$，$c=r-1$，设 $D_0=0$。当 $k\ge1$，取 $q_1=1$、$0<q_i<1$（$2\le i\le k$）、$X>0$、$0\le u<c$。写
+\[
+ A(q)=\prod_{i=2}^k(1-q_i)^{-1},\qquad
+ S(q)=\sum_{i=1}^{k-1}\sqrt{q_iq_{i+1}} .
+\]
+空乘积取 1，空和取 0。定义
+\[
+ \begin{aligned}
+ D_k&=\max X(c-u),\qquad C_G=\sqrt3\,D_{G-1},\\
+ X+A(q)/X&\le 2S(q)+2\sqrt{q_k+u}.
+ \end{aligned} \tag{J3}
+\]
+这里 $A(q)$ 表示乘积，与带步数下标的 $A_G$ 不同。后面的结论可以单独作为 (J3) 的定理来读。
+
+\sect{2\quad 和矩阵问题的联系}
+
+在三维矩阵分配中，每次检查整段连续窗口，由最大允许长度 $G$ 控制可选窗口。前稿《三维整窗问题的有限步系数》将修订后的第三项系数 $\widehat C_G$ 化为 (J3)。其中 $X$ 是覆盖目标，$u$ 是成本与目标的比值，$q_i$ 是第 $i$ 行长度占前 $i$ 行总长的比例。比例确定了各端点相对位置。
+
+本文继承该对应，不重复论证。每个增量比较的都是重新优化后的两种规模。固定原方案再硬加一行，不一定产生这里的差值。数值证书与证明使用相同权重。
+\par\endgroup
+\page{03}{有限范围的证明}{怎样证明最初四百多项的符号}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 给最优值加可验证的上下界}
+
+先取一个候选 $X,q$，向上选 $t$，使 $u=t^2-q_k\in(0,c)$ 且 $g=X+a-2S-2t\le0$，其中 $a=A(q)/X<X$。下界为 $D_-=X(c-u)$。置 $z_i=\sqrt{q_i}$，$z_{k+1}=0$，$\lambda=t(1-a/X)$，写
+\[
+ \begin{aligned}
+ b_i&=\mathbf 1_{i=k}+t(z_{i-1}+z_{i+1})/z_i-ta/(1-q_i),\\
+ B&=\lambda X+c-u-tg+
+       \sum_{i=2}^k\max\{-b_iq_i,b_i(1-q_i)\}.
+ \end{aligned}
+\]
+则 $D_k\le B^2/(4\lambda)$。事实上，对另一可行点 $x,p,H=\sqrt{p_k+u'}$，由算术几何均值不等式，
+\[
+ 2\sqrt{\lambda x(c-u')}\le
+ \lambda x+c+p_k-H^2-t\left[x+A(p)/x-2S(p)-2H\right].
+\]
+右边凹，因 $A(p)/x$ 对数凸、几何平均凹。在候选点 $x,H$ 方向导数为零，$p_i$ 方向导数为 $b_i$。切平面上界即所求。
+
+\sect{2\quad 严格比较}
+
+用 $10^{-38}$ 网格存下 $X,q$，其余全用整数除法及整数平方根向外舍入。逐一包住 $C_2$ 至 $C_{403}$，并取 $C_1=0$。把相邻上下界反向相减得 $d_G$ 区间。对 $1\le G\le401$，逐项证得 $d_G>d_{G+1}>0$，以及 $A_{G+1}-A_G$ 在 $G<6$ 为正、$G\ge6$ 为负。候选的搜索精度无需作为假设。
+\par\endgroup
+\page{04}{连续近似}{用两个参数逼近任意长的最优解}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 两端有显式递推}
+
+取 $N=G=k+1$。附录 A 的推导从两端出发，分别使用同一递推 $z\mapsto(z+h^2)/(1+z)$。当 $0<h<1$，起点高于 $h$ 时两端序列都下降到 $h$。将它们在中间接上，误差只受接缝附近的两个数控制。以下给出原权重的统一常数，避免把渐近结论直接用于某个有限步数。
+
+\sect{2\quad 消去增长的变量}
+
+取 $0<h\le1/20$，$3/2\le p\le2$，令
+\[
+ \begin{aligned}
+ y&=h^2,\quad v=py,\quad \beta=r-v^2,\quad
+ \theta=\operatorname{atanh}h,\quad b=-\log(1-y)/y,\\
+ w&=(1+v)/(1+p),\quad t=pw,\quad X=\beta/t,\\
+ K_0&=[\log\beta-\log(1+v)+2\theta]/b,\\
+ f(h,p)&=\beta/(2t)-1-v-K_0+y+2h .
+ \end{aligned} \tag{J4}
+\]
+解 $f=0$，再取 $N=K_0/y$，就得到附录 (H1) 的两式。其中 $U=y$，$v=t+w-1$。定义
+\[
+ F=Ny-2h+v,\qquad D^\circ(N)=2\beta F .
+\]
+附录 (H5) 给出 $D_{N-1}$ 与 $D^\circ(N)$ 之间的双侧误差，(H7) 给出
+\[
+ (D^\circ)'(N)=2\beta[y+(1-y)\log(1-y)] . \tag{J5}
+\]
+这里对连续近似求导。离散最优值与它的偏差只通过上下界进入比较。
+\par\endgroup
+\page{05}{参数范围}{每个大步数都有唯一适用的参数}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 范围与存在性}
+
+在 (J4) 的矩形内，$0<v\le0.005$，$2.333<\beta<7/3$，$0.6\le t<0.7$，$3<X<4$，$1/3\le w<0.403$。又 $1\le b\le1/(1-y)$，由 $h\le\theta\le h/(1-y)$ 得 $h(1-y)\le\theta/b\le h/(1-y)$。
+
+用 $0.847<\log r<0.848$，$\log\beta\ge\log r-v^2/\beta$，$\log(1+v)\le v$，得
+\[
+ 0.839<K_0-2h<0.85,\qquad 0.83<K_0<0.95.
+\]
+具体地，下界可取 $(0.847-0.00002-0.005)(1-y)-2hy$。代回可得 $f(h,3/2)>0$，$f(h,2)<0$。记 $T=2v/\beta+1/(1+v)<1.01$。有 $(K_0)_p=-yT/b$，故
+\[
+ f_p\le-\frac{\beta}{2p^2(1+v)}-y+1.01y<-0.28 .
+\]
+每个 $h$ 对应唯一的 $p(h)$，且可连续求导。
+
+\sect{2\quad 导数的粗界}
+
+由 $b=\int_0^1(1-xy)^{-1}\,dx$，有 $0<b_h\le h/(1-y)^2<1.01h$。固定 $p$ 时
+\[
+ |(K_0)_h-2|\le 2y/(1-y)+4.04h+0.95(1.01h)<5.11h.
+\]
+又 $|\partial_h(\beta/(2t))|\le 2T(2ph)<8.08h$，故 $|f_h|<16h$，$|p'(h)|<58h$。
+\par\endgroup
+\page{06}{变化速度}{平方调整后，连续变化有多快}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 用步数代替参数}
+
+沿第 05 节的解，撇号暂表对 $h$ 求导。由 $|p'|<58h$ 和 $|(K_0)_p|\le1.01h^2$ 得
+\[
+ |K_0'-2|<5.3h,\quad 1.7<K_0'<2.3,\quad
+ |v'|<4.15h,\quad |\beta'/\beta|<0.002 .
+\]
+故 $N=K_0/h^2$ 严格递减。在 $h=1/20$ 时 $N<380$，在 $h\downarrow0$ 时 $N$ 趋于无穷。所有实数 $N\ge401$ 均有唯一的解，且
+\[
+ -\frac{dh}{dN}=\frac h{N(2-hK_0'/K_0)}>\frac h{2N},\qquad
+ \frac{0.9}{\sqrt{N-1}}<h<\frac1{\sqrt{N-1}}.
+\]
+这里用到了 $(N-1)h^2=(1-1/N)K_0>0.81$。
+
+\sect{2\quad 平方作为归一化因子}
+
+置 $W(N)=N^2(D^\circ)'(N)$。利用 (J5)，
+\[
+ W=2\beta K_0^2\frac{y+(1-y)\log(1-y)}{y^2}
+   =2\beta K_0^2\sum_{j\ge0}\frac{y^j}{(j+1)(j+2)} .
+\]
+级数为正且随 $h$ 增大。故 $W>\beta K_0^2>1.60$，对数导数满足
+\[
+ \frac{d\log W}{dh}\ge-0.002+\frac{3.4}{0.95}>3.5,\qquad
+ \frac{d\log W}{dN}<-1.75\,h/N . \tag{J6}
+\]
+这个严格余量将在比较整数步时抵消积分区间内的尺度变化和接缝误差。
+\par\endgroup
+\page{07}{误差上界}{接缝的误差小到什么程度}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 只须控制两个位置}
+
+取整数 $k=N-1\ge400$，沿用附录 A 的 $\delta,\eta,d,e,B,E,\lambda$。设 $R_0=\exp(-kh)$，由第 06 节 $kh>0.9\sqrt k\ge18$。因 $\theta\ge h$，$2\lfloor k/2\rfloor\ge k-1$，
+\[
+ 0<\eta\le\delta\le\frac{2h}{e^{(k-1)h}-1}<3hR_0.
+\]
+两边序列的下一项仍在 $[h,h+3hR_0]$ 内。因此 $|d|,|e|\le6tR_0$。由 $a=2(1-y)>1.9$ 与 $X>3$，
+\[
+ \lambda>0.2,\quad B\le18h^2R_0^2,\quad
+ E\le(18th^2+36t/a)R_0^2<20R_0^2 .
+\]
+第 05 节的界也给出 $0<h<w<1$，$0<t^2-w^2\le(t+B)^2-w^2<c$。满足 (H5) 所有要求。
+
+\sect{2\quad 两侧严格包围}
+
+用 (H5) 的双侧估计及 $X<4$，有
+\[
+ |D_{N-1}-D^\circ(N)|
+ <100e^{-2kh}
+ <100e^{-1.8\sqrt k}
+ <10^{-4}k^{-7/2} . \tag{J7}
+\]
+最后一步只须在 $k=400$ 验证，因为 $k^{7/2}e^{-1.8\sqrt k}$ 从此严格下降。具体地，$e^{36}$ 的 0 至 90 次幂级数部分和已超过 $10^6\cdot20^7$。第 05 节所用对数界也可用指数级数核对。复算文件保留了这些有理数比较。
+\par\endgroup
+\page{08}{全部大步数}{从连续变化到整数增量}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 先积分，再比较}
+
+对实数 $G\ge401$ 定义
+\[
+ \Psi(G)=G^2[D^\circ(G+1)-D^\circ(G)]
+ =\int_0^1\left(\frac G{G+s}\right)^2 W(G+s)\,ds.
+\]
+令 $N=G+s$，被积函数大于 $1.60(400/401)^2>1.59$。由 (J6)，其对 $G$ 的对数导数小于
+\[
+ \frac{2}{G^2}-\frac{1.75\cdot0.9}{(G+1)^{3/2}}
+ \le\left[0.1-1.575(400/401)^2\right]G^{-3/2}.
+\]
+括号为负。乘以 $1.59$ 再积分，得到 $\Psi'(G)<-2G^{-3/2}$。于是
+\[
+ \Psi(G)-\Psi(G+1)>2(G+1)^{-3/2} .
+\]
+
+\sect{2\quad 误差不会改变符号}
+
+取整数 $G\ge401$。由 (J7)，
+\[
+ |A_G/\sqrt3-\Psi(G)|\le
+ 2\cdot10^{-4}G^2(G-1)^{-7/2}
+ <0.00021G^{-3/2}.
+\]
+相邻两项的误差之和远小于前述下界。故 $A_G>A_{G+1}$，并且 $A_G>0$。由 $K_0\to\log r$ 和第 06 节的级数得 $W\to r(\log r)^2$，故 $A_G\to K$。
+
+第 03 节与这里在 $G=401$ 同时给出 $A_{401}>A_{402}$。两段合起来证明 (J1)，其中 $d_G$ 在后段的严格下降由 $A_G$ 严格下降及 $G^2$ 严格上升直接推出。
+\par\endgroup
+\page{09}{最佳常数}{不能改进的常数与最小平移}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 统一的平方界}
+
+第 03 节给出 $A_1>3.036$。由 $\log(7/3)<0.848$ 和 $\sqrt3<1.733$，有 $K<2.91$。结合 (J1)，$A_G$ 的上确界在 $G=6$ 取得，下确界只在趋于无穷时逼近。由此得到 (J2)，并证明两个常数都是最佳的。
+
+\sect{2\quad 从哪一种平移开始，整串都不增}
+
+对 $s\ge0$，令 $B_G(s)=(G+s)^2d_G$。由 $d_G>d_{G+1}>0$，
+\[
+ B_G(s)\ge B_{G+1}(s)
+ \quad\Longleftrightarrow\quad
+ s\ge s_G=\frac1{\sqrt{d_G/d_{G+1}}-1}-G .
+\]
+当 $G\ge6$ 时，(J1) 给出 $s_G<0$。其余五项用带上下界的增量代入。可直接比较两侧的平方，无须近似开方。最大的一项为
+\[
+ s_*=s_1,\qquad 0.92964985040880<s_*<0.92964985040881 . \tag{J8}
+\]
+在区间左端，第 1 项比较失败，第 2 至 5 项已严格通过。在右端，第 1 项亦严格通过。故整个序列不增的充要条件为 $s\ge s_*$，严格下降则恰为 $s>s_*$。
+
+例如选择 $s=1$，仅用首个差值就能得到全局上界 $d_G\le4d_1/(G+1)^2$。若已知相邻若干项，则可从最后一个已知项继续向后估计。
+\par\endgroup
+\page{10}{衰减模型}{能否把增量解释成一组衰减曲线}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 明确可检验的假设}
+
+记 $m_j=d_{j+1}$。单条曲线取 $b x^j$，其中 $b\ge0$，$0\le x\le1$，并约定 $x^0=1$。允许任意有限非负测度 $\mu$，问题是对所给前缀能否有
+\[
+ m_j=\int_0^1 x^j\,d\mu(x) . \tag{J9}
+\]
+对 $2n$ 个实数 $m_0,\ldots,m_{2n-1}$，定义 $n$ 阶实对称矩阵，指标从 0 开始，
+\[
+ P=(m_{i+j}),\qquad H=(m_{i+j+1}),\qquad R=P-H .
+\]
+则 $H,R$ 半正定是必要条件。任取系数向量 $a$ 与对应多项式 $p(x)=\sum a_i x^i$，两种二次型正好为 $xp(x)^2$ 与 $(1-x)p(x)^2$ 的积分。
+
+\sect{2\quad 可直接恢复曲线的充分条件}
+
+若 $P$ 正定且 $H,R$ 半正定，取内积 $\langle u,v\rangle_P=u^\top Pv$ 和 $T=P^{-1}H$。则 $T$ 自伴且 $0\le T\le I$。记坐标基为 $e_j$。由列相等，$Te_j=e_{j+1}$ 对 $j<n-1$ 成立。故 $e_0$ 生成整个空间，$T$ 有 $n$ 个互异特征值。
+
+对 $j\le2n-2$，把幂次分到内积两侧，各不超过 $n-1$，便得 $m_j=\langle e_0,T^je_0\rangle_P$。对末项用 $\langle e_{n-1},Te_{n-1}\rangle_P$。由谱分解，取特征值为各曲线的比例，取 $e_0$ 对应正交投影的平方范数为权重，均严格为正。若 $H,R$ 都正定，各比例严格介于 0 与 1。
+\par\endgroup
+\page{11}{第十六项}{恰好到第十六项失效}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 前十五项可以精确拟合}
+
+取 $n=8$。保留 $m_0,\ldots,m_{14}$，把 $m_{15}$ 暂改为 $m_{15}+10^{-9}$。第 12 节的有理数检验给出 $H,R$ 都正定。由第 10 节，前 15 项可用 8 个正权重精确表示。少于 8 个点不可能，因为 $P$ 满秩，而每个点只贡献一个秩一矩阵。
+
+\sect{2\quad 第十六项排除所有非负混合}
+
+恢复真实 $m_{15}$。取一个七次多项式，常数项在前，系数向量为
+\[
+ a=(-1,19,-137,500,-1016,1165,-705,175)^\top .
+\]
+用第 03 节的区间按正负方向代入，有
+\[
+ -2.202\cdot10^{-6}<a^\top H a
+ =\sum_{i,j=0}^7 a_i a_j m_{i+j+1}
+ <-2.201\cdot10^{-6} . \tag{J10}
+\]
+若有 (J9)，这就是非负函数 $xp(x)^2$ 的积分，矛盾。虽然这里只用一个整数向量，计算时仍须保留足够多的小数，不能用第 13 节的显示值复验。
+
+\sect{3\quad 逐阶差分的另一项检验}
+
+令 $\Delta m_j=m_{j+1}-m_j$。由 (J9) 必有 $(-1)^a\Delta^a m_j\ge0$，因为积分中多了一个因子 $(1-x)^a$。用第 03 节证书可得
+\[
+ -5.730\cdot10^{-6}<\Delta^{46}m_1<-5.729\cdot10^{-6}.
+\]
+附录 (H8) 说明固定这一阶数后，在足够远处反而严格为正。这里未断言 46 是最早出错的阶数。
+\par\endgroup
+\page{12}{最小误差}{允许拟合误差后，最小值能求出}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 沿一个方向修正}
+
+以 $m_j(\delta)=m_j-(-1)^j\delta$ 代替前 16 项，$v_i=(-1)^i$，$0\le i<8$。则 $H$ 变为 $H+\delta vv^\top$，$R$ 变为 $R-2\delta vv^\top$。取
+\[
+ l=1.8402628660\cdot10^{-12},\qquad
+ u=1.8402628662\cdot10^{-12}.
+\]
+有理数消元给出 $H(l)$ 有负方向，$H(u),R(u)$ 都正定。故存在最小的 $\delta_*\in(l,u)$，使 $H(\delta_*)$ 半正定且奇异。此时 $R(\delta_*)$ 正定，由第 10 节可恢复 8 个点，其中恰有一个为 0，其余 7 个在 $(0,1)$。
+
+还有闭式 $\delta_*=-1/(v^\top H^{-1}v)$。因 $H(u)$ 正定，$H$ 是它减去秩一矩阵且有负方向，故可逆。对 $H+\delta vv^\top$ 使用行列式引理即得。
+
+\sect{2\quad 任何修正都不能更小}
+
+取七个正节点为根的首一多项式 $p$，写 $xp(x)^2=\sum_{j=0}^{15} b_j x^j$。其非零系数严格交替，$b_j$ 在奇数位为正、偶数位为负，$b_0=0$。于是
+\[
+ \sum b_jm_j=-\delta_*\sum |b_j|.
+\]
+任何符合 (J9) 的数列 $\tilde m$ 都满足 $\sum b_j\tilde m_j\ge0$，故 $\max_j|\tilde m_j-m_j|\ge\delta_*$。第一步的修正恰好达到此下界。
+
+\sect{3\quad 消元时如何控制真值}
+
+各 $m_j$ 用区间中点，误差至多 $2\cdot10^{-24}$。对 $H$ 和 $R$ 分别加减 $16\cdot10^{-24} I$ 和 $32\cdot10^{-24} I$ 即可包住二次型，因为 $\|z\|_1^2\le8\|z\|_2^2$。需正定时从下检验，需负方向时从上检验。五次检验的全部主元均随材料提供。
+\par\endgroup
+\page{13}{可复算数据}{原始增量与平方调整后的增量}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 同一组数的两种读法}
+
+$C_G$ 为当前系数，$d_G$ 为从 $G$ 到 $G+1$ 的增量。下表统一按小数点后十位舍入。实际判断均使用完整上下界。
+\[
+ \begin{array}{r|rrr}
+ G&C_G&d_G&G^2d_G\\ \hline
+ 1&0.0000000000&3.0364708431&3.0364708431\\
+ 2&3.0364708431&1.3173303624&5.2693214496\\
+ 3&4.3538012055&0.6970508161&6.2734573453\\
+ 4&5.0508520216&0.4180587239&6.6889395819\\
+ 5&5.4689107455&0.2734553364&6.8363834108\\
+ 6&5.7423660819&0.1904529715&6.8563069731\\
+ 7&5.9328190534&0.1390575911&6.8138219645\\
+ 8&6.0718766445&0.1053266115&6.7409031370\\
+ 10&6.2593512056&0.0656177567&6.5617756747\\
+ 16&6.5188416877&0.0236374711&6.0511926113\\
+ 21&6.6120792011&0.0129902014&5.7286788012\\
+ 64&6.7853458356&0.0011182052&4.5801684069\\
+ 100&6.8105446701&0.0004241576&4.2415755496\\
+ 200&6.8309722942&0.0000960113&3.8404500126\\
+ 400&6.8402771540&0.0000222390&3.5582446730\\
+ 401&6.8402993930&0.0000221230&3.5574000963\\
+ 402&6.8403215160&0.0000220079&3.5565587147
+ \end{array}
+\]
+
+\sect{2\quad 慢收敛的影响}
+
+$G=400$ 时，若直接用 $K/G^2$ 代替真实增量，仍会低估约 $18.5\%$，这里以真实增量为分母。极限说明了衰减速度，但即使已有几百步，也不宜把它当成精确预测。需要数值时，附录 A 给出高精度的两参数解法和误差界。
+\par\endgroup
+\page{14}{适用范围}{当步数也在增大时}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 矩阵推论所需的前提}
+
+记 $B_G=F_{3,G}(\rho)/\rho$。此处 $F_{3,G}$ 按随附的整窗修订稿 (Y3) 定义。该稿 (Y1) 给出 $\rho=3\varepsilon^4$ 时
+\[
+ B_G=2/3-4\varepsilon^2+C_G\varepsilon^3+O(\varepsilon^4)
+\]
+且误差对 $G$ 一致。以此为前提，任意固定阶 $j\ge1$ 的前向差分满足
+\[
+ \Delta^j B_G=\varepsilon^3\Delta^j C_G+O_j(\varepsilon^4).
+\]
+因为差分系数的绝对值之和为 $2^j$。当 $\rho\downarrow0$ 且 $G\to\infty$ 时，由附录 (H8) 可得
+\[
+ \begin{aligned}
+ G=o\big(\rho^{-1/(4j+4)}\big)\quad\Longrightarrow\quad
+ (-1)^{j-1}\Delta^j B_G
+ \sim j!K\,\varepsilon^3G^{-j-1} .
+ \end{aligned} \tag{J11}
+\]
+尤其，相邻步数的严格增加在 $G=o(\rho^{-1/8})$ 时可以分辨，增量的严格下降在 $G=o(\rho^{-1/12})$ 时也可以分辨。对有界 $G$ 则直接用 (J1)。这些是充分条件。
+
+\sect{2\quad 不能省去的限定}
+
+对实际循环乘积，修订稿还要求 $g/d=\rho\xi$ 与 $\xi=O(\rho^{3/2})$ 等条件。若比较连续多个 $g$，须在相同 $\rho,\xi$ 下分别有整数 $d$，并满足原稿的统一估计。不能据此断言任意固定尺寸和预算下的性能差异。
+
+第 01 至 13 节都是关于 (J3) 的结论。把它们解释为矩阵系数需要前稿的对应关系。本文未独立重证这项对应，未做全球优先权核查或设备测试。
+\par\endgroup
+\page{15}{大步数直接计算}{不用依次排出一万亿行}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 两个实数足够给出数值区间}
+
+当 $G\ge10^4$，(J7) 对 $D_{G-1}$ 的误差已小于 $10^{-74}$，因 $1.8\sqrt{9999}>179$ 且 $e^{179}>10^{76}$。对 $G$ 与 $G+1$ 分别包住 $D^\circ$，就能直接计算增量。下表为区间两端按相同位数舍入的结果。
+\[
+ \begin{array}{r|r}
+ G& C_{G+1}-C_G\\ \hline
+ 10^4 & 3.0287424925\times10^{-8}\\
+ 10^5 & 2.9414117464\times10^{-10}\\
+ 10^6 & 2.9140345520\times10^{-12}\\
+ 10^8 & 2.9026744757\times10^{-16}\\
+ 10^{10}&2.9015396139\times10^{-20}\\
+ 10^{12}&2.9014261392\times10^{-24}\\
+ 10^{15}&2.9014139297\times10^{-30}\\
+ 10^{18}&2.9014135436\times10^{-36}
+ \end{array}
+\]
+
+\sect{2\quad 如何核对区间}
+
+用牛顿法找有理中心 $h_0,p_0$。先在 $h_0$ 处对 $p_0\pm10^{-70}$ 验证 $f$ 异号。由 $|p'|<2.9$，当 $|h-h_0|\le10^{-69}$ 时有 $|p(h)-p_0|\le10^{-68}$。再在该矩形左右两边的端点分别检验 $K_0-Gy$ 为正和负。由 $(K_0)_p<0$ 和第 06 节的单调性，唯一根就在其中。
+
+所有符号用有理数和向外取整核对。各对数写成 $2\operatorname{atanh}z$，其中 $0\le z\le1/2$。取 220 个奇次项，剩余量不超过 $(8/3)2^{-441}$。代回 (J4)、(J7) 得最终区间。只求这两个参数，计算中没有创建长度为 $G$ 的数组。
+\par\endgroup
+\page{16}{附录 A · 拼接与渐近式}{指数精度的近似式与全部固定阶差分}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+\parskip=5pt\baselineskip=19.4pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+起点为第 02 节的 (J3)，即有限步稿的 (S1)。记 $D_k$ 为单表得分，$N=k+1$，$c=r-1$，$\ell=\log r$。只需
+\[
+ 1<r<2+2\ell.
+\]
+此条件在原权重 $r=7/3$ 成立。对多表的转用限于已证明单表化的权重。所有误差阶先固定 $r$。下文的 $U$ 与 (S1) 的成本比 $u$ 是不同变量。
+
+\sect{1\quad 只需求两个实数}
+
+令 $s=N^{-1/2}$，求 $h,v$，并记
+\[
+ U=h^2,\quad L=-\log(1-U),\quad
+ \theta=\operatorname{atanh}h,\quad F=NU-2h+v,\quad \beta=r-v^2 .
+\]
+方程是
+\[
+ \begin{aligned}
+ NL-2\theta&=\log\beta-\log(1+v),\\
+ 2v(F+1-U)&=\frac{\beta(v+U)}{1+v}.
+ \end{aligned} \tag{H1}
+\]
+令 $h=sH,\ v=s^2V$ 后，第二式除以 $s^2$。在 $s=0$ 附近两式均实解析，首式用 $-\log(1-s^2H^2)/s^2$ 的可去奇点。极限方程为
+\[
+ H^2=\ell,\qquad 2V(1+H^2)=r(V+H^2).
+\]
+取 $H_0=\sqrt\ell,\ V_0=r\ell/(2+2\ell-r)$。雅可比矩阵为下三角，对角元为 $2\sqrt\ell$ 与 $2+2\ell-r$。故在此点存在唯一局部实解析支。定义
+\[
+ X=2(F+1-U),\quad t=\beta/X,\quad w=1-t+v,\quad
+ a=2(1-U),\quad D^\circ(N)=2\beta F .
+\]
+由 (H1) 有 $vw=tU$ 和 $1-w=t(1-U)/(1+v)$，从而
+\[
+ X(1-w)=e^{(N-1)L-2\theta},\qquad
+ c+w^2-t^2=t(X-a),\qquad D^\circ=X(c+w^2-t^2).
+ \tag{H2}
+\]
+写 $t_0=r/(2+2\ell)$。由 $r>1+\ell$ 和参数假设可知 $1/2<t_0<1$。因此 $w\to1-t_0$，$0<h<w<1$，$0<a<X$，$0<t^2-w^2<c$ 对充分大 $N$ 成立。最后一对严格不等式也可由极限 $2t_0-1>0$ 和 $r-2t_0>0$ 直接看出。
+
+\newpage
+\sect{2\quad 两条精确的半无限解}
+
+令 $\phi=\operatorname{atanh}(h/w)>\theta$，
+\[
+ z_i=h\coth(i\theta),\qquad b_j=h\coth(\phi+(j-1)\theta).
+\]
+有 $z_1=1,\ b_1=w,\ b_0=w/t$。后一等式由 $b_0=(w-U)/(1-w)$ 与 $vw=tU$ 得到。这两条数列都满足
+\[
+ z_{i+1}=\frac{z_i+U}{1+z_i},\quad
+ z_{i-1}=\frac{z_i-U}{1-z_i},\quad
+ z_{i-1}+z_{i+1}=\frac{a z_i}{1-z_i^2}.
+ \tag{H3}
+\]
+左端从 $i=2$ 开始用后两式，右端以 $b_j$ 代 $z_i$，从 $j=1$ 起成立。这使第 03 节的切平面斜率在两端内部为零，此处乘积参数取理想值 $a$。取 $m+n=k,\ m,n\ge2$，依次拼合
+\[
+ \sqrt{q_i}\ =\ z_1,\ldots,z_m,b_n,\ldots,b_1 .
+\]
+记 $\delta=z_m-h,\ \eta=b_n-h$，
+\[
+ A=\prod_{i=2}^k(1-q_i)^{-1},\quad
+ S=\sum_{i=1}^{k-1}\sqrt{q_i q_{i+1}},\quad
+ S_0=(k-1)U+1+w-2h.
+\]
+则
+\[
+ \begin{aligned}
+ A&=aX/R,\qquad
+ R=\frac{(1+h+\delta)(1+h+\eta)}{(1+h)^2},\\
+ S&=S_0-(1-h)(\delta+\eta)+\delta\eta,\qquad
+ X+a=2S_0+2t.
+ \end{aligned} \tag{H4}
+\]
+
+确实，由 (H3) 有 $1-z_{i+1}=(1-U)/(1+z_i)$。因此左侧 $\prod_{i=2}^m(1-z_i^2)=(1-U)^{m-1}(1+z_m)/2$，右侧 $\prod_{j=1}^n(1-b_j^2)=(1-U)^{n-1}(1-w)(1+b_n)$。相乘并用 (H2)，即得 $A$。每条边满足 $z_i z_{i+1}=U+z_i-z_{i+1}$。分别累加两条尾，再补上交界项 $z_m b_n$，即得 $S$。
+
+\newpage
+\sect{3\quad 两边误差都只用交界附近的量}
+
+记
+\[
+ \begin{aligned}
+ B&=\delta^2+\eta^2,\quad \lambda=t(1-a/X),\\
+ d&=t(b_n-z_{m+1})/z_m,\qquad e=t(z_m-b_{n+1})/b_n,\\
+ E&=2t\delta\eta+\frac{d^2+e^2}{2ta}.
+ \end{aligned}
+\]
+对满足第 1 节正性条件且 $(t+B)^2-w^2<c$ 的任一解，具备显式误差界
+\[
+ -X B(2t+B)\ \le D_k-D^\circ(N)
+          \le X E+\frac{E^2}{4\lambda}. \tag{H5}
+\]
+
+下界。由 (H4) 得
+\[
+ g=X+A/X-2S-2t=a(1/R-1)+2(1-h)(\delta+\eta)-2\delta\eta.
+\]
+用 $[(1+x)(1+y)]^{-1}\le 1-x-y+x^2+xy+y^2$ 对 $x,y\ge0$ 成立，取 $x=\delta/(1+h), y=\eta/(1+h)$ 得 $g\le2B$。故在 (S1) 取成本比 $(t+B)^2-w^2$ 即是可行点，下界得证。
+
+上界。任取 (S1) 可行点 $x,p$ 与 $u$，令 $b=\sqrt{p_k+u}$，$D=x(c+p_k-b^2)$。与第 03 节一样，
+\[
+ 2\sqrt{\lambda D}
+ \le\lambda x+c+p_k-b^2-t(x+A(p)/x-2S(p)-2b).
+\]
+其中 $-b^2+2tb\le t^2$。另用 $y\ge 1+\log y$，
+\[
+ -tA(p)/x\le-ta\big[1+\log(A(p)/(aX))+\log(X/x)\big].
+\]
+标量项 $(\lambda-t)x+ta\log x$ 在 $X$ 取到最大值。余下关于 $p_2,\ldots,p_k$ 的函数，略去常数为
+\[
+ 2tS(p)+p_k+ta\sum_{i=2}^k\log(1-p_i).
+\]
+由于几何平均凹且对数项的二阶导不超过 $-ta$，此函数由任一点切平面减去 $ta/2$ 乘距离平方从上控制。取拼合点 $q$，由 (H3) 和 $b_0=w/t$，仅第 $m,m+1$ 个偏导可能非零，分别是 $d,e$。故能再提高的量至多为 $(d^2+e^2)/(2ta)$。
+
+利用 $D^\circ=\lambda X^2$ 与 (H4)，上述上界在 $p=q,x=X,b=t$ 的值等于
+\[
+ 2\lambda X+2t(S-S_0)+ta\log R\ \le\ 2\lambda X+2t\delta\eta.
+\]
+最后一步用 $\log R\le(\delta+\eta)/(1+h)$。所以 $2\sqrt{\lambda D}\le2\lambda X+E$，平方整理得 (H5)。
+
+\newpage
+\sect{4\quad 所有代数阶之外的误差}
+
+取 $m=\lfloor k/2\rfloor$，$n=k-m$。由显式双曲函数式，
+\[
+ 0<\delta=\frac{2h}{e^{2m\theta}-1},\quad
+ 0<\eta=\frac{2h}{e^{2(\phi+(n-1)\theta)}-1}\le\delta .
+\]
+有 $2m\theta=\sqrt{\ell N}+O(1)$。另外，$\delta$ 与 $\eta$ 的指数参数之差为 $O(h)$，因为 $0<\phi=O(h)$，且 $n-m\le1$。由均值定理，$|\delta-\eta|=O(h^2 e^{-\sqrt{\ell N}})$，同理对两尾再移一格仍成立。故 $d,e=O(h e^{-\sqrt{\ell N}})$。由 (H5) 即得
+\[
+ D_{N-1}=D^\circ(N)+O_r(N^{-1}e^{-2\sqrt{\ell N}}). \tag{H6}
+\]
+这里 $X,t,a,\lambda$ 均趋于严格正的有限常数。误差控制无需假设真最优解等于两条尾的拼合，也没有对未知误差作求导。
+
+\newpage
+\sect{5\quad 每个固定阶的差分}
+
+令 $N$ 连续变化。只对 (H1) 确定的解析支求导。对第一式微分有
+\[
+ dF=[U-(1-U)L]\,dN+
+ \left[1-(1-U)\left(\frac{2v}\beta+\frac1{1+v}\right)\right]dv.
+\]
+代入 $dD^\circ=2\beta\,dF-4vF\,dv$，由 (H1) 第二式，$dv$ 的系数恰好为零。因此
+\[
+ (D^\circ)'(N)=2\beta [U-(1-U)L]. \tag{H7}
+\]
+因为 $U\sim\ell/N$ 且 $D^\circ(\infty)=2r\ell$，得 $D^\circ=2r\ell-r\ell^2/N+O_r(N^{-3/2})$。解析性保证对任意固定阶数都可对其收敛的半整数次幂展开逐项求导。记前向差分 $\Delta f(N)=f(N+1)-f(N)$。对任意固定整数 $j\ge1$，
+\[
+ (-1)^{j-1}\Delta^j D_{N-1}
+    =j!\,r\ell^2 N^{-j-1}(1+O_{r,j}(N^{-1/2})). \tag{H8}
+\]
+证明只需将光滑部分的 $j$ 阶差分写成 $j$ 阶导数在单位立方体上的积分，再对 (H6) 的误差用三角不等式。于是每个固定阶都有最终严格符号。这里的起始步数可以依赖 $j$，不能推出在同一位置对所有差分阶成立。
+
+\newpage
+\sect{6\quad 头五个修正系数}
+
+记 $A_0=\sqrt{\ell}$，$C=2+2\ell-r$，$b=r/C$。有
+\[
+ 2r\ell-D_{N-1}
+  =\sum_{j=0}^4\frac{2rJ_j}{j+2}\,s^{j+2}+O_r(s^7). \tag{H9}
+\]
+其中
+\[
+ \begin{aligned}
+ J_0&=\ell^2,\qquad J_1=4A_0^3,\\
+ J_2&=8\ell-2b\ell^2-\tfrac23\ell^3,\\
+ J_3&=10A_0-10bA_0^3-\tfrac{11}3 A_0^5,\\
+ J_4&=8-24b\ell-10\ell^2+(3b+2b^3)\ell^3+\ell^4/4\\
+    &\quad +3b^2\ell^2\left[1+\ell-\ell(2+\ell)/r\right].
+ \end{aligned}
+\]
+
+具体地，令 $H=A_0+s+a_2s^2+a_3s^3+a_4s^4+O(s^5)$，$V=v_2+v_3s+v_4s^2+O(s^3)$。在 (H1) 按次幂比较，
+\[
+ \begin{aligned}
+ v_2&=b\ell,\quad v_3=2bA_0,\quad
+ T=1-\ell^2/2-b\ell,\quad a_2=T/(2A_0),\\
+ a_3&=-b-2\ell/3,\\
+ v_4&=b(1+T)-\frac{b\ell}{C}\big((2+2\ell)b\ell-2\ell-\ell^2\big),\\
+ 2A_0 a_4&=-v_4+(1/2-1/r)v_2^2-a_2^2-2A_0^3 a_2-\ell-\ell^3/3.
+ \end{aligned}
+\]
+代入 (H7)，有
+\[
+ \frac{(D^\circ)'(N)}{rs^4}
+ =\left(1-\frac{v^2}{r}\right)
+   \left(H^4+\frac{s^2}3 H^6+\frac{s^4}6 H^8\right)+O_r(s^5).
+\]
+右侧从 0 到 4 次项即 $J_j$。从 $N$ 到无穷积分，再用 (H6)，得到 (H9)。
+
+原权重 $r=7/3$ 时，(H9) 五项系数按次序约为
+\[
+ \begin{aligned}
+ &1.67513188317,\quad 4.85288144987,\quad 4.56366594530,\\
+ &-6.14774126191,\quad -15.17040914196 .
+ \end{aligned}
+\]
+换成矩阵表系数须整体乘 $\sqrt3$。本次只用单表公式重新导出了前两项，并给出其后三项。
+\par\endgroup
+\page{17}{附录 B · 两端的相互影响}{第一项指数修正的符号与系数}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+\parskip=5pt\baselineskip=19.4pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+本节沿用 (H1) 至 (H7)。用两条完整尾相加，替代正中截开再拼合，可以把精度再提高一层。记
+\[
+ T=(k-1)\theta+\phi,\qquad \epsilon=e^{-2T}.
+\]
+则
+\[
+ \boxed{\displaystyle
+ D_k=D^\circ(N)+\frac{32\beta h^3}{(1+h)^2}\epsilon
+                     +O_r(N^2\epsilon^2).} \tag{I1}
+\]
+因 $h=\sqrt{\ell/N}+1/N+O_r(N^{-3/2})$，有 $T=\sqrt{\ell N}+1+O_r(N^{-1/2})$。所以 $D_k-D^\circ$ 最终严格为正，且
+\[
+ \lim_{N\to\infty}N^{3/2}e^{2\sqrt{\ell N}}\big(D_{N-1}-D^\circ(N)\big)
+    =32r\ell^{3/2}e^{-2}.
+\]
+任何固定数量的幂次项都不能测出这一差别。下证 (I1)。
+
+\sect{1\quad 两条尾在同一位置的乘积}
+
+写 $\rho=(1-h)/(1+h)=e^{-2\theta}$，令
+\[
+ l_i=z_i-h,\qquad y_i=b_{k+1-i}-h,\qquad p_i=2h\rho^i.
+\]
+在第 $k$ 格以后再延伸一格。令 $x_1=1$，$x_i=h+l_i+y_i$ 对 $2\le i\le k$。有
+\[
+ l_i=\frac{2h\rho^i}{1-\rho^i},\qquad
+ y_i=\frac{2h}{e^{2(\phi+(k-i)\theta)}-1}.
+\]
+于是 $l_k,l_{k+1},y_1,y_2=O_r(h\epsilon)$，且对 $1\le i\le k$，
+\[
+ l_i y_i=O_r(\epsilon),\qquad
+ l_i-p_i=\frac{l_i^2}{2h+l_i}.
+ \tag{I2}
+\]
+第一式因为两个指数相加是 $T+\theta$，分母分别有常数倍 $h$ 的下界。对 $i\ge2$，$0<h<x_i<1$，且上界与 1 一致分离。这可从 $z_i\le z_2\to1/2,\ b_{k+1-i}\le w\to1-t_0<1/2$ 直接看出。常数允许依赖 $r$。
+
+\newpage
+\sect{2\quad 得分归约为局部函数}
+
+写 $P(z)=a\log(1-z^2)$，对实向量 $u=(u_i)$ 定义
+\[
+ J(u)=2\sum_{i=1}^{k-1}u_i u_{i+1}
+         +\sum_{i=2}^k P(u_i)+u_k^2/t .
+\]
+第一坐标不在对数内，故暂可超过 1。令 $q_i=x_i^2$，$A=A(q)$，$S=S(q)$，并置
+\[
+ M=J(x)-\big(2S_0-a\log(aX)+w^2/t\big),\qquad
+ \gamma=\log(A/(aX)).
+\]
+我们先证明
+\[
+ D_k=D^\circ+\beta M+O_r(N^2\epsilon^2). \tag{I3}
+\]
+
+先作粗估计，$M,\gamma=O_r(N\epsilon)$。事实上将任一局部项分别在 $h+l,\ h+y$ 处求值，再扣除常数 $h$ 处的值，与在 $h+l+y$ 处的差由有界二阶导控制，至多为 $O_r(\epsilon)$。对相邻位置也成立，因为非零相邻偏差的比有界。单独两条尾的和扣去常数项后，(H4) 里的乘积与求和望远镜分别只留下 $O_r(h\epsilon)$ 的端点误差，详见下节。把第一坐标改回 1 也仅花费 $O_r(h\epsilon)$。
+
+固定 $t,\lambda$，对任意可行点照 (H5) 上界推导。现在强凹函数在 $q$ 处的偏导记为 $d_i$，$2\le i\le k$。它们等于 $t(\partial_i J)(x)/(2x_i)$。两尾与常数 $h$ 都满足 (H3)，因而
+\[
+ \max_{2\le i\le k}|(\partial_i J)(x)|=O_r(\epsilon).
+\]
+内点只剩 $P'$ 的混合差分，有界三阶导数与 (I2) 给出断言。第二格另有调回首坐标的 $O_r(h\epsilon)$ 误差。末格用 $b_0=w/t$ 后只剩 $l_k,l_{k-1}$ 量级的扰动。故 $\sum d_i^2=O_r(N\epsilon^2/h^2)=O_r(N^2\epsilon^2)$。得到
+\[
+ 2\sqrt{\lambda D_k}
+ \le 2\lambda X+tM+O_r(N^2\epsilon^2).
+\]
+平方整理即为 (I3) 的上界。
+
+对下界取 $g=X+A/X-2S-2t$。由 $M,\gamma$ 的界及 $x_k-w=l_k$ 可知 $g=O_r(N\epsilon)$。把 (S1) 的成本比取作 $(t+g/2)^2-x_k^2$，它最终落在 $(0,c)$，且约束取等。其得分减去 $D^\circ$ 恰为
+\[
+ X\big(x_k^2-w^2-tg-g^2/4\big)
+ =\beta M-X\big[ta(e^\gamma-1-\gamma)+g^2/4\big].
+\]
+最后的误差是 $O_r(N^2\epsilon^2)$，(I3) 得证。
+
+\newpage
+\sect{3\quad 先分别求和，再扣掉两条尾的共同部分}
+
+把常数 $h$ 也视为长度 $k$ 的向量。分开两尾，先算 $J(h+l)+J(h+y)-J(h)$ 相对 $2S_0-a\log(aX)+w^2/t$ 的差 $M_0$。利用 (H3) 的望远镜求和，
+\[
+ \begin{aligned}
+ M_0={}&-2l_k-2y_1+\frac{2h l_k+l_k^2}{t}\\
+ &+a\log\big[(1+l_k/(1+h))(1+y_2/(1+h))\big]\\
+ ={}&2h(1/t-1)l_k-2y_1+2(1-h)y_2+O_r(\epsilon^2).
+ \end{aligned} \tag{I4}
+\]
+这里左尾乘积含 $z_2,\ldots,z_k$，右尾乘积含 $b_1,\ldots,b_{k-1}$。前者等于 $(1-U)^{k-1}(1+z_k)/2$，后者等于 $(1-U)^{k-2}(1-w)(1+b_{k-1})$，还要除以常数尾的乘积 $(1-U)^{k-1}$。
+
+再计算混合差分 $J(h+l+y)-J(h+l)-J(h+y)+J(h)$。令
+\[
+ \kappa=\rho+1/\rho=2(1+U)/(1-U).
+\]
+在第 $i$ 格记 $l=l_i,\ y=y_i$。局部对数项的混合差分为
+\[
+ \begin{aligned}
+ &P(h+l+y)-P(h+l)-P(h+y)+P(h)\\
+ &\ =y[P'(h+l)-P'(h)]\\
+ &\quad+l[P'(h+y)-P'(h)-P''(h)y]+O_r(l^2 y^2).
+ \end{aligned} \tag{I5}
+\]
+余量界来自对 $P''(h+u+v)-P''(h+u)-P''(h+v)+P''(h)$ 在矩形 $[0,l]\times[0,y]$ 上积分，有界四阶导数即可。
+
+由 (H3) 与 $P''(h)=-2\kappa$，(I5) 中两个方括号依次等于
+\[
+ -2(l_{i-1}+l_{i+1}),\qquad
+ -2(y_{i-1}+y_{i+1}-\kappa y_i).
+\]
+将第一项求和，再加 $2\sum_{i<k}(l_i y_{i+1}+y_i l_{i+1})$，只余 $2l_2y_1-2l_{k+1}y_k$。混合差分还包括末项 $2l_ky_k/t$。最后把首坐标从 $1+y_1$ 调回 1，需扣掉 $2(h+l_2+y_2)y_1$。
+
+\newpage
+\sect{4\quad 一次线性递推的边界项}
+
+第二个方括号为 $O_r(y_i^2)$。其外的 $l_i$ 可用 $p_i$ 代替，由 (I2)，总误差至多为 $O_r(N\epsilon^2/h)$。由于 $p_{i-1}+p_{i+1}=\kappa p_i$，
+\[
+ \sum_{i=2}^k p_i(y_{i-1}+y_{i+1}-\kappa y_i)
+   =p_2y_1-p_1y_2+p_ky_{k+1}-p_{k+1}y_k.
+\]
+与上节计算相加，得
+\[
+ \begin{aligned}
+ M={}&M_0-2h y_1-2l_{k+1}y_k+2l_ky_k/t\\
+     &-2(p_2y_1-p_1y_2+p_ky_{k+1}-p_{k+1}y_k)
+       +O_r(N\epsilon^2/h).
+ \end{aligned}
+\]
+在末端 $l_k,l_{k+1}$ 可以同精度换成 $p_k,p_{k+1}$。由 $y_{k+1}=y_k/t+h(1/t-1)$，所有右端项抵消。左端因 $y_1=\rho y_2+O_r(\epsilon^2)$，也有 $-2(1+h)y_1+2(1-h)y_2=O_r(\epsilon^2)$。故
+\[
+ \begin{aligned}
+ M&=2(p_1y_2-p_2y_1)+O_r(N\epsilon^2/h)\\
+  &=4h\rho(1-\rho^2)y_2+O_r(N\epsilon^2/h)\\
+  &=\frac{32h^3}{(1+h)^2}\epsilon+O_r(N\epsilon^2/h).
+ \end{aligned}
+\]
+末步用 $y_2=2h\epsilon/(\rho-\epsilon)$。因 $h^{-1}=O_r(\sqrt N)$，代回 (I3) 即证 (I1)。
+\par\endgroup
+\end{document}

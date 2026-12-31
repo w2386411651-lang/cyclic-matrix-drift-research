@@ -1,0 +1,18 @@
+{
+  "name": "cyclic-coefficient-full-local.zip",
+  "sha256": "3aa24b0f11d8929c84715288c8ae5f255b7e58ab1c668b36d177d541d3b48be2",
+  "results": {
+    "files": 32,
+    "checks": [
+      "single",
+      "rebuild",
+      "proofcheck"
+    ],
+    "certificates": 74,
+    "endpoints": 10990,
+    "partitions": 12163,
+    "printed_cases": 15,
+    "prior_bundle_verified": true,
+    "scope": "Checks of calculations and files only. The proofs have not undergone independent peer review."
+  }
+}

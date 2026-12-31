@@ -1,0 +1,24 @@
+{
+  "name": "cyclic-many-local.zip",
+  "sha256": "1d45be1689186123a00558155ff726aad77a75b76fe76399b0e735a9ad15b62d",
+  "results": {
+    "files": 37,
+    "checks": [
+      "chains",
+      "witness",
+      "threshold"
+    ],
+    "equations": 741,
+    "finite_cases": 384,
+    "unlimited": [
+      "0.727098918829387842550068984831750328390321775083558646430256",
+      "0.727098918829387842550068984831750328390321775083558646430257"
+    ],
+    "X3": [
+      "13.52622857585125",
+      "13.52622857585129"
+    ],
+    "example": "0.240925230739",
+    "scope": "Model bounds and numerical certificates. No peer review or priority claim."
+  }
+}

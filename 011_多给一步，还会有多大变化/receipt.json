@@ -1,0 +1,23 @@
+{
+  "name": "cyclic-marginals-local.zip",
+  "sha256": "768883bd4d399b2ae3f71ad336037f9deb59929f85649ffd4a73ae9fabb9895e",
+  "results": {
+    "files": 40,
+    "checks": [
+      "prefix",
+      "scaled",
+      "moments",
+      "large",
+      "series",
+      "overlap"
+    ],
+    "steps": 402,
+    "comparisons": 401,
+    "overlap_with_prior": 69,
+    "peak": 6,
+    "moment_failure": 16,
+    "large_cases": 8,
+    "largest_G": 1000000000000000000,
+    "scope": "File integrity and calculation checks. Independent mathematical review remains necessary."
+  }
+}

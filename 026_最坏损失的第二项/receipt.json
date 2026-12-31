@@ -1,0 +1,39 @@
+{
+  "name": "cyclic-ratio-local.zip",
+  "sha256": "18d25a4ebe2e47570c17e7fae7fa7485a257f51f95aad565d0ac2906ceae0302",
+  "results": {
+    "files": 34,
+    "checks": [
+      "exact_test",
+      "support_test",
+      "partition_test",
+      "buffer_test"
+    ],
+    "equations": 471,
+    "integer_enclosure_times_1e12": [
+      5022610706,
+      5022634528
+    ],
+    "switch": {
+      "parameters": 28224,
+      "linear_endpoints": 56448,
+      "split_costs": 1531,
+      "switch": 17280
+    },
+    "partitions": {
+      "rings": 192,
+      "partitions": 27456,
+      "windows": 2016,
+      "tails": 10080,
+      "intervals": 3696
+    },
+    "mixed": {
+      "instances": 96,
+      "windows": 2752,
+      "mixed": 518,
+      "partial": 704,
+      "tail_sums": 14448
+    },
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

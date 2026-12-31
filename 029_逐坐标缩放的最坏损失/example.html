@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>每次只漏看一步，差距还剩多少？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#132f37;font:16px/1.68 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:28px clamp(15px,4vw,42px) 48px}
+nav{display:flex;gap:1.5em;font-weight:600;font-size:14px;align-items:center;border-bottom:1px solid #bbc8c6;padding-bottom:12px}
+nav span{margin-right:auto;color:#05665e;letter-spacing:.08em}a{color:#00655e;text-underline-offset:4px}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.045em;margin:28px 0 0;line-height:1.35}p{margin:8px 0 21px;max-width:54em}
+.panel{background:white;border:1px solid #cfdbd7;display:grid;grid-template-columns:265px minmax(0,1fr);box-shadow:0 4px 12px #15373508}
+aside{padding:24px 23px;background:#fafbf8;border-right:1px solid #dde5e2}
+fieldset{margin:0 0 26px;border:0;padding:0}label{display:flex;align-items:center;font-weight:600;justify-content:space-between;gap:12px}
+output{color:#006c60;font-size:19px}input{margin:12px 0 4px;width:100%;accent-color:#007761}small,footer{color:#51696e;font-size:13px}
+button{border:1px solid #8cadab;color:#075d56;cursor:pointer;background:white;padding:7px 12px;font:inherit;font-size:14px;border-radius:4px}
+button:hover,button:focus{background:#def2e9}button:active{background:#d1e3db}
+article{padding:22px 24px 16px;min-width:0}
+h2{font-weight:650;margin:0;font-size:19px}#metric{color:#00675c;font-size:clamp(30px,4vw,44px);font-weight:650;line-height:1.3}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 20px;border-block:1px solid #d2e0dc;padding:12px 0}
+strong{font-size:20px;display:block;font-weight:600}#chart{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
+.legend{font-size:13px;display:flex;gap:16px;flex-wrap:wrap;color:#425b60}
+.legend i{display:inline-block;width:24px;vertical-align:middle;border-top:3px solid #047665;margin-right:6px}
+.legend .thin{border-top:2px dashed #b35d26}
+.note{padding:16px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.note p{font-size:15px;margin:6px 0 12px}footer{padding-top:14px;border-top:1px solid #c9d3cf}
+@media(max-width:760px){.panel,.note{display:block}aside{border-right:none;border-bottom:1px solid #dde5e2;padding:15px;display:grid;gap:14px;grid-template-columns:1fr 1fr}article{padding:15px 12px}fieldset{margin:0}aside div{align-self:center}aside small{display:none}strong{font-size:16px}nav{gap:10px;font-size:12px}label{font-size:14px}output{font-size:16px}input{margin-top:3px}.legend{font-size:12px;gap:8px}}
+</style></head><body><main>
+<nav><span>矩阵分析　/　例 01</span><a href="proofs.html#c13">例子的证明</a><a href="coefficient.pdf">完整研究稿</a></nav>
+<h1>每次只漏看一步，差距还剩多少？</h1>
+<p>把一连串变换接成环，只有相邻两步改变了缩放。每次跳过一步，限制其余步骤合起来能保留多少信号。允许改变方向和只沿固定坐标缩放，各自最多能得到多大的整圈迹？</p>
+<section class="panel">
+<aside>
+<fieldset><label for="k">总步数 <output id="ko"></output></label>
+<input id="k" type="range" min="3" max="1001" value="5" step="1"><small id="length"></small></fieldset>
+<fieldset><label for="t">单步缩小 <output id="to"></output></label>
+<input id="t" type="range" min="2" max="250" value="50" step="1"><small>仅作用在一个方向上，两个特殊步骤的方向不同。</small></fieldset>
+<fieldset><label for="n">维度 <output id="no"></output></label>
+<input id="n" type="range" min="2" max="64" value="3" step="1"><small>增加的维度原样通过，绝对差值不变。</small></fieldset>
+<div><button type="button" id="short">5 步</button> <button type="button" id="long">501 步</button> <button type="button" id="reset">复位</button></div>
+</aside>
+<article>
+<h2>允许混合方向后，最优值提高</h2><div id="metric" aria-live="polite"></div>
+<div class="values"><div>允许混合方向 · V<strong id="v"></strong></div><div>沿坐标缩放 · D<strong id="diag"></strong></div></div>
+<h2>把差距除以单步缩小比例的平方</h2>
+<div class="legend"><span><i></i>本例精确值</span><span><i class="thin"></i>小幅缩放时的近似</span></div>
+<svg role="img" id="chart" viewBox="0 0 640 252" aria-label="横轴为总步数，纵轴为绝对差距除以缩小比例的平方"></svg>
+<small id="explain"></small>
+</article></section>
+<section class="note"><div><h2>怎么读这张图</h2><p>先切换 5 步和 501 步。总步数越多，漏掉的那一步占比越小，两种最优值就越接近。再调整缩小比例，观察实线如何靠近虚线。横轴按观测步数的对数排布。</p></div>
+<div><h2>这张图能说明什么</h2><p>实线由第 12 节的公式逐点算出，虚线来自第 13 节的极限。图中给定了一组具体的限制。所有可能限制下的最坏差距见第 01 节，不能直接用图上的百分比估计真实设备性能。</p></div></section>
+<footer>本地交互示例　·　
+</main><script>
+function solve(k,t,n){
+ const s=1-t, d=k-1, h=2*s*s+t*t*(1-s*s)**2;
+ const b=t*(1-s*s), mu=(Math.sqrt(4*s*s+b*b)-b)/2, nu=mu+b;
+ const alpha=1/d, y=v=>v*(s*s/v)**alpha;
+ let l=s*s,r=mu;
+ for(let i=0;i<60;i++){
+    const v=(l+r)*.5;
+    if((1-alpha)*y(v)/v > v/Math.sqrt(h-v*v))l=v;
+    else r=v;
+ }
+ const v=(l+r)/2, f=s+mu,g=y(v)+Math.sqrt(h-v*v),best=Math.max(f,g);
+ const gap=mu+nu-best, D=n-2+best, rho=1/(2*t*d);
+ return {V:n-2+(mu+nu),D,gap,percent:100*gap/D,loss:gap/(t*t),
+         branch:f>g?'分开':'重合',rho,reference:rho>=1?1:rho*(2-rho)};
+}
+const $=id=>document.getElementById(id);
+const X=k=>47+569*Math.log((k-1)/2)/Math.log(500),Y=x=>201-177*x;
+function paths(t){
+ const points=[];
+ for(let k=3;k<=1001;k++)points.push([k,solve(k,t,2)]);
+ return ["loss","reference"].map(key=>points.map(([k,d],i)=>(i?'L':'M')+X(k).toFixed(2)+','+Y(d[key]).toFixed(3)).join(''));
+}
+let last=0,lines=[];
+function draw(){
+ const k=+$('k').value,t=+$('t').value/1000,n=+$('n').value, o=solve(k,t,n);
+ if(last!==t){lines=paths(t);last=t}
+ $('ko').textContent=k;$('no').textContent=n;$('to').textContent=(t*100).toFixed(1)+'%';
+ $('length').textContent='每次观察 '+(k-1)+' 步，漏看 1 步。';
+ $('v').textContent=o.V.toFixed(9);$('diag').textContent=o.D.toFixed(9);
+ $('metric').textContent=(o.percent<.0001?o.percent.toPrecision(4):o.percent.toFixed(6))+'%';
+ $('explain').textContent=k+' 步时，实线为 '+o.loss.toFixed(4)+'，虚线为 '+o.reference.toFixed(4)+'。两种方案的迹相差 '+o.gap.toPrecision(6)+'。';
+ let g='<g fill="#52676a" font-size="16">';
+ for(const v of [0,.25,.5,.75,1])g+='<path stroke="#d9e4e1" d="M47 '+Y(v)+'H616"/><text text-anchor="end" x="39" y="'+(Y(v)+5)+'">'+v+'</text>';
+ for(const m of [3,6,11,31,101,301,1001])g+='<text x="'+X(m)+'" y="222" text-anchor="middle">'+m+'</text>';
+ g+='<text x="330" y="248" text-anchor="middle">总步数</text></g><g fill="none" stroke-linejoin="round"><path stroke="#b35d26" stroke-dasharray="6 5" stroke-width="2.5" d="'+lines[1]+'"/><path stroke="#047665" stroke-width="3.1" d="'+lines[0]+'"/>';
+ g+='<path stroke="#617579" stroke-dasharray="3 4" d="M'+X(k)+' 201 V'+Y(o.loss)+'"/></g><circle cx="'+X(k)+'" cy="'+Y(o.loss)+'" r="6.4" stroke="white" stroke-width="2.2" fill="#075951"/>';
+ $('chart').innerHTML=g;
+}
+for(const id of ['k','t','n'])$(id).addEventListener('input',draw);
+$('reset').onclick=()=>{$('k').value=5;$('t').value=50;$('n').value=3;draw()};
+$('short').onclick=()=>{$('k').value=5;draw()};
+$('long').onclick=()=>{$('k').value=501;draw()};
+$('chart').onclick=e=>{
+ const box=$('chart').getBoundingClientRect();
+ const x=(e.clientX-box.left)*640/box.width;
+ $('k').value=Math.max(3,Math.min(1001,Math.round(1+2*500**((x-47)/569))));
+ draw();
+};
+draw();
+</script></body></html>

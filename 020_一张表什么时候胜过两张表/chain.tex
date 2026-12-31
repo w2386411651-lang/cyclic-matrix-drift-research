@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={One-sided optimizers at every finite horizon},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.4pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.4pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 有限步的单侧最优解}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 研究手稿 \quad / \quad 三维矩阵分配问题的有限步系数}\par\vspace{14pt}
+{\cf 有限步的单侧最优解}\par\medskip
+{\cc\color{accent} 允许重新选择节点时，分到两侧没有优势}\par\vspace{10pt}
+\sect{原来缺的那一步}
+把有限的行数分给左右两侧。门槛变化时，可以选覆盖更长的一侧，但两侧的消耗都要计入。分开安排能否提高最大值？此前只知道，步数充分大时可以把两侧合并。\par
+从 $G=2$ 开始，对每个有限步数，全部行都放在同一侧才达到最大值。左右互换之外，最优安排唯一。固定节点时答案会改变，第 15 节给出只需两个节点的反例。\par
+\sect{这个系数何时接近极限}
+把无限步极限 $6.848627068896\ldots$ 作为基准，首次超过目标比例的步数如下。横线按步数的对数绘制。\par
+\begingroup\setlength{\unitlength}{1pt}\cnsmall
+\begin{picture}(460,139)
+\put(9,118){\makebox(50,12)[r]{90\%}}\put(9,93){\makebox(50,12)[r]{95\%}}\put(9,68){\makebox(50,12)[r]{99\%}}\put(9,43){\makebox(50,12)[r]{99.9\%}}\put(9,18){\makebox(50,12)[r]{99.99\%}}
+\color{accent}\linethickness{5pt}
+\put(75,124){\line(1,0){85}}\put(75,99){\line(1,0){107}}\put(75,74){\line(1,0){158}}\put(75,49){\line(1,0){239}}\put(75,24){\line(1,0){325}}
+\put(169,118){\makebox(37,12)[l]{9 步}}\put(191,93){\makebox(37,12)[l]{16 步}}\put(242,68){\makebox(37,12)[l]{60 步}}\put(323,43){\makebox(48,12)[l]{482 步}}\put(409,18){\makebox(48,12)[l]{4424 步}}
+\end{picture}\par\endgroup
+\sect{如何理解这些数字}
+它们描述一个最坏情形展开系数接近极限的速度。第 14 节同时列出前一步和当步的数值。百分比不代表真实设备的效率或性能增幅。\par
+\medskip
+证明采用解析不等式和整数区间核验。附件含 74 组试探向量，最大步数为 8192。复算包另附前稿，本文独立求解其中的表问题。\par
+\vfill
+{\cnsmall\color{graytext} 仅在本地交付，未经独立同行评审，未核实首创性。}\par\page{01}{主要结论}{两侧任选，最优方案始终只用一侧}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 研究的对象}
+
+前稿《整窗约束与单侧极值》把三维矩阵分配问题的一个展开系数写成双表优化，见该稿 (Y1)、(Y5) 与 (Y16)。它证明步数充分大时只需一张表，没能说明从第几步开始成立。本文独立求解 (Y16)。与原矩阵之间的对应沿用前稿的条件。
+
+\badge{定理。} 对每个整数 $G\ge2$，最优表集中在一侧，恰有 $k=G-1$ 行。交换左右之外，最优行长和斜率唯一。$\widehat C_1=0$，且 $\widehat C_{G+1}>\widehat C_G$。允许任意有限张表，只检查正门槛，也得相同的最大值。
+
+\sect{2\quad 精确公式}
+
+固定 $r=7/3$。在 $p_i\ge0,\ \sum_{i=1}^{k+1}p_i=\log r$ 上，令
+\[
+ x_i=1-e^{-p_i}\ (i\le k),\qquad P=r e^{-p_{k+1}},
+ \qquad x_{k+1}=r-P .
+\]
+则有
+\[
+ \boxed{\displaystyle
+  \widehat C_G=\sqrt3\, M_k,\quad
+  M_k=\max_p 2P\sum_{i=1}^k\sqrt{x_i x_{i+1}} .}                \tag{F1}
+\]
+唯一解在相对内部。第 07 节将其写成正解唯一的递推方程，可直接恢复每一行。这里的“精确”指等价公式与唯一解刻画，表中小数带有经区间运算核实的误差范围。
+
+\badge{证明的关键。} 从两张表提取带有左右标记的有序节点。改变标记可能使某一对相邻节点得利。第 08 至 12 节保留下一对节点的平方余项，证明所有此类收益加在一起仍不足以抵消分表的代价。
+\par\endgroup
+\page{02}{问题定义}{门槛决定哪些行可以计入}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 从长度和斜率开始}
+
+每张表由若干行依次排成。行长为正，每行斜率 $V_c$ 是非负常数，$c$ 是表的编号。表尾之后令斜率为零。对累计长度 $s>0$ 定义
+\[
+ B_c(s)=\int_0^s V_c,\qquad H_c(s)=\int_0^s V_c^2,\qquad E_c=H_c(\infty),
+\]
+\[
+ Z_c(s)=\frac{(1+B_c(s))^2}{s}-H_c(s),\qquad
+ Z_c'(s)=-\left(\frac{1+B_c(s)}s-V_c(s)\right)^2 .
+\]
+导数式逐行成立。给定门槛 $z$，仅计入右端点满足 $Z_c>z$ 的行，累计长度记为 $Q_c(z)$。因此计入的总是一段前缀。空表贡献为零。
+
+\sect{2\quad 原问题与放宽的问题}
+
+令 $\Gamma=r-1=4/3$。左右共至多 $G-1$ 行，选择 $X\ge0$。前稿 (Y16) 在本文记号下为
+\[
+ \begin{aligned}
+ D&=\Gamma X-E_1-E_2,\qquad \widehat C_G=\sqrt3\sup D,\\
+ \max_c Q_c(z)&\ge X-z \qquad (z>-\min(E_1,E_2)).
+ \end{aligned}                                                     \tag{F2}
+\]
+先允许任意固定的有限张表，总行数仍受限，目标改为 $\Gamma X-\sum_c E_c$，只要求在 $z>0$ 覆盖。这给出上界。若最终一张表已取到上界，回到左右两表时把另一张留空，原问题恰好也只须检查 $z>0$。
+
+没有行时只能取 $X=0$。至少有一行时取长 1、斜率 0、$X=1$ 就可得到正值。以下只考虑正的极值。
+\par\endgroup
+\page{03}{提取节点}{用一列带标记的节点替换全部前缀}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 等价的最优值}
+
+把各表截到长度 $X$。因 $Z_c$ 非增，截断只会提高或保持该行的门槛，留下的长度也足够。保留所有相异的正右端点，排成 $0=s_0<s_1<\dots<s_k=X$。确有表达到 $X$，否则充分小的正门槛无法覆盖。对 $u$ 从上方趋于 $s_{i-1}$，取 $z=X-u>0$。至少一张表覆盖到 $s_i$，取一个反复出现的表号 $c_i$，得到
+\[
+ X\le s_{i-1}+Z_{c_i}(s_i)\quad(1\le i\le k),\qquad X\le s_k.       \tag{F3}
+\]
+同表相邻的选中节点间，以平均斜率替代原斜率。首段从 0 起，末个选中节点之后删去。积分 $B_c$ 在保留点不变，$H_c$ 只减，故 (F3) 仍成立。每个节点只占一行。
+
+反过来，允许 $s_k\ge X$。每张表按自己的节点分行。若 $0<z<X$，取首个 $s_i\ge X-z$，则 $Z_{c_i}(s_i)\ge X-s_{i-1}>z$。这说明 (F3) 保留了严格门槛的含义。
+
+\sect{2\quad 最大值可以取到}
+
+若 $D\ge0$，总能量不超过 $\Gamma X$。在 $z=X/2$ 取覆盖前缀，用柯西不等式得到
+\[
+ X/2<Z_c(s)\le 1/s+2\sqrt{E_c/s}\le 2/X+2\sqrt{2\Gamma}.
+\]
+故截短后的长度和能量都有界。对趋于上确界的序列，固定行数与表号，逐行提取行长 $a$ 和 $\sqrt a\,V_c$ 的收敛子列。删去极限长度为零的行，其 $B_c$ 增量趋零，删去能量只会提高后续门槛。对固定 $0<z<z'<X$，原来在 $z'$ 合格的正极限长度前缀，取子列后在 $z$ 仍合格。令 $z'\downarrow z$ 即得覆盖。再按上段提取严格节点。
+\par\endgroup
+\page{04}{消去斜率}{固定节点后，斜率可精确消去}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 一个带权上界}
+
+以 $\lambda_i\ge0$ 乘 (F3) 的第 $i$ 条，最后一条用 $\lambda_{k+1}$，令总和为 $\Gamma$。写
+\[
+ P_c=1+\sum_{j:c_j=c}\lambda_j,\quad
+ U_i=1+\sum_{j\ge i:c_j=c_i}\lambda_j,\quad U'_i=U_i-\lambda_i,
+ \quad h_i=P_{c_i}/U_i,\quad h'_i=P_{c_i}/U'_i .
+\]
+所有带表号的和只到 $k$。把右端加权求和再减去总能量，关于斜率的最大值为
+\[
+ \Phi_s(\lambda)=\sum_{i=1}^k
+ \left(\lambda_{i+1}s_i+\frac{\lambda_i h_i h'_i}{s_i}\right).
+                                                                    \tag{F4}
+\]
+
+\sect{2\quad 为什么能逐项配方}
+
+对同一张表，$j^+$ 指同表下一节点，末项取 $s_{j^+}=\infty$。令 $f_s=\mathbf 1_{[0,s]}/s,\ f_\infty=0$。函数 $e_j=f_{s_j}-f_{s_{j^+}}$ 两两正交，平方范数 $D_j=1/s_j-1/s_{j^+}$。它们张成该表的阶梯函数，写 $V_c=\sum_j v_j e_j$。
+
+在 $s_i$ 以前，$j\ge i$ 的项为常数，较早各项积分为零。因此 $B_c(s_i)/s_i=\sum_{j\ge i}v_jD_j$，去均值后的平方积分为 $\sum_{j<i}v_j^2D_j$。含门槛与能量的该表贡献为
+\[
+ \sum_j D_j\left[(P_c-U'_j)(1+2v_j)-U'_jv_j^2\right].
+\]
+唯一最大点 $v_j=h'_j-1$。代回得到 $\sum_j D_j(P_c^2/U'_j-P_c)$，逐项相减即为 (F4) 的反长度项。第 $i$ 行实际斜率为 $\sum_{j\ge i:c_j=c_i}(h'_j-h_j)/s_j\ge0$。
+\par\endgroup
+\page{05}{外层驻点}{先求固定节点最优值，再移动节点}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 固定节点的精确解}
+
+在权重单纯形上，(F4) 的二阶方向导数为
+\[
+ \sum_c\sum_{j:c_j=c}\frac{2D_j}{U'_j}
+       \left(\delta P_c-h'_j\delta U'_j\right)^2 .
+\]
+若为零，由各表最后一项得 $\delta P_c=0$，依次回代得所有权重变动为零。因此存在唯一极小点。
+
+在任意权重处，(F4) 对权重的偏导就是用最优斜率计算的 (F3) 各右端，因为配方时对斜率的导数为零。这里可把加权右端减总能量的最大值延拓到单纯形附近。极小点上，正权重只能放在偏导最小的坐标，否则可转移少量权重降低函数。取 $X$ 等于最小偏导，上界取等。该最小偏导为正，因为零斜率已给出正的可行目标。
+
+\sect{2\quad 节点在最优处满足的条件}
+
+第 03 节给出一组严格节点。固定其标记后，仍可在开集 $0<s_1<\cdots<s_k$ 内移动，末端限制已纳入 (F4)。权重集紧且极小点唯一，故极小点随节点连续。用移动前后的极小点分别代入，夹住最优值的变化，得到偏导
+\[
+ \lambda_{i+1}-\lambda_i h_i h'_i/s_i^2=0.
+\]
+由正因子和总和 $\Gamma>0$，全部权重都正。所有约束取等，$X=s_k$，且最优值等于
+\[
+ J_c(\lambda)=2\sum_{i=1}^k
+      \sqrt{\lambda_i h_i\,\lambda_{i+1}h'_i}.                     \tag{F5}
+\]
+这里下标 $c$ 代表整列标记。只对全局最优点使用了驻点条件，未交换两层优化的次序。
+\par\endgroup
+\page{06}{单表优化}{单表问题只剩一条正数链}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 换元}
+
+若所有标记相同，则 $P=1+\sum_{i\le k}\lambda_i=r-\lambda_{k+1}$。令 $x_i=\lambda_i/U_i$，末项 $x_{k+1}=\lambda_{k+1}$。由于 $U'_i=U_{i+1}$（末个 $U'_k=1$），有
+\[
+ p_i=\log(U_i/U'_i)\ (i\le k),\quad p_{k+1}=\log(r/P),\qquad
+ \sum_i p_i=\log r .
+\]
+此换元在内部双向光滑。在 (F5) 的每一项有 $\lambda_i h_i=P x_i$ 和 $\lambda_{i+1} h'_i=P x_{i+1}$，末项亦成立。所以单表对应 (F1) 的目标。
+
+\sect{2\quad 为什么只有一个解}
+
+记 $A(p)=\sum_{i=1}^k\sqrt{x_i x_{i+1}}$。有正值的最大点不含零坐标。否则从正坐标中移出 $\delta$，分给与某个正坐标相邻的零坐标。原有正项和因子 $P$ 的损失至多为 $O(\delta)$，新项增加至少为正常数乘 $\sqrt\delta$。
+
+每个 $x_i$ 对自身的 $p_i$ 严格凹。几何平均在正象限凹且逐坐标严格递增。故 $A$ 在内部严格凹，每个坐标都出现在某条边上。于是 $\log(2P A)=\log(2r)-p_{k+1}+\log A$ 严格凹，内部驻点即唯一最优点。
+
+把最优链前面插入一个零坐标，不改变目标。再按上述办法移入正量，严格改善。因此 $M_{k+1}>M_k$。连同 $M_0=0$，这一性质将排除闲置行。尚须说明唯一最优点可以恢复为严格节点，也须排除混合标记。
+
+\sect{3\quad 一行时的精确检验}
+
+取 $k=1$，目标的平方为 $4P(P-1)(r-P)$。在 $[1,r]$ 上求导，得
+\[
+ P_*=(10+\sqrt{37})/9,\quad
+ \widehat C_2=\sqrt{12P_*(P_*-1)(r-P_*)}=3.036470843\ldots .
+\]
+若遗漏 $X\le s_k$ 的乘子，末项会被错误地固定为零，连这一行的正值都无法恢复。
+\par\endgroup
+\page{07}{递推与重建}{递推式给出唯一解和全部节点}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 首末条件}
+
+用星号表示 (F1) 的最优点，令 $z_i=\sqrt{x_i^*}$，$z_0=0$，$a_i=z_{i+1}/z_i$，$b_j=z_{j-1}/z_j$，$b=b_{k+1}$。对 $\log(2PA)$ 求导并乘 $2A_*$，得到共同乘子 $\kappa$。具体为
+\[
+ \begin{aligned}
+ z_{i+1}+z_{i-1}&=\kappa z_i/(1-z_i^2)\quad(1\le i\le k),\\
+ P_* b&=\kappa+2A_*,\qquad P_*=r-z_{k+1}^2,\\
+ P_*\prod_{i=1}^k(1-z_i^2)&=1 .
+ \end{aligned}                                                     \tag{F6}
+\]
+要求各 $z_i>0$ 且前 $k$ 项小于 1，$P_*>1$。第 06 节证明这组方程恰有一个这样的解。末式强制总量，第二行含末端乘子。
+
+\sect{2\quad 恢复可行表}
+
+令 $t_0=1,\ t_i=t_{i-1}/(1-z_i^2)$。从第 05 节得到候选
+\[
+ s_i=t_i z_i/z_{i+1},\qquad V_i=\sum_{j=i}^k(t_j-t_{j-1})/s_j .
+                                                                    \tag{F7}
+\]
+由递推，$z_i^2+z_{i-1}^2-z_i^2z_{i-1}^2-\kappa z_i z_{i-1}$ 相邻两项之差为零，故恒为 $z_1^2$。于是 $s_{i-1}/s_i=1-z_1^2/z_i^2<1$。斜率严格递减且全正。
+
+取第 06 节的逆变换权重。此时 (F4) 对 $s$ 的偏导均为零，代入候选长度恰得 (F5)。由链式法则，(F4) 固定这些长度时对权重的切向导数也为零。由凸性即为极小点，第 05 节给出可行性与 $D=M_k$。末节点 $s_k=P_* b=X$。
+\par\endgroup
+\page{08}{混合代价}{混用多张表要付出多少代价}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 把所有表放进同一个比较式}
+
+现在取任意标记与正权重，仍令 $P=r-\lambda_{k+1}$。第 07 节的 $a_i,b_j,\kappa$ 始终取自同样行数的单表最优解。记
+\[
+ \Gamma_c=P_c-1,\quad u_j=\sum_{i<j:c_i\ne c_j}\lambda_i,\quad
+ W=\sum_j\lambda_j u_j=\sum_{c<d}\Gamma_c\Gamma_d ,
+\]
+其中 $j$ 只取到 $k$。下面证明
+\[
+                  J_c(\lambda)\le M_k-W/250 .                     \tag{F8}
+\]
+这个余量度量的是对偶权重被分散的程度。它不直接估计原表的行长或能量。
+
+\sect{2\quad 保留算术与几何平均之差}
+
+令 $R_i$ 为下式的平方余项。因 $a_i b_{i+1}=1$，逐边定义
+\[
+ R_i=\left(\sqrt{a_i\lambda_i h_i}
+        -\sqrt{b_{i+1}\lambda_{i+1} h'_i}\right)^2 .
+\]
+将 (F5) 按节点收集。若将每个右侧因子 $h'_{j-1}$ 换成 $h_j$，末端换成 $P$，所需修正恰为
+\[
+ \begin{aligned}
+ J_c={}&\sum_{i=1}^k (a_i+b_i)\lambda_i h_i+bP\lambda_{k+1}\\
+  &+\sum_{j=2}^k b_j\lambda_j(h'_{j-1}-h_j)
+     -b\lambda_{k+1}u_k-\sum_{i=1}^k R_i .
+ \end{aligned}                                                     \tag{F9}
+\]
+这里 $P-P_{c_k}=u_k$。下一节控制第一行，之后用平方余项控制第二行。单表时没有换表修正，最优解处每个平方都为零。
+\par\endgroup
+\page{09}{权重比较}{分表减少了可用的对数总量}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 与单表对照}
+
+临时令 $p_i=(P_{c_i}/P)\log(U_i/U'_i)$，仍取 $p_{k+1}=\log(r/P)$，并按 (F1) 定义 $x_i$。由 $1-e^{-v}$ 的凹性和 $P_{c_i}\le P$，得 $\lambda_i h_i\le P x_i$。同表内求和可得
+\[
+ \sum_i p_i=\log r-T/P,\qquad T=P\log P-\sum_c P_c\log P_c .
+\]
+合并两组权重总量 $v,w$，其对 $T$ 的贡献为
+\[
+ \int_0^v\int_0^w\frac{dy\,dx}{1+x+y}
+ \ge\frac{vw}{1+(v+w)/2}\ge\frac35 vw .
+\]
+第一步是凸函数的均值不等式，第二步用 $v+w\le4/3$。逐组并入即 $T\ge3W/5$。
+
+\sect{2\quad 单表最优点的切平面}
+
+在非负正交域定义
+\[
+ {\cal L}(p)=\sum_{i=1}^k(a_i+b_i)(1-e^{-p_i})
+       +br(1-e^{-p_{k+1}})-(M_k/r)e^{p_{k+1}} .
+\]
+该函数凹，在 $p^*$ 的值为零。由 (F6)，每个方向的坐标偏导都等于 $\kappa$。故 $P{\cal L}(p)\le-\kappa T$。换言之，(F9) 第一行至多为
+\[
+ M_k-\kappa T\le M_k-C\sum_{j=1}^k\lambda_j u_j,\qquad
+ C=3\kappa/5 .                                                       \tag{F10}
+\]
+如果换表带来的第二行增益能用这些扣减和 $R_i$ 覆盖，就能排除分表。困难出现在最靠近末端的几条边，此处 $b_j$ 可以大于 $C$。
+\par\endgroup
+\page{10}{相邻补偿}{下一条边的平方可以补足本条缺口}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 换表时的额外扣减}
+
+记 $d_j=(b_j-C)_+$。对 $2\le j\le k$，若 $b_j\le r C$，则
+\[
+ C u_j-b_j(h'_{j-1}-h_j)
+ \ge -d_j u_j+(b_j/r)u_{j-1}.                                     \tag{F11}
+\]
+同表时差为零且 $u_j=u_{j-1}$。换表时，设早于 $j$ 的权重中，前一表有 $v$，当前表有 $w$，其余有 $q$。则 $u_j=v+q,\ u_{j-1}=w+q$。又 $h'_{j-1}\le1+v$，$h_j\ge1+w/r$，由此得 (F11)。
+
+\sect{2\quad 分别配给每一条边}
+
+把 (F11) 乘 $\lambda_j$。其最后一项配给 $R_{j-1}$。对 $i<k$ 把 $\sqrt{\lambda_{i+1}}$ 当作自由变量作二次最小化，得到
+\[
+ R_i+\frac{b_{i+1}}r\lambda_{i+1}u_i
+ \ge\frac{\lambda_i h_i u_i}{b_{i+1}(r h'_i+u_i)}
+ \ge\frac{\lambda_i u_i}{r^2 b_{i+1}} .
+\]
+用到 $h_i\ge1,\ h'_i\le P_{c_i}\le r-u_i$。同样，末边给出
+\[
+ R_k+b\lambda_{k+1}u_k\ge\frac{\lambda_k h_k u_k}{bP}
+             \ge\frac{\lambda_k u_k}{rb}.
+\]
+每个平方只用一次。因 $u_1=0$，结合 (F9) 至 (F11)，要证 (F8) 只需
+\[
+ \begin{gathered}
+ b_j\le r C\ (j\le k),\qquad
+ (d_j+1/250)b_{j+1}\le1/r^2\ (j<k),\\
+ (d_k+1/250)b\le1/r .
+ \end{gathered}                                                     \tag{F12}
+\]
+\par\endgroup
+\page{11}{长链估计}{六十行起，三个估计同时成立}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 控制共同乘子}
+
+本节 $k\ge60$。由 $\kappa/(1-z_i^2)=a_i+b_i$ 求和。前 $k-1$ 条边各给一对互为倒数的正数。又有
+\[
+ \sum_{i\le k}\frac{z_i^2}{1-z_i^2}\le
+ \prod_{i\le k}(1-z_i^2)^{-1}-1\le4/3.
+\]
+故 $\kappa\ge2(k-1)/(k+4/3)>1.92$。取试探点 $P=r,\ x_i=1-r^{-1/k}$，末项为零。由 $P_*\le r$ 和最优性，
+\[
+ A_*\ge(k-1)(1-r^{-1/k})\ge\frac{(k-1)\log r}{k+\log r}>0.8 .
+\]
+因此 $b=(\kappa+2A_*)/P_*>1$，全列最大 $z_i$ 出现在前 $k$ 项。在最大处用 (F6) 得 $\kappa\le2(1-\max_i z_i^2)$。于是 $z_i^2<0.04$，$P_*>r-0.04$，且 $a_i+b_i\le2$ 对每个 $i\le k$ 成立。
+
+\sect{2\quad 从末端向前递推}
+
+用 $2A_*\le 2\sum_{i\le k} z_i^2+z_{k+1}^2\le2\log r+0.04$ 和 $0.847<\log r<0.848$ 得
+\[
+ b<\frac{2+1.696+0.04}{r-0.04}<1.63,\qquad b_j\le2-1/b_{j+1}.
+\]
+所以 $b_k<1.387$，$j<k$ 时 $b_j<1.28$。因 $C>1.152$，已有 $b_j<rC$。其余两项分别满足
+\[
+ (1.28-1.152+0.004)1.387<9/49,\quad
+ (1.387-1.152+0.004)1.63<3/7 .
+\]
+这就证明了所有 $k\ge60$ 的 (F12)，无须对任意大行数作数值外推。
+\par\endgroup
+\page{12}{短链证书}{用整数区间覆盖其余行数}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 由试探点锁定真正的极值}
+
+对 (F1) 取任一正试探点，以下 $a_i,b_i,P,A$ 均在试探点计算。定义
+\[
+ g_i=(a_i+b_i)(1-x_i)\quad(i\le k),\quad g_{k+1}=P b_{k+1}-2A,
+ \quad \eta=\max g_i-\min g_i .
+\]
+若 $\min g_i\ge1/2$，则
+\[
+ \|p-p^*\|_2\le4r\sqrt{k+1}\,\eta .                               \tag{F13}
+\]
+将第 09 节的 $\mathcal L$ 改用试探点系数，把 $M_k$ 换成试探值 $2PA$。在试探点它为零，梯度为 $g$。在真最优点，逐边的算术平均界及最优性使它非负。连接两点的线段上，其负二阶导矩阵为对角阵，各项至少为 $1/(2r)$，因为 $p_i\le\log r$ 且系数均不小于 $1/2$。故令 $\Delta=p^*-p$，有
+\[
+ \|\Delta\|_2^2/(4r)\le(g-\min g\,\mathbf 1)\cdot\Delta
+ \le\sqrt{k+1}\,\eta\|\Delta\|_2 .
+\]
+
+\sect{2\quad 可逐项重算的有限部分}
+
+对 $k=1,\ldots,59$，附件给出分母 $10^{48}$ 的前 $k$ 个 $x_i$。由乘积确定 $P$，末项取 $r-P$。用整数除法和整数平方根向外取整。按 (F13) 扩大每个 $x_i$ 的区间，末项扩大量再乘 $r$。重算 $g$ 并取交集即包住 $\kappa$。
+
+附件 74 例均得 $\eta<1.1\cdot10^{-36}$，所有 $b_i<2$，且 $rC-b_j>0.69$ 对 $j\le k$ 成立。$j<k$ 时 $d_j b_{j+1}<0.095$，另有 $d_k b<0.267$。各加 $0.008$ 仍满足 (F12)。证书检验不依赖生成试探点的迭代能否收敛。
+\par\endgroup
+\page{13}{等号与极限}{为什么没有遗漏其他最优表}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 合拢上下界}
+
+取第 03 节处理后的全局最大点，严格节点数记为 $k\le G-1$。第 05 节表明其值是正权重下的 (F5)。第 08 至 12 节给出
+\[
+ D=J_c(\lambda)\le M_k-W/250\le M_{G-1} .
+\]
+而第 07 节的单表恰好达到最右端，也满足原双表问题所有门槛。严格递增性要求 $k=G-1$。此时必须 $W=0$，所以所有节点属于同一张表。由单表极值的唯一性和 (F7)，节点与斜率均唯一。
+
+回到处理前的最优表。截断、删尾及取平均不能减少能量，否则目标会继续提高。因此在所有保留区间内，原有斜率几乎处处等于平均斜率。由 (F7) 有 $G-1$ 段严格递减的正斜率，仅这一张表就已需要全部行数。末行也不能向 $X$ 之外延长，因为这会耗费额外能量。这证明了第 01 节的唯一性。
+
+\sect{2\quad 独立求出极限}
+
+在 (F1) 中逐边使用算术平均上界，可得
+\[
+ 2PA\le 2P\left(\log P+(r-P)/2\right)\le2r\log r .
+\]
+最后一式因 $1+\log P+r/2-P$ 在 $[1,r]$ 上为正。取第 11 节的等分试探点，得到下界 $2r(k-1)(1-r^{-1/k})$，趋于同一数。因此
+\[
+ \widehat C_\infty=\frac{14}{\sqrt3}\log(7/3)
+       =6.848627068896843371\ldots .                                 \tag{F14}
+\]
+结合严格递增，每一有限步系数都严格小于极限。这里不需要前稿对大步数误差的估计。
+\par\endgroup
+\page{14}{数值与分界}{离极限还差多少}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 系数及最优表的末节点}
+
+下表用 (F6)、(F7) 和第 12 节的区间求得，四舍五入至 9 位小数。$\widehat C_G$ 越大表示前稿所研究的最坏情形下该展开项越大。
+\[
+ \begin{array}{r|rrr}
+ G&\widehat C_G&X&\kappa\\ \hline
+ 2&3.036470843&1.604352589&0.623304383\\
+ 3&4.353801205&2.271517443&1.035535056\\
+ 4&5.050852022&2.635029547&1.276491720\\
+ 8&6.071876645&3.196055787&1.658443974\\
+ 16&6.518841688&3.465663680&1.843146297\\
+ 32&6.706156491&3.589603877&1.927921966\\
+ 64&6.785345836&3.646021972&1.966535999\\
+ 128&6.819740931&3.671824690&1.984249564\\
+ 512&6.842206538&3.689386710&1.996372710\\
+ 1024&6.845529946&3.692063741&1.998232702\\
+ 8192&6.848261440&3.694293445&1.999788170
+ \end{array}
+\]
+
+\sect{2\quad 首次超过给定比例的步数}
+
+令 $q_G=\widehat C_G/\widehat C_\infty$。后两列显示小数点后前 12 位，均向下截取。比较本身使用两端有理界。
+\[
+ \begin{array}{r|r|rr}
+ \qcc{目标}&G&q_{G-1}&q_G\\ \hline
+ 50\%&3&0.443369278622&0.635718832648\\
+ 75\%&5&0.737498475360&0.798541180660\\
+ 90\%&9&0.886583045540&0.901962275634\\
+ 95\%&16&0.947870458111&0.951846497429\\
+ 99\%&60&0.989851685198&0.990046714329\\
+ 99.9\%&482&0.998998239794&0.999000447884\\
+ 99.99\%&4424&0.999899986721&0.999900009812
+ \end{array}
+\]
+最后一行的两端相差约 $2.31\cdot10^{-8}$。只看少数小数位会把两步误判为同一水平。每行的前一步都低于目标，结合严格递增即可确认最小步数。
+\par\endgroup
+\page{15}{固定网格反例}{两个固定节点就能使结论反转}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 分开时的可行值}
+
+第 05 节移动节点的步骤不可省略。固定两个右端点 $s_1=s=\sqrt3$ 和 $s_2=4s$，允许 $X\le s_2$。将第一个节点放在左表，第二个放在右表，每表一行。斜率分别取
+\[
+ V_l=7/(6s),\qquad V_r=1/(24s).
+\]
+两门槛分别为 $10/(3s)$ 和 $1/(3s)$。取 $X=10/(3s)$，恰有 $s+1/(3s)=X$。在较低门槛处恰好可由左表覆盖。负门槛也不成问题，因为 $X+\min(E_l,E_r)=X+1/(144s)<4s$。因此 (F2) 可行，且
+\[
+ D_{\rm split}=\frac43\,\frac{10}{3s}
+       -\frac{49}{36s}-\frac1{144s}=\frac{443}{144s}.
+\]
+
+\sect{2\quad 强制合成一张表}
+
+保留这两个节点，试取权重 $(7/6,1/6,0)$。由 (F4)，同表条件下
+\[
+ D_{\rm one}\le\frac{7}{3s}+\frac{7}{36s}+\frac{s}{6}
+       =\frac{109}{36s}=\frac{436}{144s}.
+\]
+两段斜率取 $13/(12s)$ 与 $1/(12s)$，取 $X=19/(6s)$，两个门槛为 $19/(6s)$ 与 $1/(6s)$，故该上界可达。这里先考虑 $X>s$，此时 (F3) 两个节点约束都必要。
+
+当 $0<X\le s$ 时，由首节点得 $D\le\Gamma X-s(X-1/s)_+^2/4$。该上界在 $[0,s]$ 上递增，至多为 $3/s<109/(36s)$。故两表的优势至少为 $7/(144\sqrt3)$。允许重选节点后，第 07 节的单表反超。
+\par\endgroup
+\page{16}{意义与局限}{结果能说明什么}
+\begingroup\parskip=6.3pt\baselineskip=22.7pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 能用在哪里}
+
+考虑前稿 (Y3) 定义的三维矩阵分配问题，每个长度固定的连续窗口都须满足三个特征值前缀约束。在该稿已给出的对应关系下，取 $\rho=3\varepsilon^4$，有
+\[
+ F_{3,G}(\rho)/\rho
+   =\frac23-4\varepsilon^2+\widehat C_G\varepsilon^3+O(\varepsilon^4).
+\]
+本文求出其中随 $G$ 变化的系数。对固定的两个不同步数，系数差为正，故当 $\varepsilon$ 充分小时，较大步数的最坏值也严格较大。若步数随参数一同增大，系数差可能被余项淹没，不能据此直接断言可分辨。
+
+研究中真正有用的简化是把标记、节点和斜率的联合优化，化为一条严格凹的对数目标和一个带首末条件的递推。参数 $r=7/3$ 进入了比较不等式，本文没有把结论推广至任意 $r$。
+
+\sect{2\quad 还缺什么证据}
+
+第 01 至 13 节给出对表问题的独立论证，包括有限整数核验。回到矩阵分配和循环乘积仍须依赖前稿的对应证明。本文没有重验前稿全部推导，也没有证明其他维数或任意噪声强度下成立。固定节点时甚至已有第 15 节的反例。
+
+附件提供完整试探向量、整数区间检验、分界值比较和从行长与斜率出发的回代。内部检验能发现一部分计算错误，无法排除所有证明漏洞。
+
+本地研究稿，未作独立同行评审及文献优先权核查。没有从这些系数推出设备效率、实验发现或实际社会影响。
+\par\endgroup
+\end{document}

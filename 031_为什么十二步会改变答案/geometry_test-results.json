@@ -1,0 +1,240 @@
+{
+  "cases": [
+    {
+      "K": 7,
+      "N": 5,
+      "d": 3,
+      "k": 4,
+      "marks": [
+        0,
+        2
+      ],
+      "n": 10,
+      "p": 1,
+      "ranks": [
+        1
+      ],
+      "s": 1,
+      "w": 1
+    },
+    {
+      "K": 9,
+      "N": 8,
+      "d": 7,
+      "k": 8,
+      "marks": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "n": 9,
+      "p": 1,
+      "ranks": [
+        2,
+        3,
+        7
+      ],
+      "s": 1,
+      "w": 1
+    },
+    {
+      "K": 8,
+      "N": 7,
+      "d": 5,
+      "k": 8,
+      "marks": [
+        2,
+        4
+      ],
+      "n": 8,
+      "p": 3,
+      "ranks": [
+        2
+      ],
+      "s": 1,
+      "w": 2
+    },
+    {
+      "K": 9,
+      "N": 5,
+      "d": 6,
+      "k": 9,
+      "marks": [
+        0,
+        7,
+        5
+      ],
+      "n": 12,
+      "p": 3,
+      "ranks": [
+        1,
+        3
+      ],
+      "s": 0,
+      "w": 2
+    },
+    {
+      "K": 16,
+      "N": 4,
+      "d": 9,
+      "k": 12,
+      "marks": [
+        3,
+        4,
+        5
+      ],
+      "n": 16,
+      "p": 4,
+      "ranks": [
+        1,
+        2
+      ],
+      "s": 0,
+      "w": 3
+    },
+    {
+      "K": 8,
+      "N": 6,
+      "d": 7,
+      "k": 12,
+      "marks": [
+        0,
+        8
+      ],
+      "n": 12,
+      "p": 5,
+      "ranks": [
+        2
+      ],
+      "s": 1,
+      "w": 3
+    },
+    {
+      "K": 10,
+      "N": 9,
+      "d": 9,
+      "k": 14,
+      "marks": [
+        0,
+        1,
+        2
+      ],
+      "n": 12,
+      "p": 3,
+      "ranks": [
+        2,
+        5
+      ],
+      "s": 1,
+      "w": 2
+    },
+    {
+      "K": 11,
+      "N": 7,
+      "d": 11,
+      "k": 15,
+      "marks": [
+        3,
+        1,
+        13
+      ],
+      "n": 11,
+      "p": 4,
+      "ranks": [
+        2,
+        4
+      ],
+      "s": 1,
+      "w": 3
+    },
+    {
+      "K": 10,
+      "N": 7,
+      "d": 12,
+      "k": 16,
+      "marks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "n": 11,
+      "p": 4,
+      "ranks": [
+        2,
+        4,
+        6
+      ],
+      "s": 0,
+      "w": 3
+    },
+    {
+      "K": 9,
+      "N": 8,
+      "d": 15,
+      "k": 19,
+      "marks": [
+        3,
+        1,
+        17
+      ],
+      "n": 12,
+      "p": 5,
+      "ranks": [
+        3,
+        5
+      ],
+      "s": 1,
+      "w": 4
+    }
+  ],
+  "counts": {
+    "all_starts": 117,
+    "cycle_damping": 29,
+    "dense_cases": 10,
+    "disjoint_pairs": 1780,
+    "distinct_pairs": 190868,
+    "flat_segments": 66,
+    "graphs": 42,
+    "marked_segments": 29,
+    "measured_tails": 19,
+    "mixed_cases": 5,
+    "mixed_multi_pairs": 512,
+    "mixed_triples": 3,
+    "nonnested_heads": 9,
+    "observation_cycles": 2849,
+    "pure_multi_pairs": 36,
+    "rank_cutoffs": 6,
+    "signed_diagonals": 60,
+    "single_pairs": 1232,
+    "single_steps": 19,
+    "uneven_blocks": 13,
+    "unused_vertices": 3
+  },
+  "max_absolute_or_excess": {
+    "diag_cycle_product": 3.383200023755083e-16,
+    "diag_damping": 3.9104838266427664e-16,
+    "diag_layer": 0.0,
+    "diag_step": 0.0,
+    "diag_trace": 0.0,
+    "flat_segment": 3.917030753635023e-15,
+    "inverse_residual": 9.95823874590843e-15,
+    "inverse_spread": 0.0,
+    "lifted_assignment": 5.3376635973315735e-18,
+    "marked_segment": 1.1672040280771531e-15,
+    "minimum_Q": 1.1102230246251565e-16,
+    "normalized_trace": 6.661338147750939e-16,
+    "rank_tail": 0.0,
+    "raw_norm": 0.0,
+    "root": 1.023663523509311e-16,
+    "signal_cost": 1.5885746224907264e-16,
+    "single_identity": 7.401486830834377e-17,
+    "step_contraction": 2.220446049250313e-16,
+    "total_segment": 0.0,
+    "whole_product": 2.8225472033882607e-15
+  },
+  "seed": 30123012,
+  "status": "pass",
+  "tolerance": 1e-08
+}

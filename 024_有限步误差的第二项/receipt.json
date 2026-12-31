@@ -1,0 +1,21 @@
+{
+  "name": "cyclic-edge-local.zip",
+  "sha256": "e2dc62f70b0b2729cb5b5db506e1cb1a61fc9879d7e79bc9ff63ee0bf36909e9",
+  "results": {
+    "files": 38,
+    "checks": [
+      "tables_test",
+      "audit_test",
+      "profile_test",
+      "cert_test"
+    ],
+    "equations": 453,
+    "tables": 23,
+    "rows": 368894,
+    "boundary_cases": 8,
+    "paired": 7,
+    "profile_tests": 16,
+    "peak": 135164,
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

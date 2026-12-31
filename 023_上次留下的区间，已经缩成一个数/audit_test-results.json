@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "cases": 23,
+  "rows": 190081,
+  "boundary_cases": 8,
+  "counted_rows": 190081,
+  "distinct_thresholds": 190081,
+  "ties": 0
+}

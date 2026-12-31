@@ -1,0 +1,20 @@
+{
+  "name": "cyclic-repair-local.zip",
+  "sha256": "4bb4401b74c0aead364668d0f2875edd15d54a422fd53faef7c27061fac9834f",
+  "results": {
+    "files": 46,
+    "checks": [
+      "tables_test",
+      "audit_test",
+      "counter_test",
+      "cert_test"
+    ],
+    "equations": 1182,
+    "tables": 8,
+    "rows": 298181,
+    "integer_cases": 4647,
+    "counterexamples": 8,
+    "peak": 223138,
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

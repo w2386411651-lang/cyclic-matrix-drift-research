@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "counts": {
+    "partitions": 1023,
+    "windows": 45062,
+    "shifted": 20485,
+    "embedded_lengths": 666,
+    "embedded_windows": 97902
+  }
+}

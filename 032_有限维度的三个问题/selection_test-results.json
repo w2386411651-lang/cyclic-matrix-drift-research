@@ -1,0 +1,26 @@
+{
+  "status": "pass",
+  "seed": 301226,
+  "tolerance": 1e-08,
+  "counts": {
+    "exact_strong_example": 1,
+    "strong_envelopes": 30,
+    "exact_F2_upper": 3,
+    "F6_points": 74088,
+    "ui_grid": 540,
+    "finite_web": 10,
+    "layouts": 840,
+    "terminal_strict": 361,
+    "rank_kill": 92,
+    "uneven": 49,
+    "blocks": 50
+  },
+  "max_absolute_or_excess": {
+    "F6": 0.0,
+    "web_values": 4.440892098500626e-16,
+    "frontier_dp": 0.0,
+    "block_contraction": 0.0,
+    "block_spread": 0.0,
+    "block_tail": 0.0
+  }
+}

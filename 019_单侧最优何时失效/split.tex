@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={When one-sided optimality fails},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.1pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.1pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 单侧最优何时失效}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 变权重的双表优化 \quad / \quad 研究手稿}\par\vspace{15pt}
+{\cf 单侧最优何时失效}\par\smallskip
+{\cc\color{accent} 行数受限时，第二侧能提前发挥作用}\par\vspace{14pt}
+\sect{一个能直接核验的反例}
+把有限的行数分给两侧。每次检查，以覆盖更远的一侧为准，成本却要算两侧的总和。若把全部行都给同一侧，就能集中投入。分出一行能否得到更高的分数？\par
+取参数 $r=4$，总共 103 行。即使允许单侧方案自由选择所有行长和斜率，也赢不了下面这个只分出一行的方案。\par
+\medskip
+\begingroup\setlength{\unitlength}{1pt}
+\begin{picture}(455,116)
+\put(0,94){\makebox(125,14)[l]{\cb 全部 103 行给左侧}}
+\put(0,69){\color{accent}\linethickness{9pt}\line(1,0){230}}
+\put(255,60){\makebox(170,18)[l]{最多 $11.002251040205$}}
+\put(0,27){\makebox(185,14)[l]{\cb 左侧 102 行，右侧 1 行}}
+\put(0,6){\color{accent}\linethickness{9pt}\line(1,0){227.77}}
+\put(227.77,6){\color[HTML]{C35B22}\linethickness{9pt}\line(1,0){2.23}}
+\put(255,-3){\makebox(180,18)[l]{至少 $11.002253225073$}}
+\end{picture}\par\endgroup
+{\cnsmall\color{graytext} 横条表示行数分配。显示的上界向上舍入，下界向下舍入。}\par
+\sect{为什么看极限会漏掉这一点}
+允许任意增加行数时，单侧与双侧能逼近的最高分在 $r=4$ 处相同。可一旦限定行数，即使行数已经很大，分一行给第二侧仍能严格胜出。两者之差会趋于零。\par
+\sect{推广到哪些参数}
+不限制行数时，两侧严格优于单侧的精确条件为 $r>5.033610469\ldots$。刚越过这一点时，优势按超出量的三次方增长。原来的三维矩阵问题对应 $r=7/3$，此前的单侧最优结论仍成立。\par
+\medskip
+{\cnsmall\color{graytext} 第 06 节证明分界，第 10 节说明有限行的优势，第 12 节列出五个反例。}\par
+\vfill
+{\cnsmall\color{graytext} 完整推导见附录甲至丙。公式仅在本地交付。}\par\page{01}{主要结论}{有限行的最优选择会被极限掩盖}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 先说明两个操作}
+
+在相同的总行数限制下，方案可以集中在一侧，也可以分到两侧。每次检查时按覆盖较长的一侧算，耗费则两侧相加。前稿《有限步的单侧最优解》研究 $r=7/3$，其中 $r-1$ 是每增加一单位目标长度所获的分数。本稿让 $r>1$ 连续变化。
+
+记 $U_G(r)$ 为允许用两张表时的最高分，$V_G(r)$ 为只用一张表时的最高分。合计至多 $G-1$ 行。下标 $\infty$ 表示对任意有限行数取上确界。
+
+\badge{定理一。} 在 $r>2$ 内定义唯一根
+\[
+ r_0+1/r_0=2+2\log r_0,\qquad
+ r_0=5.0336104693577363\ldots .                                     \tag{P1}
+\]
+则对所有 $r>1$，
+\[
+ U_\infty(r)=V_\infty(r)\quad\Longleftrightarrow\quad r\le r_0 .
+                                                                    \tag{P2}
+\]
+从右侧接近 $r_0$，两者之差按 $(r-r_0)^3$ 起步。第 09 节给出系数。
+
+\sect{2\quad 限定行数后再比较}
+
+\badge{定理二。} 定义 $r_c=3.512862417\ldots$ 为 $r=1+2\log r$ 在 $r>2$ 内的根。若固定 $r_c<r\le r_0$，则对所有充分大的有限 $G$，均有 $U_G(r)>V_G(r)$。只给第二张表一行就能得到严格优势。尽管如此，两者极限相等。
+
+证明见第 10 节和离线版附录乙。第 12 节另给五个能直接核实的有限实例。这里 $r_c$ 是通过一种构造得到的充分条件边界，尚未证明它是全部有限布局的临界值。
+\par\endgroup
+\page{02}{双表与单表}{同时保留正门槛和负门槛}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 行的计分方式}
+
+每张表从 0 开始，依次排入长度为正的行。各行内斜率 $V$ 是非负常数，表尾延拓为零。对任一表分别定义
+\[
+ B(s)=\int_0^s V,\quad H(s)=\int_0^s V^2,\quad E=H(\infty),\qquad
+ Z(s)=\frac{(1+B(s))^2}{s}-H(s).
+\]
+给定实数 $z$，将所有右端点满足 $Z>z$ 的行长相加得 $Q(z)$。门槛等于 $z$ 的行不计。因 $Z'=-((1+B)/s-V)^2$ 几乎处处成立，合格的行总是前缀。
+
+用 $A,B$ 作表号。空表的行数、能量和合格长度均为零。置 $m=\min(E_A,E_B)$。选择 $X\ge0$，全稿的优化问题为
+\[
+ \begin{aligned}
+ \qcc{最大化}\quad &(r-1)X-E_A-E_B,\\
+ \qcc{条件}\quad &\max(Q_A(z),Q_B(z))\ge X-z\quad(z>-m).
+ \end{aligned}                                                       \tag{P3}
+\]
+
+\sect{2\quad 为什么检查范围会改变结论}
+
+只用一侧时，另一侧为空，故只须检查 $z>0$。两表都有正能量时，右端长度即使达到 $X$ 也未必足够。令 $z$ 从上方趋近 $-m$，可知至少一张表要伸到 $X+m$。下文的分表构造保留了这段额外长度。
+
+前稿把 $r=7/3$ 的最高分乘 $\sqrt3$，用于三维矩阵分配问题。本文所有数值都使用 (P3) 的单位，不乘 $\sqrt3$。改变 $r$ 是对表模型的数学推广。没有预设其他取值也对应同一矩阵问题。
+\par\endgroup
+\page{03}{连续覆盖}{用一个单调量衡量连续覆盖的成本}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 为什么可以用连续斜率}
+
+允许每侧斜率为非负平方可积函数。写
+\[
+ M(s)=\frac{1+B(s)}s,\qquad \delta(s)=Z(s)+s-X,\qquad T=X+m .
+\]
+对 $0<s<T$ 取 $z=X-s$。由有限表的前缀性质，再由连续性令 $s\uparrow T$，在 $0<s\le T$ 处至少有一侧满足 $\delta(s)\ge0$。称这一侧覆盖 $s$。
+
+反向给两侧在 $[0,T]$ 上使用相同网格，格宽至多为 $h<X$，每格换成平均斜率并删去尾部。节点上 $B$ 不变，$H$ 不增，故 $Z$ 不减。两侧最小能量降至 $m'\le m$。取 $X'=X-h$。若 $z>-m'$ 且 $u=X'-z>0$，在不小于 $u$ 的首个节点 $s$ 选覆盖该节点的一侧。因 $s-u<h$，该侧有 $Z_{\rm new}(s)\ge X-s>z$，长度足够。只用一侧时保留另一侧为空。因此求不限制行数的上确界时，两种表述相同。
+
+\sect{2\quad 覆盖区间上的下界}
+
+置 $v=M-V$。由 $M'=-v/s,\ \delta'=1-v^2$，有
+\[
+ \frac{d}{ds}\left(M-\frac{\delta}{2s}+\log s\right)
+       =\frac{(v-1)^2}{2s}+\frac{\delta}{2s^2}.                       \tag{P4}
+\]
+若一侧覆盖 $[1,S]$，括号内的量不减。由柯西不等式 $Z\le2M-1/s$，在 1 处该量至少为 $X/2$。因此 $M(S)\ge X/2-\log S+\delta(S)/(2S)$。
+
+记 $R=e^{X/2-1}$。当 $1\le S\le R$ 时，$X/2-\log S\ge1$，代入 $H(S)=SM(S)^2-X+S-\delta(S)$ 得
+\[
+ E\ge H(S)\ge A(X,S):=S\left[1+(X/2-\log S)^2\right]-X.            \tag{P5}
+\]
+\par\endgroup
+\page{04}{单侧成本}{只用一侧时，哪里应该停下来}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 达到下界的斜率}
+
+对 $X\le2$，零斜率已连续覆盖到 $X$，因为 $s+1/s\ge2$。以下取 $X>2$。对任意 $1\le S\le R$，选
+\[
+ V(s)=
+ \begin{cases}
+ X/2-1,&0<s\le1,\\
+ X/2-1-\log s,&1<s\le S,\\
+ 0,&s>S .
+ \end{cases}
+\]
+首段 $\delta=(s-1)^2/s$，中段 $M=X/2-\log s,\ \delta=0$，能量正好为 $A(X,S)$。若 $S=R$，此后 $\delta=(s-R)^2/s$，可继续覆盖。以 $S=\min(X,R)$ 代入 (P5)，固定 $X$ 的单表最小能量为
+\[
+ E_1(X)=
+ \begin{cases}
+ 2R-X,&2<X\le r_1,\\
+ X(X/2-\log X)^2,& X\ge r_1 ,
+ \end{cases}                                                       \tag{P6}
+\]
+其中 $r_1=5.3566939800333213\ldots$ 由 $r_1=2+2\log r_1$ 确定。
+
+\sect{2\quad 加上计分权重}
+
+$E_1$ 在 $X>2$ 严格凸。首段导数为 $R-1$，后段令 $p=X/2-\log X$，导数为 $p(p+X-2)$，二者在接合处相等。故最优 $X$ 唯一，随 $r$ 严格增加。
+
+若 $1<r\le r_1$，最优 $X=2+2\log r$，$V_\infty(r)=2r\log r$。若 $r>r_1$，取后段导数等于 $r-1$ 的根代入即可。
+
+第 01 节的 $r_0$ 小于 $r_1$。记 $X_0=r_0+1/r_0$，$E_0=2r_0-X_0$。在 $r=r_0$ 时单侧最优长度为 $X_0$，恰有 $R=r_0$。
+\par\endgroup
+\page{05}{谁来覆盖中段}{能量较小的一侧能在哪些地方接手}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 单点下界}
+
+考虑 $X>2$。若一侧覆盖 $s$，由 $Z(s)\le1/s+2\sqrt{E/s}$ 可知
+\[
+ E\ge g(X,s):=\frac{s}4\,(X-s-1/s)_+^2 .
+\]
+定义 $s_+=(X+\sqrt{X^2-4})/2$。在 $[1,s_+]$ 内，$g$ 先增后减，唯一峰值点满足 $3s-1/s=X$。并且
+\[
+ g(X,X/2)/g(X,1)=(X+2)^2/(8X)>1.
+\]
+若 $m<g(X,1)$，在 $[X/2,s_+]$ 上有唯一 $S$ 使 $g(X,S)=m$。整段 $[1,S)$ 均有 $g>m$，所以能量较高的一侧必须独自覆盖到 $S$，端点由连续性得到。无论其他区间如何交替，两侧总能量都满足
+\[
+ E_A+E_B\ge A(X,\min(S,R))+g(X,S).                                 \tag{P7}
+\]
+
+\sect{2\quad 两侧能量都不小的情形}
+
+若 $m\ge g(X,1)$ 且 $X\le X_0$，则 $E_A+E_B\ge 2g(X,1)\ge2R-X$。最后一步令 $x=X/2-1$，即 $1+x+x^2\ge e^x$。由幂级数，$(e^x-1-x)/x^2$ 递增，在 $x=\log r_0$ 仍小于 1。
+
+若 $m\ge g(X,1)$ 且 $X\ge X_0$，一侧还必须覆盖 2。因此
+\[
+ E_A+E_B\ge (X-2)^2/4+(X-5/2)^2/2>E_0+6(X-X_0).                   \tag{P8}
+\]
+减去右端的二次式在 $X=19/3$ 最小，下界仍大于 $0.59$。因此对 $r\le7$，此类方案不能超过在 $X_0$ 使用单表的分数。
+\par\endgroup
+\page{06}{精确分界}{分界值为何由这一条方程决定}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 分界左侧的统一上界}
+
+只需处理 (P7)。设 $c=X/2-1-\log s,\ w=(X-s-1/s)/2$。在 $X/2\le s\le\min(R,s_+)$ 且 $s\le r_0$ 时，
+\[
+ 0\le c\le w,\qquad
+ \partial_s(A+g)=c^2+w^2-(s-1/s)w\le w(X-2s)\le0 .               \tag{P9}
+\]
+这里 $c-w=(s+1/s)/2-1-\log s$，从 1 起先减后增，在 $r_0$ 再次为零。
+
+若 $X\le X_0$，则 $R\le s_+$ 且 $R\le r_0$。当 $S<R$ 时由 (P9) 将 $S$ 右移到 $R$ 只会降低下界。当 $S\ge R$ 时直接用 (P7)。两种情形的能量均至少为 $2R-X$。
+
+若 $X\ge X_0$，则 $R,s_+\ge r_0$。当 $S<r_0$ 时由 (P9) 右移到 $r_0$。否则用 $\partial_s A=c^2\ge0$。两种情形都得到
+\[
+ E_A+E_B\ge A(X,r_0)=E_0+(r_0-1)(X-X_0)+\frac{r_0}4(X-X_0)^2.    \tag{P10}
+\]
+结合 (P8)，当 $r\le r_0$ 时，$X\ge X_0$ 的方案无法胜过 $X_0$ 的单表。其余长度也已排除严格改善。
+
+\sect{2\quad 分界右侧的严格改善}
+
+当 $r>r_0$，取单表最优长度 $X>X_0$。此时 $s_+<\min(X,R)$。把第 04 节的第一侧截到 $s_+$，第二侧取零斜率覆盖至 $X$。因 $s+1/s\ge X$ 在 $s\ge s_+$ 成立，覆盖无缺口。第二侧能量为零，第一侧严格节省了正斜率段。按第 03 节离散化仍可保留严格优势。至此证明 (P2)。
+\par\endgroup
+\page{07}{分界附近}{在临界点附近求出双侧最优值}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 把搜索压缩到一个小区间}
+
+本节至第 09 节取 $r_0<r\le7$。令 $b=6.8$。对 $X\ge b$，由 $r_0-1+r_0(b-X_0)/4>6$ 可知 (P10) 严格高于 $E_0+6(X-X_0)$。(P8) 也满足该界。故只需考虑 $X_0\le X\le b$ 且 $m<g(X,1)$。更短的 $X$ 至多给出 $X_0$ 的单表得分，单表在 $X_0$ 处仍可严格提高得分。
+
+由 (P7)、(P9) 和 $R\ge s_+$，令
+\[
+ F(X,s)=A(X,s)+g(X,s)=s[1+(1+c)^2+w^2]-X .
+\]
+其中 $c,w$ 仍如第 06 节。若 $S<r_0$ 可把下界移到 $r_0$。故总能量至少为
+\[
+ J(X)=\min_{r_0\le s\le s_+} F(X,s).                                \tag{P11}
+\]
+
+\sect{2\quad 每个候选都能实现}
+
+第一侧按第 04 节截到 $s$。第二侧在 $[0,s]$ 取常斜率 $w$，之后为零，恰好在 $s$ 处满足 $\delta_B(s)=0$。在所需范围内 $0\le w\le0.8$，$1/s\le0.2$。对于 $y\ge s$，
+\[
+ \delta'_B(y)=1-(1+sw)^2/y^2\ge 1-(w+1/s)^2\ge0.
+\]
+因此第二侧独自覆盖全部后段，包括因能量而多出的负门槛。能量正好为 $F(X,s)$。即便其中某个候选不属于用于证明下界的能量分支，它依然给出真实可行值。
+
+由此 $U_\infty(r)$ 等于 $(r-1)X-J(X)$ 在 $[X_0,b]$ 的最大值。
+\par\endgroup
+\page{08}{最优分工}{最优交接点由两条方程确定}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 严格凸性}
+
+写 $d_s=s-1/s$，$h=c-w\ge0$。直接求导得
+\[
+ \begin{gathered}
+ F_s=c^2+w^2-d_s w,\qquad F_X=s(1+c+w)-1,\\
+ F_{XX}=s,\quad F_{Xs}=c+w-d_s/2,\quad
+ F_{ss}=d_s^2/(2s)-2w-2c/s .
+ \end{gathered}
+\]
+故二阶导矩阵的行列式为
+\[
+ d_s^2/4+(d_s-2)h-(2+2/s)w-(c+w)^2 .
+\]
+在 (P11) 的范围内，$d_s\ge4.8$ 且 $c,w\in[0,0.8]$，所以上式至少为 $5.76-1.92-2.56>0$。可行域由 $X\ge s+1/s$、$s\ge r_0$、$X\le b$ 围成，是凸集。故最优点唯一。
+
+\sect{2\quad 怎样复算}
+
+当 $X>X_0$ 时，左端 $s=r_0$ 有 $F_s=w(X-2r_0)<0$，右端 $s=s_+$ 有 $F_s=c^2>0$。长度两端已在第 07 节排除。于是唯一的内点满足
+\[
+ \boxed{r=s(1+c+w),\qquad c^2+w^2=(s-1/s)w.}                       \tag{P12}
+\]
+在 $s$ 固定时令 $h=(s+1/s)/2-1-\log s$，由第一式解出
+\[
+ c=(r/s-1+h)/2,\qquad w=c-h,\qquad X=s+1/s+2w .
+\]
+第二式化为一元求根。验根时需要同时检查 $s\ge r_0$、$w\ge0$、$X\le b$。此处的唯一性只指这对最优参数。第 07 节已给出一组达到该值的连续斜率。
+\par\endgroup
+\page{09}{三次增益}{刚越过分界时，收益为什么特别小}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 先固定目标长度}
+
+只看 $X=X_0+\epsilon$，$\epsilon>0$ 充分小。此时 $R<X$。令 $s=s(X)$ 为 (P11) 的极小点。在 $(X_0,r_0)$ 处 $F_{ss}>0$，故这一支向右光滑延拓。因 $h=c-w=O(\epsilon)$，由 $F_s=0$ 有
+\[
+ w(d_s-2c)=h^2,\qquad w=O(\epsilon^2),\qquad s=s_++O(\epsilon^2).
+\]
+设 $\alpha=r_0/2-1/(1-1/r_0^2)>0$，则 $R-s=\alpha\epsilon+O(\epsilon^2)$。把第一侧节省的能量减去第二侧的成本，得
+\[
+ \begin{aligned}
+ E_1(X)-J(X)
+   &=\int_s^R\log^2(R/y)\,dy-sw^2\\
+   &=\frac{\alpha^3}{3r_0^2}\epsilon^3+O(\epsilon^4).
+ \end{aligned}
+\]
+节省的区间宽度与 $\epsilon$ 同阶，但这段内原有斜率也与 $\epsilon$ 同阶，能量需要对斜率平方积分。
+
+\sect{2\quad 再优化目标长度}
+
+设 $\eta=r-r_0>0$。单表最优长度为 $X_1=2+2\log r=X_0+2\eta/r_0+O(\eta^2)$。上一小节的展开来自光滑函数，故两条成本曲线的导数之差为 $O(\epsilon^2)$。又 $E_1''(X_0)=r_0/2>0$，因此 (P12) 的最优长度为 $X_1+O(\eta^2)$，相对固定 $X_1$ 只多得 $O(\eta^4)$。于是
+\[
+ \boxed{U_\infty-V_\infty=
+ \frac{(1-2/(r_0-1/r_0))^3}{3r_0^2}\,\eta^3+O(\eta^4).}             \tag{P13}
+\]
+三次项系数约为 $0.00265203351845$。$r=5.04$ 时，增益为 $6.91597902\ldots\times10^{-10}$。
+\par\endgroup
+\page{10}{有限行反转}{只分出最后一行就能改变结果}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 有限行的收益下界}
+
+令 $L=\log r$，$D=2+2L$，$d=D-r$，$d_1=d-1/D$。对固定的 $r_c<r\le r_0$，有 $1>d\ge1/r>1/D$。离线版附录乙证明
+\[
+ \liminf_{G\to\infty} G^2\,(U_G-V_G)
+       \ge \frac{rL^2(1-d^2)}{d\,d_1}>0 .                           \tag{P14}
+\]
+同时由 (P2)，$U_G-V_G\to0$。两者不矛盾。有限行下，分出最后一行的收益可以严格为正，同时随着行数增加逐渐消失。这里不声称差值单调。
+
+\sect{2\quad 证明用到的关键恒等式}
+
+将单表解按末端向前排列，设 $y_0=t,\ y_K=0$，其余 $0\le y_j<1$，且 $\prod_{j=1}^{K-1}(1-y_j^2)=1/P$。令 $q_j=(1+y_{j-1})(1-y_j)$。逐项相乘和相加可得
+\[
+ \sum_{j=1}^K y_{j-1}y_j
+ = t+\log\frac{P}{1+t}-\sum_{j=1}^K(q_j-1-\log q_j).
+\]
+附录乙用这条恒等式和递推 $y\mapsto(y+a^2)/(1+y)$，把固定末项下的最优和估计到指数小的误差。把第一侧的行数减一，主损失为 $rL^2/G^2$。第二侧允许单独确定末端，收益主项为 $r^2L^2(1/d_1-1/d)/G^2$。两项作差即得 (P14)。
+
+第二侧节点强制满足 $s_B\ge X+E_B$。该条件足以保留原始负门槛。附录乙第 05 部分从最大点恢复实际斜率和严格节点顺序，避免将一个上界误当成可行解。
+\par\endgroup
+\page{11}{证书原理}{怎样证明一个有限反例确实胜出}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 所有单表的统一上界}
+
+设 $k=G-1$。前稿 (F1) 的单表部分适用于任意 $r>1$。取正数 $x_i<1$，$P=\prod_{i=1}^k(1-x_i)^{-1}<r$，末项 $x_{k+1}=r-P$。写 $z_i=\sqrt{x_i}$，$z_0=0$，$B=2\sum_{i=1}^k z_i z_{i+1}$。令
+\[
+ g_i=\frac{z_{i-1}+z_{i+1}}{z_i}(1-x_i),\qquad
+ g_{k+1}=Pz_k/z_{k+1}-B,\qquad \eta=\max g_i-\min g_i .
+\]
+第一式只到 $k$。则
+\[
+ PB\le V_G\le PB+r\log(r)\,\eta .                                  \tag{P15}
+\]
+事实上换成 $p_i=-\log(1-x_i)$，末项 $p_{k+1}=\log(r/P)$。其和为 $\log r$。取任一对照点 $p'$，将相应各量加撇号。函数 $B'-(PB/r)e^{p'_{k+1}}$ 对 $p'$ 凹，在试探点为零，梯度正是 $g$。其切平面增量至多为 $\eta\log r$，乘以 $P'\le r$ 即得 (P15)。
+
+\sect{2\quad 给出实际双表的下界}
+
+第一侧用 $k-1$ 行，节点 $0=s_0<s_1<\cdots<s_{k-1}$。第二侧仅一行，长 $t$，斜率 $v$。取
+\[
+ X=\min\left\{\min_{i<k,\ i\ge1}(s_{i-1}+Z_A(s_i)),\
+             s_{k-1}+1/t+2v,\ t-tv^2\right\}.
+\]
+证书逐例检查 $s_{k-1}<X<t$ 及每个门槛跳点。正门槛由首个长度不小于 $X-z$ 的节点保证，负门槛由 $t\ge X+E_B$ 保证。全部输入均以整数除以 $10^{14}$ 表示，原始约束使用有理数逐项比较。
+\par\endgroup
+\page{12}{复算结果}{有限行的反例和无限行的分界}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 相同行数下比较两种方案}
+
+每一行都向上舍入单表上界，向下舍入双表可行值。两列之间的严格不等号证明了反转。这些是已验证的例子，未断言它们是对应参数下的最小反例。
+\[
+ \begin{array}{r r|r r}
+ r& k& \qcc{单表上界}& \qcc{双表下界}\\ \hline
+ 5&46&15.769328441068&15.769442280853\\
+ 4&103&11.002251040205&11.002253225073\\
+ 4&128&11.020347401577&11.020402202117\\
+ 19/5&200&10.107228963918&10.107241368266\\
+ 18/5&512&9.210044950382&9.210045092883
+ \end{array}
+\]
+以 $r=4,\ k=103$ 为例，第二张表只用一行，能量约 $0.000005601$，仍能提高得分。相反，只有两行时，对所有 $r>1$，拆成一边一行都不能最优。附录甲分两种能量排序证明了这一点。
+
+\sect{2\quad 任意有限行的上确界}
+
+用 (P6)、(P12) 求解。下表给出交接位置和最优目标长度，最后一列列出 $U_\infty-V_\infty$ 的上下界。其中 $s,X$ 的数值截取小数点后 6 位。
+\[
+ \begin{array}{r|rr|rr}
+ r&s&X&\qcc{增益下界}&\qcc{增益上界}\\ \hline
+ 5.04&5.036251&5.234812&0.000000000691&0.000000000692\\
+ 5.1&5.060898&5.258515&0.000000773557&0.000000773558\\
+ 5.25&5.121306&5.316823&0.000026588076&0.000026588077\\
+ 5.5&5.218409&5.411172&0.000254498346&0.000254498347\\
+ 6&5.400766&5.590456&0.001554065149&0.001554065150\\
+ 6.5&5.569667&5.758976&0.003838009047&0.003838009048\\
+ 7&5.727291&5.918408&0.006995314972&0.006995314973
+ \end{array}
+\]
+所有上界和下界均为模型的原始得分差或得分，未换算成百分比。离线核验程序还给出了更细的端点。
+\par\endgroup
+\page{13}{结论边界}{哪些结论可以推广}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 权重很大时}
+
+写 $\Gamma=r-1$。附录丙证明，在允许任意有限行时，
+\[
+ \begin{aligned}
+ U_\infty(r)&=\frac4{3\sqrt3}\Gamma^{3/2}+\Gamma\log\Gamma
+          +\left(\frac23\log 2-\log 3\right)\Gamma
+          +O(\sqrt{\Gamma}\log^2\Gamma),\\
+ U_\infty(r)-V_\infty(r)
+    &=\frac{\Gamma}3\log(\Gamma/12)+O(\sqrt{\Gamma}\log^2\Gamma).
+ \end{aligned}                                                      \tag{P16}
+\]
+两者之差随权重增大而趋于无穷，相对差却趋于零。式中 12 只来自展开的常数项。真正开始出现严格优势的分界由 (P1) 给出。
+
+在足够大的固定 $X$ 下，附录丙允许两侧任意交替，再证明交接一次即可实现连续最优。留给第二侧的正门槛区间宽度是 $2\log X+2-2\log4+O(\log X/X)$。证明使用了负门槛，不能直接移用到删去这一条件的问题。
+
+\sect{2\quad 尚未解决的问题}
+
+对所有 $r>1$，本文判断了 $U_\infty$ 与 $V_\infty$ 是否相等。第 07 至 08 节还在 $r_0<r\le7$ 内给出最优参数方程。尚未给出一般中间权重的统一取值公式，也未确定每种行数下第一次反转的最小权重。
+
+前稿的 $r=7/3$ 仍满足每个有限步数下单表最优。本文不主张对所有矩阵维数或实际设备均有相同现象。附录甲、乙、丙随离线版提供，分别给出两行排除、长链构造与大权重分析。
+
+研究、仅在本地交付，未经独立同行评审，未核实文献优先权。
+\par\endgroup
+\end{document}

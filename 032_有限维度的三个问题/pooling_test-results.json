@@ -1,0 +1,103 @@
+{
+  "status": "pass",
+  "counts": {
+    "large_blocks": 12,
+    "holder_columns": 1679,
+    "within_block_right": 676,
+    "rank_inequalities": 1816,
+    "pooled_cases": 200,
+    "shift_coefficients": 360,
+    "rounding": 200
+  },
+  "seed": 300126,
+  "tolerance": 1e-08,
+  "max_absolute_or_excess": {
+    "stationary": 0.0
+  },
+  "costs": [
+    {
+      "power": 1,
+      "block": 209,
+      "guaranteed_ratio": "10.01069838",
+      "scaled_cost": "9.6051340655",
+      "three_terms": "6.0933545317"
+    },
+    {
+      "power": 2,
+      "block": 14118,
+      "guaranteed_ratio": "100.00304022",
+      "scaled_cost": "11.2043436566",
+      "three_terms": "9.4356603955"
+    },
+    {
+      "power": 3,
+      "block": 1252833,
+      "guaranteed_ratio": "1000.00011247",
+      "scaled_cost": "13.5888620585",
+      "three_terms": "12.3464431507"
+    },
+    {
+      "power": 4,
+      "block": 118228359,
+      "guaranteed_ratio": "10000.00000075",
+      "scaled_cost": "16.0560692921",
+      "three_terms": "15.0805513524"
+    },
+    {
+      "power": 5,
+      "block": 11424809816,
+      "guaranteed_ratio": "100000.00000187",
+      "scaled_cost": "18.5285877069",
+      "three_terms": "17.7178517723"
+    },
+    {
+      "power": 8,
+      "block": 10860592483076183,
+      "guaranteed_ratio": "100000000.00000000",
+      "scaled_cost": "25.8814570935",
+      "three_terms": "25.3306124952"
+    },
+    {
+      "power": 10,
+      "block": 106807917852086534846,
+      "guaranteed_ratio": "10000000000.00000000",
+      "scaled_cost": "30.7291698782",
+      "three_terms": "30.2704980081"
+    },
+    {
+      "power": 12,
+      "block": 1056312419738107443062468,
+      "guaranteed_ratio": "1000000000000.00000000",
+      "scaled_cost": "35.5440156178",
+      "three_terms": "35.1491505293"
+    },
+    {
+      "power": 16,
+      "block": 104184577095300901062626642365925,
+      "guaranteed_ratio": "10000000000000000.00000000",
+      "scaled_cost": "45.1025598666",
+      "three_terms": "44.7910140100"
+    },
+    {
+      "power": 20,
+      "block": 10332923905743032035104352610677631988708,
+      "guaranteed_ratio": "100000000000000000000.00000000",
+      "scaled_cost": "54.5951087781",
+      "three_terms": "54.3360697089"
+    },
+    {
+      "power": 30,
+      "block": 1022032910788269541422499668707400319549382359804985819453296,
+      "guaranteed_ratio": "1000000000000000000000000000000.00000000",
+      "scaled_cost": "78.1549775955",
+      "three_terms": "77.9701183010"
+    },
+    {
+      "power": 40,
+      "block": 101646447952843588607371862514589390427866737756495334359649836747451705196556049,
+      "guaranteed_ratio": "10000000000000000000000000000000000000000.00000000",
+      "scaled_cost": "101.5727464916",
+      "three_terms": "101.4274923396"
+    }
+  ]
+}

@@ -1,0 +1,1015 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={When one-sided optimality fails},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.1pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.1pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 单侧最优何时失效}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 变权重的双表优化 \quad / \quad 研究手稿}\par\vspace{15pt}
+{\cf 单侧最优何时失效}\par\smallskip
+{\cc\color{accent} 行数受限时，第二侧能提前发挥作用}\par\vspace{14pt}
+\sect{一个能直接核验的反例}
+把有限的行数分给两侧。每次检查，以覆盖更远的一侧为准，成本却要算两侧的总和。若把全部行都给同一侧，就能集中投入。分出一行能否得到更高的分数？\par
+取参数 $r=4$，总共 103 行。即使允许单侧方案自由选择所有行长和斜率，也赢不了下面这个只分出一行的方案。\par
+\medskip
+\begingroup\setlength{\unitlength}{1pt}
+\begin{picture}(455,116)
+\put(0,94){\makebox(125,14)[l]{\cb 全部 103 行给左侧}}
+\put(0,69){\color{accent}\linethickness{9pt}\line(1,0){230}}
+\put(255,60){\makebox(170,18)[l]{最多 $11.002251040205$}}
+\put(0,27){\makebox(185,14)[l]{\cb 左侧 102 行，右侧 1 行}}
+\put(0,6){\color{accent}\linethickness{9pt}\line(1,0){227.77}}
+\put(227.77,6){\color[HTML]{C35B22}\linethickness{9pt}\line(1,0){2.23}}
+\put(255,-3){\makebox(180,18)[l]{至少 $11.002253225073$}}
+\end{picture}\par\endgroup
+{\cnsmall\color{graytext} 横条表示行数分配。显示的上界向上舍入，下界向下舍入。}\par
+\sect{为什么看极限会漏掉这一点}
+允许任意增加行数时，单侧与双侧能逼近的最高分在 $r=4$ 处相同。可一旦限定行数，即使行数已经很大，分一行给第二侧仍能严格胜出。两者之差会趋于零。\par
+\sect{推广到哪些参数}
+不限制行数时，两侧严格优于单侧的精确条件为 $r>5.033610469\ldots$。刚越过这一点时，优势按超出量的三次方增长。原来的三维矩阵问题对应 $r=7/3$，此前的单侧最优结论仍成立。\par
+\medskip
+{\cnsmall\color{graytext} 第 06 节证明分界，第 10 节说明有限行的优势，第 12 节列出五个反例。}\par
+\vfill
+{\cnsmall\color{graytext} 完整推导见附录甲至丙。公式仅在本地交付。}\par\page{01}{主要结论}{有限行的最优选择会被极限掩盖}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 先说明两个操作}
+
+在相同的总行数限制下，方案可以集中在一侧，也可以分到两侧。每次检查时按覆盖较长的一侧算，耗费则两侧相加。前稿《有限步的单侧最优解》研究 $r=7/3$，其中 $r-1$ 是每增加一单位目标长度所获的分数。本稿让 $r>1$ 连续变化。
+
+记 $U_G(r)$ 为允许用两张表时的最高分，$V_G(r)$ 为只用一张表时的最高分。合计至多 $G-1$ 行。下标 $\infty$ 表示对任意有限行数取上确界。
+
+\badge{定理一。} 在 $r>2$ 内定义唯一根
+\[
+ r_0+1/r_0=2+2\log r_0,\qquad
+ r_0=5.0336104693577363\ldots .                                     \tag{P1}
+\]
+则对所有 $r>1$，
+\[
+ U_\infty(r)=V_\infty(r)\quad\Longleftrightarrow\quad r\le r_0 .
+                                                                    \tag{P2}
+\]
+从右侧接近 $r_0$，两者之差按 $(r-r_0)^3$ 起步。第 09 节给出系数。
+
+\sect{2\quad 限定行数后再比较}
+
+\badge{定理二。} 定义 $r_c=3.512862417\ldots$ 为 $r=1+2\log r$ 在 $r>2$ 内的根。若固定 $r_c<r\le r_0$，则对所有充分大的有限 $G$，均有 $U_G(r)>V_G(r)$。只给第二张表一行就能得到严格优势。尽管如此，两者极限相等。
+
+证明见第 10 节和离线版附录乙。第 12 节另给五个能直接核实的有限实例。这里 $r_c$ 是通过一种构造得到的充分条件边界，尚未证明它是全部有限布局的临界值。
+\par\endgroup
+\page{02}{双表与单表}{同时保留正门槛和负门槛}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 行的计分方式}
+
+每张表从 0 开始，依次排入长度为正的行。各行内斜率 $V$ 是非负常数，表尾延拓为零。对任一表分别定义
+\[
+ B(s)=\int_0^s V,\quad H(s)=\int_0^s V^2,\quad E=H(\infty),\qquad
+ Z(s)=\frac{(1+B(s))^2}{s}-H(s).
+\]
+给定实数 $z$，将所有右端点满足 $Z>z$ 的行长相加得 $Q(z)$。门槛等于 $z$ 的行不计。因 $Z'=-((1+B)/s-V)^2$ 几乎处处成立，合格的行总是前缀。
+
+用 $A,B$ 作表号。空表的行数、能量和合格长度均为零。置 $m=\min(E_A,E_B)$。选择 $X\ge0$，全稿的优化问题为
+\[
+ \begin{aligned}
+ \qcc{最大化}\quad &(r-1)X-E_A-E_B,\\
+ \qcc{条件}\quad &\max(Q_A(z),Q_B(z))\ge X-z\quad(z>-m).
+ \end{aligned}                                                       \tag{P3}
+\]
+
+\sect{2\quad 为什么检查范围会改变结论}
+
+只用一侧时，另一侧为空，故只须检查 $z>0$。两表都有正能量时，右端长度即使达到 $X$ 也未必足够。令 $z$ 从上方趋近 $-m$，可知至少一张表要伸到 $X+m$。下文的分表构造保留了这段额外长度。
+
+前稿把 $r=7/3$ 的最高分乘 $\sqrt3$，用于三维矩阵分配问题。本文所有数值都使用 (P3) 的单位，不乘 $\sqrt3$。改变 $r$ 是对表模型的数学推广。没有预设其他取值也对应同一矩阵问题。
+\par\endgroup
+\page{03}{连续覆盖}{用一个单调量衡量连续覆盖的成本}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 为什么可以用连续斜率}
+
+允许每侧斜率为非负平方可积函数。写
+\[
+ M(s)=\frac{1+B(s)}s,\qquad \delta(s)=Z(s)+s-X,\qquad T=X+m .
+\]
+对 $0<s<T$ 取 $z=X-s$。由有限表的前缀性质，再由连续性令 $s\uparrow T$，在 $0<s\le T$ 处至少有一侧满足 $\delta(s)\ge0$。称这一侧覆盖 $s$。
+
+反向给两侧在 $[0,T]$ 上使用相同网格，格宽至多为 $h<X$，每格换成平均斜率并删去尾部。节点上 $B$ 不变，$H$ 不增，故 $Z$ 不减。两侧最小能量降至 $m'\le m$。取 $X'=X-h$。若 $z>-m'$ 且 $u=X'-z>0$，在不小于 $u$ 的首个节点 $s$ 选覆盖该节点的一侧。因 $s-u<h$，该侧有 $Z_{\rm new}(s)\ge X-s>z$，长度足够。只用一侧时保留另一侧为空。因此求不限制行数的上确界时，两种表述相同。
+
+\sect{2\quad 覆盖区间上的下界}
+
+置 $v=M-V$。由 $M'=-v/s,\ \delta'=1-v^2$，有
+\[
+ \frac{d}{ds}\left(M-\frac{\delta}{2s}+\log s\right)
+       =\frac{(v-1)^2}{2s}+\frac{\delta}{2s^2}.                       \tag{P4}
+\]
+若一侧覆盖 $[1,S]$，括号内的量不减。由柯西不等式 $Z\le2M-1/s$，在 1 处该量至少为 $X/2$。因此 $M(S)\ge X/2-\log S+\delta(S)/(2S)$。
+
+记 $R=e^{X/2-1}$。当 $1\le S\le R$ 时，$X/2-\log S\ge1$，代入 $H(S)=SM(S)^2-X+S-\delta(S)$ 得
+\[
+ E\ge H(S)\ge A(X,S):=S\left[1+(X/2-\log S)^2\right]-X.            \tag{P5}
+\]
+\par\endgroup
+\page{04}{单侧成本}{只用一侧时，哪里应该停下来}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 达到下界的斜率}
+
+对 $X\le2$，零斜率已连续覆盖到 $X$，因为 $s+1/s\ge2$。以下取 $X>2$。对任意 $1\le S\le R$，选
+\[
+ V(s)=
+ \begin{cases}
+ X/2-1,&0<s\le1,\\
+ X/2-1-\log s,&1<s\le S,\\
+ 0,&s>S .
+ \end{cases}
+\]
+首段 $\delta=(s-1)^2/s$，中段 $M=X/2-\log s,\ \delta=0$，能量正好为 $A(X,S)$。若 $S=R$，此后 $\delta=(s-R)^2/s$，可继续覆盖。以 $S=\min(X,R)$ 代入 (P5)，固定 $X$ 的单表最小能量为
+\[
+ E_1(X)=
+ \begin{cases}
+ 2R-X,&2<X\le r_1,\\
+ X(X/2-\log X)^2,& X\ge r_1 ,
+ \end{cases}                                                       \tag{P6}
+\]
+其中 $r_1=5.3566939800333213\ldots$ 由 $r_1=2+2\log r_1$ 确定。
+
+\sect{2\quad 加上计分权重}
+
+$E_1$ 在 $X>2$ 严格凸。首段导数为 $R-1$，后段令 $p=X/2-\log X$，导数为 $p(p+X-2)$，二者在接合处相等。故最优 $X$ 唯一，随 $r$ 严格增加。
+
+若 $1<r\le r_1$，最优 $X=2+2\log r$，$V_\infty(r)=2r\log r$。若 $r>r_1$，取后段导数等于 $r-1$ 的根代入即可。
+
+第 01 节的 $r_0$ 小于 $r_1$。记 $X_0=r_0+1/r_0$，$E_0=2r_0-X_0$。在 $r=r_0$ 时单侧最优长度为 $X_0$，恰有 $R=r_0$。
+\par\endgroup
+\page{05}{谁来覆盖中段}{能量较小的一侧能在哪些地方接手}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 单点下界}
+
+考虑 $X>2$。若一侧覆盖 $s$，由 $Z(s)\le1/s+2\sqrt{E/s}$ 可知
+\[
+ E\ge g(X,s):=\frac{s}4\,(X-s-1/s)_+^2 .
+\]
+定义 $s_+=(X+\sqrt{X^2-4})/2$。在 $[1,s_+]$ 内，$g$ 先增后减，唯一峰值点满足 $3s-1/s=X$。并且
+\[
+ g(X,X/2)/g(X,1)=(X+2)^2/(8X)>1.
+\]
+若 $m<g(X,1)$，在 $[X/2,s_+]$ 上有唯一 $S$ 使 $g(X,S)=m$。整段 $[1,S)$ 均有 $g>m$，所以能量较高的一侧必须独自覆盖到 $S$，端点由连续性得到。无论其他区间如何交替，两侧总能量都满足
+\[
+ E_A+E_B\ge A(X,\min(S,R))+g(X,S).                                 \tag{P7}
+\]
+
+\sect{2\quad 两侧能量都不小的情形}
+
+若 $m\ge g(X,1)$ 且 $X\le X_0$，则 $E_A+E_B\ge 2g(X,1)\ge2R-X$。最后一步令 $x=X/2-1$，即 $1+x+x^2\ge e^x$。由幂级数，$(e^x-1-x)/x^2$ 递增，在 $x=\log r_0$ 仍小于 1。
+
+若 $m\ge g(X,1)$ 且 $X\ge X_0$，一侧还必须覆盖 2。因此
+\[
+ E_A+E_B\ge (X-2)^2/4+(X-5/2)^2/2>E_0+6(X-X_0).                   \tag{P8}
+\]
+减去右端的二次式在 $X=19/3$ 最小，下界仍大于 $0.59$。因此对 $r\le7$，此类方案不能超过在 $X_0$ 使用单表的分数。
+\par\endgroup
+\page{06}{精确分界}{分界值为何由这一条方程决定}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 分界左侧的统一上界}
+
+只需处理 (P7)。设 $c=X/2-1-\log s,\ w=(X-s-1/s)/2$。在 $X/2\le s\le\min(R,s_+)$ 且 $s\le r_0$ 时，
+\[
+ 0\le c\le w,\qquad
+ \partial_s(A+g)=c^2+w^2-(s-1/s)w\le w(X-2s)\le0 .               \tag{P9}
+\]
+这里 $c-w=(s+1/s)/2-1-\log s$，从 1 起先减后增，在 $r_0$ 再次为零。
+
+若 $X\le X_0$，则 $R\le s_+$ 且 $R\le r_0$。当 $S<R$ 时由 (P9) 将 $S$ 右移到 $R$ 只会降低下界。当 $S\ge R$ 时直接用 (P7)。两种情形的能量均至少为 $2R-X$。
+
+若 $X\ge X_0$，则 $R,s_+\ge r_0$。当 $S<r_0$ 时由 (P9) 右移到 $r_0$。否则用 $\partial_s A=c^2\ge0$。两种情形都得到
+\[
+ E_A+E_B\ge A(X,r_0)=E_0+(r_0-1)(X-X_0)+\frac{r_0}4(X-X_0)^2.    \tag{P10}
+\]
+结合 (P8)，当 $r\le r_0$ 时，$X\ge X_0$ 的方案无法胜过 $X_0$ 的单表。其余长度也已排除严格改善。
+
+\sect{2\quad 分界右侧的严格改善}
+
+当 $r>r_0$，取单表最优长度 $X>X_0$。此时 $s_+<\min(X,R)$。把第 04 节的第一侧截到 $s_+$，第二侧取零斜率覆盖至 $X$。因 $s+1/s\ge X$ 在 $s\ge s_+$ 成立，覆盖无缺口。第二侧能量为零，第一侧严格节省了正斜率段。按第 03 节离散化仍可保留严格优势。至此证明 (P2)。
+\par\endgroup
+\page{07}{分界附近}{在临界点附近求出双侧最优值}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 把搜索压缩到一个小区间}
+
+本节至第 09 节取 $r_0<r\le7$。令 $b=6.8$。对 $X\ge b$，由 $r_0-1+r_0(b-X_0)/4>6$ 可知 (P10) 严格高于 $E_0+6(X-X_0)$。(P8) 也满足该界。故只需考虑 $X_0\le X\le b$ 且 $m<g(X,1)$。更短的 $X$ 至多给出 $X_0$ 的单表得分，单表在 $X_0$ 处仍可严格提高得分。
+
+由 (P7)、(P9) 和 $R\ge s_+$，令
+\[
+ F(X,s)=A(X,s)+g(X,s)=s[1+(1+c)^2+w^2]-X .
+\]
+其中 $c,w$ 仍如第 06 节。若 $S<r_0$ 可把下界移到 $r_0$。故总能量至少为
+\[
+ J(X)=\min_{r_0\le s\le s_+} F(X,s).                                \tag{P11}
+\]
+
+\sect{2\quad 每个候选都能实现}
+
+第一侧按第 04 节截到 $s$。第二侧在 $[0,s]$ 取常斜率 $w$，之后为零，恰好在 $s$ 处满足 $\delta_B(s)=0$。在所需范围内 $0\le w\le0.8$，$1/s\le0.2$。对于 $y\ge s$，
+\[
+ \delta'_B(y)=1-(1+sw)^2/y^2\ge 1-(w+1/s)^2\ge0.
+\]
+因此第二侧独自覆盖全部后段，包括因能量而多出的负门槛。能量正好为 $F(X,s)$。即便其中某个候选不属于用于证明下界的能量分支，它依然给出真实可行值。
+
+由此 $U_\infty(r)$ 等于 $(r-1)X-J(X)$ 在 $[X_0,b]$ 的最大值。
+\par\endgroup
+\page{08}{最优分工}{最优交接点由两条方程确定}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 严格凸性}
+
+写 $d_s=s-1/s$，$h=c-w\ge0$。直接求导得
+\[
+ \begin{gathered}
+ F_s=c^2+w^2-d_s w,\qquad F_X=s(1+c+w)-1,\\
+ F_{XX}=s,\quad F_{Xs}=c+w-d_s/2,\quad
+ F_{ss}=d_s^2/(2s)-2w-2c/s .
+ \end{gathered}
+\]
+故二阶导矩阵的行列式为
+\[
+ d_s^2/4+(d_s-2)h-(2+2/s)w-(c+w)^2 .
+\]
+在 (P11) 的范围内，$d_s\ge4.8$ 且 $c,w\in[0,0.8]$，所以上式至少为 $5.76-1.92-2.56>0$。可行域由 $X\ge s+1/s$、$s\ge r_0$、$X\le b$ 围成，是凸集。故最优点唯一。
+
+\sect{2\quad 怎样复算}
+
+当 $X>X_0$ 时，左端 $s=r_0$ 有 $F_s=w(X-2r_0)<0$，右端 $s=s_+$ 有 $F_s=c^2>0$。长度两端已在第 07 节排除。于是唯一的内点满足
+\[
+ \boxed{r=s(1+c+w),\qquad c^2+w^2=(s-1/s)w.}                       \tag{P12}
+\]
+在 $s$ 固定时令 $h=(s+1/s)/2-1-\log s$，由第一式解出
+\[
+ c=(r/s-1+h)/2,\qquad w=c-h,\qquad X=s+1/s+2w .
+\]
+第二式化为一元求根。验根时需要同时检查 $s\ge r_0$、$w\ge0$、$X\le b$。此处的唯一性只指这对最优参数。第 07 节已给出一组达到该值的连续斜率。
+\par\endgroup
+\page{09}{三次增益}{刚越过分界时，收益为什么特别小}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 先固定目标长度}
+
+只看 $X=X_0+\epsilon$，$\epsilon>0$ 充分小。此时 $R<X$。令 $s=s(X)$ 为 (P11) 的极小点。在 $(X_0,r_0)$ 处 $F_{ss}>0$，故这一支向右光滑延拓。因 $h=c-w=O(\epsilon)$，由 $F_s=0$ 有
+\[
+ w(d_s-2c)=h^2,\qquad w=O(\epsilon^2),\qquad s=s_++O(\epsilon^2).
+\]
+设 $\alpha=r_0/2-1/(1-1/r_0^2)>0$，则 $R-s=\alpha\epsilon+O(\epsilon^2)$。把第一侧节省的能量减去第二侧的成本，得
+\[
+ \begin{aligned}
+ E_1(X)-J(X)
+   &=\int_s^R\log^2(R/y)\,dy-sw^2\\
+   &=\frac{\alpha^3}{3r_0^2}\epsilon^3+O(\epsilon^4).
+ \end{aligned}
+\]
+节省的区间宽度与 $\epsilon$ 同阶，但这段内原有斜率也与 $\epsilon$ 同阶，能量需要对斜率平方积分。
+
+\sect{2\quad 再优化目标长度}
+
+设 $\eta=r-r_0>0$。单表最优长度为 $X_1=2+2\log r=X_0+2\eta/r_0+O(\eta^2)$。上一小节的展开来自光滑函数，故两条成本曲线的导数之差为 $O(\epsilon^2)$。又 $E_1''(X_0)=r_0/2>0$，因此 (P12) 的最优长度为 $X_1+O(\eta^2)$，相对固定 $X_1$ 只多得 $O(\eta^4)$。于是
+\[
+ \boxed{U_\infty-V_\infty=
+ \frac{(1-2/(r_0-1/r_0))^3}{3r_0^2}\,\eta^3+O(\eta^4).}             \tag{P13}
+\]
+三次项系数约为 $0.00265203351845$。$r=5.04$ 时，增益为 $6.91597902\ldots\times10^{-10}$。
+\par\endgroup
+\page{10}{有限行反转}{只分出最后一行就能改变结果}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 有限行的收益下界}
+
+令 $L=\log r$，$D=2+2L$，$d=D-r$，$d_1=d-1/D$。对固定的 $r_c<r\le r_0$，有 $1>d\ge1/r>1/D$。离线版附录乙证明
+\[
+ \liminf_{G\to\infty} G^2\,(U_G-V_G)
+       \ge \frac{rL^2(1-d^2)}{d\,d_1}>0 .                           \tag{P14}
+\]
+同时由 (P2)，$U_G-V_G\to0$。两者不矛盾。有限行下，分出最后一行的收益可以严格为正，同时随着行数增加逐渐消失。这里不声称差值单调。
+
+\sect{2\quad 证明用到的关键恒等式}
+
+将单表解按末端向前排列，设 $y_0=t,\ y_K=0$，其余 $0\le y_j<1$，且 $\prod_{j=1}^{K-1}(1-y_j^2)=1/P$。令 $q_j=(1+y_{j-1})(1-y_j)$。逐项相乘和相加可得
+\[
+ \sum_{j=1}^K y_{j-1}y_j
+ = t+\log\frac{P}{1+t}-\sum_{j=1}^K(q_j-1-\log q_j).
+\]
+附录乙用这条恒等式和递推 $y\mapsto(y+a^2)/(1+y)$，把固定末项下的最优和估计到指数小的误差。把第一侧的行数减一，主损失为 $rL^2/G^2$。第二侧允许单独确定末端，收益主项为 $r^2L^2(1/d_1-1/d)/G^2$。两项作差即得 (P14)。
+
+第二侧节点强制满足 $s_B\ge X+E_B$。该条件足以保留原始负门槛。附录乙第 05 部分从最大点恢复实际斜率和严格节点顺序，避免将一个上界误当成可行解。
+\par\endgroup
+\page{11}{证书原理}{怎样证明一个有限反例确实胜出}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 所有单表的统一上界}
+
+设 $k=G-1$。前稿 (F1) 的单表部分适用于任意 $r>1$。取正数 $x_i<1$，$P=\prod_{i=1}^k(1-x_i)^{-1}<r$，末项 $x_{k+1}=r-P$。写 $z_i=\sqrt{x_i}$，$z_0=0$，$B=2\sum_{i=1}^k z_i z_{i+1}$。令
+\[
+ g_i=\frac{z_{i-1}+z_{i+1}}{z_i}(1-x_i),\qquad
+ g_{k+1}=Pz_k/z_{k+1}-B,\qquad \eta=\max g_i-\min g_i .
+\]
+第一式只到 $k$。则
+\[
+ PB\le V_G\le PB+r\log(r)\,\eta .                                  \tag{P15}
+\]
+事实上换成 $p_i=-\log(1-x_i)$，末项 $p_{k+1}=\log(r/P)$。其和为 $\log r$。取任一对照点 $p'$，将相应各量加撇号。函数 $B'-(PB/r)e^{p'_{k+1}}$ 对 $p'$ 凹，在试探点为零，梯度正是 $g$。其切平面增量至多为 $\eta\log r$，乘以 $P'\le r$ 即得 (P15)。
+
+\sect{2\quad 给出实际双表的下界}
+
+第一侧用 $k-1$ 行，节点 $0=s_0<s_1<\cdots<s_{k-1}$。第二侧仅一行，长 $t$，斜率 $v$。取
+\[
+ X=\min\left\{\min_{i<k,\ i\ge1}(s_{i-1}+Z_A(s_i)),\
+             s_{k-1}+1/t+2v,\ t-tv^2\right\}.
+\]
+证书逐例检查 $s_{k-1}<X<t$ 及每个门槛跳点。正门槛由首个长度不小于 $X-z$ 的节点保证，负门槛由 $t\ge X+E_B$ 保证。全部输入均以整数除以 $10^{14}$ 表示，原始约束使用有理数逐项比较。
+\par\endgroup
+\page{12}{复算结果}{有限行的反例和无限行的分界}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 相同行数下比较两种方案}
+
+每一行都向上舍入单表上界，向下舍入双表可行值。两列之间的严格不等号证明了反转。这些是已验证的例子，未断言它们是对应参数下的最小反例。
+\[
+ \begin{array}{r r|r r}
+ r& k& \qcc{单表上界}& \qcc{双表下界}\\ \hline
+ 5&46&15.769328441068&15.769442280853\\
+ 4&103&11.002251040205&11.002253225073\\
+ 4&128&11.020347401577&11.020402202117\\
+ 19/5&200&10.107228963918&10.107241368266\\
+ 18/5&512&9.210044950382&9.210045092883
+ \end{array}
+\]
+以 $r=4,\ k=103$ 为例，第二张表只用一行，能量约 $0.000005601$，仍能提高得分。相反，只有两行时，对所有 $r>1$，拆成一边一行都不能最优。附录甲分两种能量排序证明了这一点。
+
+\sect{2\quad 任意有限行的上确界}
+
+用 (P6)、(P12) 求解。下表给出交接位置和最优目标长度，最后一列列出 $U_\infty-V_\infty$ 的上下界。其中 $s,X$ 的数值截取小数点后 6 位。
+\[
+ \begin{array}{r|rr|rr}
+ r&s&X&\qcc{增益下界}&\qcc{增益上界}\\ \hline
+ 5.04&5.036251&5.234812&0.000000000691&0.000000000692\\
+ 5.1&5.060898&5.258515&0.000000773557&0.000000773558\\
+ 5.25&5.121306&5.316823&0.000026588076&0.000026588077\\
+ 5.5&5.218409&5.411172&0.000254498346&0.000254498347\\
+ 6&5.400766&5.590456&0.001554065149&0.001554065150\\
+ 6.5&5.569667&5.758976&0.003838009047&0.003838009048\\
+ 7&5.727291&5.918408&0.006995314972&0.006995314973
+ \end{array}
+\]
+所有上界和下界均为模型的原始得分差或得分，未换算成百分比。离线核验程序还给出了更细的端点。
+\par\endgroup
+\page{13}{结论边界}{哪些结论可以推广}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 权重很大时}
+
+写 $\Gamma=r-1$。附录丙证明，在允许任意有限行时，
+\[
+ \begin{aligned}
+ U_\infty(r)&=\frac4{3\sqrt3}\Gamma^{3/2}+\Gamma\log\Gamma
+          +\left(\frac23\log 2-\log 3\right)\Gamma
+          +O(\sqrt{\Gamma}\log^2\Gamma),\\
+ U_\infty(r)-V_\infty(r)
+    &=\frac{\Gamma}3\log(\Gamma/12)+O(\sqrt{\Gamma}\log^2\Gamma).
+ \end{aligned}                                                      \tag{P16}
+\]
+两者之差随权重增大而趋于无穷，相对差却趋于零。式中 12 只来自展开的常数项。真正开始出现严格优势的分界由 (P1) 给出。
+
+在足够大的固定 $X$ 下，附录丙允许两侧任意交替，再证明交接一次即可实现连续最优。留给第二侧的正门槛区间宽度是 $2\log X+2-2\log4+O(\log X/X)$。证明使用了负门槛，不能直接移用到删去这一条件的问题。
+
+\sect{2\quad 尚未解决的问题}
+
+对所有 $r>1$，本文判断了 $U_\infty$ 与 $V_\infty$ 是否相等。第 07 至 08 节还在 $r_0<r\le7$ 内给出最优参数方程。尚未给出一般中间权重的统一取值公式，也未确定每种行数下第一次反转的最小权重。
+
+前稿的 $r=7/3$ 仍满足每个有限步数下单表最优。本文不主张对所有矩阵维数或实际设备均有相同现象。附录甲、乙、丙随离线版提供，分别给出两行排除、长链构造与大权重分析。
+
+研究、仅在本地交付，未经独立同行评审，未核实文献优先权。
+\par\endgroup
+\page{14}{附录甲 · 两行比较}{两行时，保留负门槛就能排除所有分表方案}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+\parskip=3.1pt\baselineskip=17.9pt\abovedisplayskip=6.3pt\belowdisplayskip=6.3pt
+
+\sect{1\quad 命题和比较基准}
+
+令 $r>1$，$\Gamma=r-1$。两张表总共至多两行，目标为 $D=\Gamma X-E_1-E_2$，$X\ge0$。每表的 $Q_i(z)$ 是右端门槛严格大于 $z$ 的行长之和，$E_i$ 是该表斜率的平方积分。要求
+\[
+ \max(Q_1(z),Q_2(z))\ge X-z\qquad(z>-\min(E_1,E_2)).
+\]
+\badge{命题。} 对所有 $r>1$，两张非空表均不可能最优。事实上，固定任意 $X>\sqrt2$，下面给出的同一张两行表就比任意一边一行的方案耗能更少。这里的行数是 $k=2$，对应步数 $G=3$。
+
+记 $w=\sqrt2$。对 $X\ge w$，在一张表中取两行，长度各为 $X/2$，斜率依次为
+\[
+ \alpha=\frac{X-2/X}{2},\qquad
+ \beta=\frac{X+2/X-2w}{2}.
+\]
+另一张表留空。两个斜率均非负，代入 $Z(s)=(1+\int_0^s V)^2/s-\int_0^s V^2$ 得门槛依次为 $X$ 与 $X/2$。在 $z=X/2$ 处第一行仍满足严格门槛。空表使得只需检查 $z>0$，所以方案可行。其能量 $E_0$ 满足
+\[
+ \frac{4E_0}{X}=T(X):=(X-w)^2\left(1+\frac{2}{X^2}\right)
+  =\frac{(X-2/X)^2}{1+2wX/(X^2+2)} .
+\]
+若 $X\le w$，目标至多为 $\Gamma w$。上面的试探表取 $X=w+\delta$，其能量为 $O(\delta^2)$，故充分小的 $\delta>0$ 已严格胜出。以下固定 $X>w$。
+
+\sect{2\quad 哪些端点条件是必要的}
+
+设两张表各有一行，按长度记为 $0<x\le y$，对应斜率为 $p,v\ge0$。能量和门槛分别为
+\[
+ A=xp^2,\quad B=yv^2,\qquad Z_x=1/x+2p,\quad Z_y=1/y+2v.
+\]
+让 $z$ 从上方趋于 $-\min(A,B)$ 得 $y\ge X+\min(A,B)$。从下方趋于 $X$ 得 $\max(Z_x,Z_y)\ge X$，否则会有要求覆盖而两表均未被计入的门槛。
+
+若某一行长度至少为 $X$ 且门槛至少为 $X$，则该行斜率至少为 $(X-1/X)/2$。于是
+\[
+ \frac{4(A+B)}{X}\ge(X-1/X)^2>(X-2/X)^2>T(X).
+\]
+这也排除了只用一行达到最优的可能。剩下的情形必有 $x<X$、$Z_x\ge X$、$Z_y<X$。此时还必须 $Z_y\ge X-x$。否则取 $Z_y<z<X-x$，至多能覆盖 $x$，但 $X-z>x$。
+
+因此在余下的证明中只用三个必要条件
+\[
+ p\ge\frac{X-1/x}{2},\qquad v\ge\frac{X-x-1/y}{2},\qquad
+ y\ge X+\min(A,B).
+\]
+最后一条正是保留负门槛的作用。前两条的右端可能为负，以下推导保留斜率非负的限制。
+
+\sect{3\quad 较短一行能量较小，$A\le B$}
+
+令 $h=Xx$，$L=(h-1)_+/\sqrt h$，$C=\sqrt{1+L^2/4}$，其中 $q_+=\max(q,0)$。则 $4A/X\ge L^2$，故 $y\ge X+A\ge XC^2$。又 $1/y\le1/X$，令
+\[
+ V=C\left(X-\frac{h+1}{X}\right)_+ .
+\]
+于是 $4B/X\ge V^2$。由 $V/C+\sqrt h L/X\ge X-2/X>0$ 和柯西不等式，
+\[
+ \frac{4(A+B)}{X}\ge L^2+V^2
+ \ge\frac{(X-2/X)^2}{1/C^2+h/X^2}.
+\]
+下面证明分母严格小于 $1+2wX/(X^2+2)$。
+
+若 $h\le2$，分母至多为 $1+2/X^2$，因 $X>w$ 已足够。若 $2\le h\le X^2$，则分母为
+\[
+ f(h)=\frac{4h}{(h+1)^2}+\frac{h}{X^2},\qquad
+ f''(h)=\frac{8(h-2)}{(h+1)^4}\ge0 .
+\]
+只需检查两端。$h=2$ 已处理，$h=X^2$ 时只需 $4X^2/(X^2+1)^2<2wX/(X^2+2)$。置 $t=X/w>1$，清除分母后两边的差归结为
+\[
+ (2t^2+1)^2-4t(t^2+1)=4t(t-1)(t^2+1)+1>0 .
+\]
+所以 $4(A+B)/X>T(X)$。
+
+\sect{4\quad 较长一行能量较小，$B\le A$}
+
+因为 $y\ge X+yv^2$，必有 $v<1$ 且 $y\ge X/(1-v^2)$。由第二个门槛得
+\[
+ Xx\ge X^2-2Xv-X/y\ge(X-v)^2-1 .
+\]
+取 $a=(X-w-v)_+$，$u=w+a$，$\tau=1+2/u^2$，$K=(u+w)^2/(u^2-1)$。若 $a>0$，则 $h=Xx\ge u^2-1>1$。因为 $(h-1)^2/h$ 在 $h\ge1$ 上递增，
+\[
+ \frac{4A}{X}\ge\frac{(h-1)^2}{h}
+ \ge\frac{(u^2-2)^2}{u^2-1}=K a^2.
+\]
+$a=0$ 时 $4A/X\ge K a^2$ 直接成立。又 $4B/X\ge4v^2$，$u\le X$，$a+v\ge X-w>0$，因此只须证明
+\[
+ K a^2+4v^2>\tau(a+v)^2\ge T(X).
+\]
+
+若 $w\le u\le8$，有 $1<\tau\le2$，且
+\[
+ \begin{aligned}
+ u^2(u^2-1)\bigl[K(4-\tau)-4\tau\bigr]
+ &=(u+w)^2(3u^2-2)-4(u^2-1)(u^2+2)\\
+ &=u\bigl[(6w-u)u^2-4w\bigr]+4>0.
+ \end{aligned}
+\]
+最后一步利用 $(6w-u)u^2$ 在此区间先增后减，两端值都大于 $4w$。故二次型 $(K-\tau)a^2-2\tau av+(4-\tau)v^2$ 正定，且 $a,v$ 不同时为零。
+
+若 $u\ge8$，则
+\[
+ K-\tau=\frac{2wu+3}{u^2-1}-\frac2{u^2}>\frac{2w}{u},
+ \qquad a(K-\tau)>2w-\frac4u>2\tau .
+\]
+因为 $v<1$，有 $(K-\tau)a^2>2\tau av$，仍得到严格不等式。
+
+两种能量排序穷尽了分表情形，故同一张试探表在固定 $X>w$ 时严格优于所有分表方案。结合第 1 节的低 $X$ 比较，命题得证。本证明不要求 $r$ 有上界，也不用数值近似。若删去负门槛，长度下界仅为 $y\ge X$，第 3、4 节中的加强估计便不再成立。
+\par\endgroup
+\page{15}{附录乙 · 有限行收益}{有限步的分表增益与单表端点公式}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+\parskip=3.1pt\baselineskip=17.9pt\abovedisplayskip=6.3pt\belowdisplayskip=6.3pt
+
+\sect{一\quad 结论及适用范围}
+
+沿用《有限步的单侧最优解》第 02 节的两表模型，将目标中的 $4/3$ 改为 $r-1$，负门槛条件完整保留。用 $U_G(r)$ 表示两表合计最多 $G-1$ 行时的目标上确界，$V_G(r)$ 表示其中只用一张表时的最大值。二者的单位均为
+\[
+ (r-1)X-E_A-E_B ,
+\]
+未乘前稿中对应三维矩阵系数的 $\sqrt3$。设
+\[
+ L=\log r,\qquad D=2+2L,\qquad d=D-r,\qquad d_1=d-1/D .
+\]
+这里 $D$ 只表示上述常数。取 $r_c,r_0$ 分别为下列两式在 $r>2$ 内的根
+\[
+ r_c=1+2\log r_c,\qquad r_0+1/r_0=2+2\log r_0 .
+\]
+数值约为 $3.512862417$ 和 $5.033610469$。固定 $r_c<r\le r_0$ 时，有
+\[
+ \boxed{\displaystyle
+ \liminf_{G\to\infty}G^2\bigl(U_G(r)-V_G(r)\bigr)
+ \ \ge\ \frac{rL^2(1-d^2)}{d\,d_1}>0 .}
+\]
+确实，$D-r$ 在此区间递减，故 $0<d<1$。又 $D-r-1/r$ 在 $r>1+\sqrt2$ 递减，故 $d\ge1/r>1/D$。本结论说明对每个这样的固定权重，所有充分大的有限步数都能从分表获益。只需第一表 $G-2$ 行、第二表一行。这里没有断言 $r_c$ 是所有可能分表方式的最早失效点，也未把所得下界当作最优差值的等式。
+
+\sect{二\quad 固定末项的单表链}
+
+对 $K\ge2,\ t\ge0,\ P>1$，令 $A_K(t,P)$ 为下列问题的最大值
+\[
+ \begin{gathered}
+ \max\sum_{j=1}^{K} y_{j-1}y_j,\qquad
+ y_0=t,\quad y_K=0,\quad 0\le y_j<1\ (1\le j<K),\\
+ \sum_{j=1}^{K-1}f(y_j)=\log P,\quad f(y)=-\log(1-y^2).
+ \end{gathered}
+\]
+在 $P=1$ 时定义为零。前稿第 03 至 07 节只用一张表的部分对每个 $r>1$ 都成立。固定节点时先消去斜率，移动节点所得驻点满足 (F5)，同色换元后取 $y_j=z_{K-j}$，得到
+\[
+ V_G(r)=\max_{0\le t\le\sqrt{r-1}} 2(r-t^2)\, A_G(t,r-t^2).
+\]
+这里上界使用前稿第 05 节的必要条件，反向由第 07 节的正内点和递推式重建。关于行数的严格递增由第 06 节的插零论证保证。以上步骤不使用前稿针对 $7/3$ 的混色比较。
+
+令 $\ell=\log(P/(1+t))$，$q_j=(1+y_{j-1})(1-y_j)$，$\phi(q)=q-1-\log q$。直接乘积和求和得到
+\[
+ \sum_j\log q_j=-\ell,\qquad
+ \sum_j y_{j-1}y_j=t+\ell-\sum_j\phi(q_j).
+\]
+所以 $A_K(t,P)\le t+\ell$ 对所有参数均成立。下面给出 $\ell>0$ 时指数精度的更强公式。
+
+\sect{三\quad 固定末项时的指数精度}
+
+令 $a=a_K(\ell)\in(1/K,1)$ 为方程
+\[
+ K f(a)-2\operatorname{atanh}a=\ell
+\]
+的唯一根，定义 $S_K(\ell)=Ka^2-2a$。左端在零点取值为零，导数 $2(Ka-1)/(1-a^2)$ 先负后正，且左端在 $a\uparrow1$ 时趋于正无穷。令 $\ell$ 位于 $(0,\infty)$ 内的任意固定紧区间。代入 $a=b/\sqrt K$ 后，方程左端对有界的 $b$ 等于 $b^2+O(K^{-1/2})$。取两个固定的正 $b$ 把该区间夹在两者平方之间，再用单调性可得 $a=\sqrt{\ell/K}+O(K^{-1})$。当 $t\ge0$ 也有界时，对某个 $c>0$ 一致地有
+\[
+ A_K(t,P)=t+S_K(\ell)+O(e^{-c\sqrt K}).
+\]
+以下证明中，乘上 $K$ 的固定次幂后可适当减小指数常数 $c$。
+
+\par\badge{1\quad 耗散下界}
+
+令 $q_*=1-a^2$，$\psi(q)=q-q_*-q_*\log(q/q_*)$，$F(w)=2(w-q_*\operatorname{atanh}w)$，其中 $0\le w<1$。由 $\psi\ge0$ 及
+\[
+ \begin{aligned}
+ \sum_j\phi(q_j)&=-Ka^2+a^2\ell+Kq_* f(a)+\sum_j\psi(q_j),\\
+ \psi((1+u)(1-v))-\psi((1+v)(1-u))&=F(u)-F(v)\quad(0\le u,v<1)
+ \end{aligned}
+\]
+可知，只需证明 $\sum_j\psi(q_j)\ge F(a)-O(e^{-c\sqrt K})$。因为加上 $F(a)$ 后，第一行的常数部分化为 $\ell-Ka^2+2a$。
+
+若路径上出现 $y_j\ge a$，取最后一次从 $u\ge a$ 到 $v<a$ 的边。此时 $(1+u)(1-v)\ge(1+a)(1-v)\ge q_*$，而 $\psi$ 在 $[q_*,\infty)$ 递增。因此这一边至少贡献 $F(a)-F(v)$，其后各边按第二行相消，直到 $y_K=0$。这一步无需把可能超过 1 的 $t$ 代入 $F$。
+
+若全路径都小于 $a$，在最大值 $m$ 处分开。左段保持原方向，右段从 0 反向走到 $m$。两段按新方向的 $\psi$ 之和记作 $B$。由第二行，原路径的 $\psi$ 之和恰为 $F(m)+B$。选较长的一段，重新编号为 $w_0,\ldots,w_n$，$n\ge K/2$。记 $e_i=a-w_i$，$b_i=(1+w_{i-1})(1-w_i)-q_*$。则
+\[
+ e_i=\frac{(1-a)e_{i-1}+b_i}{1+w_{i-1}}
+ \le a(1-a)^i+\sum_{h=1}^i(1-a)^{i-h}|b_h| .
+\]
+在后半段平方求和。卷积核总和为 $1/a$，故由加权柯西不等式，卷积项的平方和至多为 $a^{-2}\sum b_h^2$。当 $K$ 充分大时相关的 $q$ 均在 $[1/2,2]$，$\psi''(q)=q_*/q^2$ 有统一正下界，因此存在常数 $C$ 使
+\[
+ \frac K4(a-m)^2\le 2K a^2 e^{-aK/2}+C a^{-2}B .
+\]
+另一方面，积分 $F'(w)=2(a^2-w^2)/(1-w^2)$ 得
+\[
+ F(a)-F(m)\le \frac{2a}{1-a^2}(a-m)^2.
+\]
+由于 $K a^2$ 有正下界且 $a\to0$，前式移项后对 $B$ 的下界足以抵消此差，只余指数小量。耗散下界得证。
+
+\par\badge{2\quad 接合两端的构造}
+
+从左端 $t$ 向右迭代，从右端 0 向左迭代，两侧各走约一半，在中间留一条接合边。两端使用同一映射
+\[
+ w\longmapsto T(w)=\frac{w+a^2}{1+w},\qquad
+ T(w)-a=\frac{(1-a)(w-a)}{1+w}.
+\]
+每个新值都在 $[0,1)$，沿迭代方向每条边的 $q$ 恰等于 $q_*$。接合边的两端都在 $a+O(e^{-c\sqrt K})$。将右段转回原方向，由镜像恒等式知 $\sum\psi=F(a)+O(e^{-c\sqrt K})$。同样，因为
+\[
+ \log\frac{(1+u)(1-v)}{(1+v)(1-u)}
+   =2\operatorname{atanh}u-2\operatorname{atanh}v ,
+\]
+原路径的 $\sum\log q_j=K\log q_*+2\operatorname{atanh}a+O(e^{-c\sqrt K})=-\ell+O(e^{-c\sqrt K})$。在接合处微调一个内点使预算精确，因该处 $f'(w)$ 与 $K^{-1/2}$ 同阶，调整量仍指数小，且只影响相邻两条边。由此得到匹配的下界。
+
+\par\badge{3\quad 两个有用的微分公式}
+
+在根方程中也可允许 $K$ 取充分大的实数。对 $\ell$ 在上述紧区间中，直接隐式求导得到
+\[
+ \begin{aligned}
+ \partial_\ell S_K&=1-a^2,\qquad
+ \partial_\ell^2 S_K=-\frac{a(1-a^2)}{Ka-1}=O(K^{-1}),\\
+ \partial_K S_K&=a^2-(1-a^2)f(a)
+       =\frac{\ell^2}{2K^2}+O(K^{-5/2}).
+ \end{aligned}
+\]
+由 $a=\sqrt{\ell/K}+O(K^{-1})$ 知 $S_K\to\ell$。积分最后一式得到 $S_K=\ell+O(K^{-1})$，并有
+\[
+ S_{G-1}(\ell)-S_G(\ell)=-\frac{\ell^2}{2G^2}+O(G^{-5/2}).
+\]
+
+\sect{四\quad 单表最大值需保留末项优化的收益}
+
+本节固定 $r_c<r\le r_0$。设 $P=r-t^2$，$R=P/(1+t)$。由第二节，单表目标至多为 $H(t)=2P(t+\log R)$，且
+\[
+ H'(t)=2t\,[R-2(1+t+\log R)].
+\]
+当 $R\ge2$，方括号至多为 $r-2-2\log r=-d<0$。当 $1\le R<2$ 也为负。当 $R<1$，用 $\log R\ge-\log(1+t)$ 及 $\log(1+t)\le t$ 同样得负值。故唯一极大点是 $t=0$。由第三节在 $t=0$ 的构造，单表最优末项必趋于 0。
+
+对之后所需的小 $t,u\ge0$，置
+\[
+ P=r-t^2-u^2,\qquad \ell=\log(P/(1+t)).
+\]
+第三节及泰勒展开给出
+\[
+ \begin{aligned}
+ 2P A_K(t,P)
+   ={}&2rS_K(L)+2r a_K(L)^2 t-d t^2-Du^2\\
+      &+O_r\!\left((t+u)^3+(t^2+u^2)/K+e^{-c\sqrt K}\right).
+ \end{aligned}
+\]
+这里用到 $\ell=L-t+(1/2-1/r)t^2-u^2/r+O_r((t+u)^3)$。计算 $V_G$ 时取 $u=0,\ K=G$。将最优值与 $t=0$ 的值比较，利用 $d>0$ 吸收三次项和 $O_r(t^2/G)$，得最优 $t=O_r(G^{-1})$。再用 $a_G(L)^2=L/G+O_r(G^{-3/2})$，对二次式配方，在 $t=rL/(dG)$ 取匹配下界，得到
+\[
+ V_G(r)=2rS_G(L)+\frac{r^2L^2}{dG^2}+O_r(G^{-5/2}).
+\]
+这一步不能直接以 $t=0$ 的值代替单表极值，否则比较分表与单表的主项会改变。
+
+\sect{五\quad 第二张表只有一行时，怎样保留负门槛}
+
+令 $n=G-2\ge1$。表 A 的节点为 $0=s_0<s_1<\cdots<s_n$，表 B 只有一个节点 $s_B$。令 B 的常斜率为 $v_B$，能量为 $E_B=s_Bv_B^2$。考虑如下约束
+\[
+ \begin{aligned}
+ X&\le s_{i-1}+Z_A(s_i)\quad (1\le i\le n),\\
+ X&\le s_n+Z_B(s_B),\qquad X\le s_B-E_B .
+ \end{aligned}
+\]
+若 $X>s_n$ 且 $Z_B(s_B)>0$，这些约束足以保证原问题的覆盖。对 $0<z<X$，选第一个不小于 $X-z$ 的节点，用它的前一节点严格小于 $X-z$ 即得门槛严格大于 $z$。对 $-\min(E_A,E_B)<z\le0$，由 $X-z\le s_B$ 和 $Z_B(s_B)>0$，直接用 B 全行即可。这里的末端约束故意比只检验正门槛时更强。
+
+\par\badge{1\quad 一个可达下界}
+
+给各约束依次分配权重 $\lambda_1,\ldots,\lambda_n,t^2,u^2$，均非负且总和为 $r-1$。置
+\[
+ \begin{gathered}
+ P=1+\sum_{i=1}^n\lambda_i,\qquad
+ U_i=1+\sum_{j=i}^n\lambda_j,\quad U_{n+1}=1,\\
+ z_i=\sqrt{\lambda_i/U_i},\quad z_{n+1}=t,\quad z_0=0.
+ \end{gathered}
+\]
+按权重求右端之和，减两表能量，再对斜率最大化。表 A 用前稿 (F4) 的逐项配方。表 B 有 $Z_B(s_B)=1/s_B+2v_B$，斜率相关部分为 $2t^2v_B-(1+u^2)s_Bv_B^2$，最优 $v_B=t^2/[(1+u^2)s_B]$。因此最大值为
+\[
+ \Phi=
+ \sum_{i=1}^{n}\left[\lambda_{i+1}s_i+
+       \frac{\lambda_i P^2}{s_i U_i U_{i+1}}\right]
+ + u^2s_B+\frac{t^2}{s_B}\left(1+\frac{t^2}{1+u^2}\right),
+ \qquad \lambda_{n+1}=t^2 .
+\]
+将各长度分别取到使相应两项相等，得到
+\[
+ J=2P\sum_{i=1}^{n} z_i z_{i+1}
+       +2tu\sqrt{1+\frac{t^2}{1+u^2}} .
+\]
+以下证明 $\max J$ 可行。单独使用算术与几何平均不等式尚不足以推出这点。
+
+\par\badge{2\quad 从最大点恢复可行节点}
+
+权重单纯形紧，$J$ 连续。最大点不含零权重。否则从一个正权重移出小量 $\delta$，分给与正权重相邻的零权重。因为每条边都是相邻两个权重乘积的平方根乘以光滑正因子，已有正项至多损失 $O(\delta)$，新项至少增加正常数乘 $\sqrt\delta$。
+
+在此最大点固定 $t,u$，则 $P$ 也固定。前 $n$ 项可按 $\prod_{i=1}^n(1-z_i^2)=1/P$ 自由分配。因此存在共同乘子 $\kappa$ 满足
+\[
+ z_{i-1}+z_{i+1}=\kappa z_i/(1-z_i^2)\quad(1\le i\le n).
+\]
+各成对项相等的候选长度为
+\[
+ s_i=\frac{P}{U_{i+1}}\frac{z_i}{z_{i+1}},\qquad
+ s_B=\frac{t}{u}\sqrt{1+\frac{t^2}{1+u^2}} .
+\]
+递推给出 $z_i^2+z_{i-1}^2-z_i^2z_{i-1}^2-\kappa z_i z_{i-1}=z_1^2$，故 $s_{i-1}/s_i=1-z_1^2/z_i^2<1$。这样表 A 内部已严格有序，表 B 暂不与其比较。
+
+固定这些长度，取配方所得斜率。A 的第 $i$ 行斜率为 $\sum_{j=i}^{n}P(1/U_{j+1}-1/U_j)/s_j>0$。由于 $\Phi$ 对各长度的偏导为零，$J$ 的权重切向导数等于固定长度时 $\Phi$ 的权重切向导数。又因斜率也是驻点，后者等于用这些斜率计算的约束右端向量与切向量的内积。最大点权重全正，故所有右端相等。令其共同值为 $X$，则
+\[
+ X=s_n+Z_B(s_B)=s_B-E_B,\qquad s_B>X>s_n .
+\]
+这就补上跨表的严格顺序和负门槛，且原目标恰好等于 $\max J$。从而任取 $t,u>0$，只要 $P=r-t^2-u^2>1$，就有
+\[
+ U_G(r)\ge 2P A_{G-1}(t,P)+2tu\sqrt{1+\frac{t^2}{1+u^2}} .
+\]
+这里试探权重只给出下界，可行表是从整个 $J$ 的最大点恢复的。论证并未假定任意一组试探权重都能直接恢复可行表。
+
+\sect{六\quad 相邻长度的差与第二表的增益}
+
+取 $K=G-1$，令
+\[
+ t=\frac{rL}{d_1 K},\qquad u=t/D,\qquad P=r-t^2-u^2 .
+\]
+因固定 $r$ 时 $d_1>0$，这些数在 $G$ 充分大时满足第五节条件。B 项为 $2tu+O_r(K^{-4})$，与第四节的二次项合并，得到
+\[
+ -dt^2-Du^2+2tu=-d_1t^2 .
+\]
+因此对某个只依赖 $r$ 的有限常数 $C_r$ 有
+\[
+ U_G(r)\ge 2rS_{G-1}(L)+\frac{r^2L^2}{d_1G^2}-C_rG^{-5/2}.
+\]
+减去第四节的单表值，用第三节的相邻差，得到
+\[
+ \begin{aligned}
+ \liminf_{G\to\infty}G^2(U_G-V_G)
+ &\ge r^2L^2\left(\frac1{d_1}-\frac1d\right)-rL^2\\
+ &=\frac{rL^2(1-d^2)}{d\,d_1}.
+ \end{aligned}
+\]
+最后一步用 $D=r+d$。分表挪走一行的代价为 $rL^2/G^2$ 的主项，末端多出一次分配机会的收益在给定参数范围内严格超过这笔代价。上述估计对每个固定 $r$ 成立，靠近端点时不能把它当成小行数的数值判据。
+
+本附录是对变权重表模型的局部研究。它不改变原稿 $r=7/3$ 的单表结论，也没有把变化后的权重赋予未证明的矩阵或实验含义。
+\par\endgroup
+\page{16}{附录丙 · 大权重}{大权重下的双表最优值与切换位置}
+\begingroup\parskip=6.3pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+\parskip=3.1pt\baselineskip=17.9pt\abovedisplayskip=6.3pt\belowdisplayskip=6.3pt
+
+\sect{1\quad 问题和结论}
+
+保留双表模型的负门槛，允许任意有限行。只将目标中 $X$ 的权重改为任意 $\Gamma=r-1>0$。记双表上确界为 $D_2(\Gamma)$，要求一表为空的上确界为 $D_1(\Gamma)$，两者均按 $\Gamma X-E_A-E_B$ 计，不乘 $\sqrt3$。下文的对数均为自然对数。
+
+当 $\Gamma\to\infty$ 时，
+\[
+ \begin{aligned}
+ D_2(\Gamma)&=\frac{4}{3\sqrt3}\Gamma^{3/2}+\Gamma\log\Gamma
+     +\left(\frac23\log 2-\log 3\right)\Gamma
+     +O(\sqrt\Gamma\log^2\Gamma),\\
+ D_1(\Gamma)&=\frac{4}{3\sqrt3}\Gamma^{3/2}+\frac23\Gamma\log\Gamma
+     +\frac43\log(2/\sqrt3)\,\Gamma
+     +O(\sqrt\Gamma\log^2\Gamma).
+ \end{aligned}
+\]
+故双表相对单表的绝对增益为
+\[
+ D_2(\Gamma)-D_1(\Gamma)
+   =\frac{\Gamma}{3}\log(\Gamma/12)+O(\sqrt\Gamma\log^2\Gamma).
+\]
+只要权重充分大，这个增益就严格为正。式中 12 来自渐近系数，不能据此断言临界权重是 12。这里先对行数取上确界，结论也不直接适用于预先固定的行数。
+
+证明先固定 $X$，求覆盖所需的最小总能量。对充分大的 $X$，可用只切换一次的连续方案取得最小值。下界允许任意次数的交替。
+
+\sect{2\quad 覆盖条件与一个单调量}
+
+每侧 $c$ 的非负斜率 $V_c$ 为平方可积函数。有限表在每行取常数，表尾延零。记
+\[
+ \begin{gathered}
+ B_c(s)=\int_0^s V_c,\qquad H_c(s)=\int_0^s V_c^2,\qquad
+ E_c=H_c(\infty),\\
+ m_c(s)=\frac{1+B_c(s)}s,\quad
+ Z_c(s)=s m_c(s)^2-H_c(s),\quad
+ \delta_c(s)=Z_c(s)+s-X .
+ \end{gathered}
+\]
+取 $e=\min(E_A,E_B)$ 和 $L=X+e$。有限表要求对每个 $z>-e$，至少一侧右端点满足 $Z_c>z$ 的各行总长不小于 $X-z$。因 $Z_c'=-(m_c-V_c)^2$ 几乎处处成立，计入的行形成前缀。令 $z=X-s$ 再由连续性处理末端，得到连续放宽条件
+\[
+ \max(\delta_A(s),\delta_B(s))\ge0\qquad (0<s\le L).
+\]
+称 $\delta_c(s)\ge0$ 为该侧覆盖 $s$。这样写保留了 $X<s\le L$ 的约束。第 7 节会将构造还原为有限表。
+
+暂略下标。由柯西不等式，
+\[
+ Z(s)\le 2m(s)-1/s,\qquad
+ m(s)\le1/s+\sqrt{E/s}.
+\]
+记 $v=m-V$。由 $m'=-v/s$ 和 $\delta'=1-v^2$，函数
+\[
+ F(s)=m(s)-\frac{\delta(s)}{2s}+\log s
+\]
+在远离零的紧区间上绝对连续，且
+\[
+ F'(s)=\frac{(v(s)-1)^2}{2s}+\frac{\delta(s)}{2s^2}.
+\]
+故在本侧始终覆盖的区间 $[a,b]$ 上，$F$ 不减。若 $a\ge1$，由初点的 $Z$ 上界得
+\[
+ m(s)\ge M_a(s)+\frac{\delta(s)}{2s},\qquad
+ M_a(s)=\frac{X-a+1/a}{2}-\log(s/a),\quad a\le s\le b .
+\]
+以后反复使用如下推论。覆盖点上若 $m(s)\ge M+\delta(s)/(2s)$ 且 $M\ge1$，则
+\[
+ H(s)=s m(s)^2-X+s-\delta(s)
+ \ge sM^2-X+s .
+\]
+这是因为展开后余下 $(M-1)\delta(s)+\delta(s)^2/(4s)$ 非负。
+
+\sect{3\quad 一个可达到的能量函数}
+
+以下假设 $X$ 充分大。定义
+\[
+ \begin{aligned}
+ A_X(s)&=s(X/2-\log s)^2-X+s,\\
+ T_X(s)&=s\exp\!\left(\frac{X-s+1/s}{2}-1\right),\\
+ J_X(s)&=A_X(s)+2T_X(s)-X .
+ \end{aligned}
+\]
+单表必须覆盖 $[1,X]$，所以总能量至少为 $A_X(X)$。取 $V=X/2-1$ 于 $[0,1]$，随后取 $V=X/2-1-\log s$ 直至 $X$，其余为零。前段有 $\delta=(s-1)^2/s$，后段有 $m=X/2-\log s$、$\delta=0$，达到该界。
+
+双表取 $S\in[X/2,X-2]$，记 $T=T_X(S)$，则 $T\ge S$。令 $A$ 侧使用上述单表斜率，到 $S$ 后即为零。令
+\[
+ V_B(s)=
+ \begin{cases}
+ (X-S-1/S)/2,&0<s\le S,\\
+ \log(T/s),&S<s\le T,\\
+ 0,&s>T .
+ \end{cases}
+\]
+于是 $A$ 覆盖至 $S$，且 $E_A=A_X(S)$。另一侧在 $S$ 有 $\delta_B(S)=0$。从 $S$ 至 $T$，有 $m_B(s)=1+\log(T/s)$ 和 $\delta_B(s)=0$，故 $E_B=2T-X$。在 $s\ge T$ 时 $\delta_B(s)=(s-T)^2/s\ge0$。因此负门槛也满足，总能量恰为 $J_X(S)$。
+
+取 $S_0=X-2\log X$ 作比较，直接展开得到
+\[
+ J_X(S_0)=X^3/4-\tfrac32 X^2\log X+O(X^2)<X^3/4 .
+\]
+以下求下界时只需考虑 $E_A+E_B\le X^3/4$ 的方案。
+
+\sect{4\quad 定位两侧可能交替的区间}
+
+将覆盖 $x=X/2$ 的一侧称作 $A$，另一侧称作 $B$。由第 2 节，
+\[
+ m_A(x)\ge X/4,\qquad
+ H_A(x)\ge x(m_A(x)-1/x)^2>X^3/40,\qquad \delta_A(x)=O(X).
+\]
+若 $A$ 在 $y\ge x$ 也覆盖，则不需要中间连续覆盖。直接积分 $m'$ 并用柯西不等式可得
+\[
+ m_A(y)\ge m_A(x)-
+ \sqrt{(y-x+\delta_A(x)-\delta_A(y))(1/x-1/y)} .
+\]
+对 $64X\le y\le X^3/256$，根号内至多为 $X^2/128+O(1)$，所以 $m_A(y)\ge X/7$。这导致 $H_A(y)\ge y(X/7-1/y)^2>X^3/4$，矛盾。因此这一整段都不能由 $A$ 覆盖。
+
+令 $a$ 为 $B$ 在 $[1,L]$ 内最早的覆盖点。下面证明它存在且
+\[
+ X-O(\log X)\le a\le 64X .
+\]
+各估计中的常数与方案无关。
+
+\par{\color{accent}$\bullet$}\enspace 若 $L\le64X$，则 $e\le63X$，由 $H_A(x)>X^3/40$ 知 $E_B=e$。此时 $\delta_B(L)\ge0$，故 $a$ 存在。因 $X-a\le 1/a+2\sqrt{63X/a}$，先得 $a\ge X/2$，再得 $a\ge X-O(1)$。
+\par{\color{accent}$\bullet$}\enspace 若 $L>64X$，记 $b=64X$ 和 $y_0=\min(L,X^3/256)$。$B$ 必覆盖 $[b,y_0]$。若 $y_0=L$，则 $e<X^3/40$，故 $E_B=e$。若 $y_0=X^3/256$，用总能量界。两种情形均有 $m_B(y_0)=O(1)$。由 $F_B(b)\le F_B(y_0)$、$\delta_B(b)\le 2m_B(b)+b$，得
+\[
+ (1-1/b)m_B(b)\le m_B(y_0)+\log(y_0/b)+1/2=O(\log X).
+\]
+再对 $a,b$ 用上面的两点积分估计，不要求 $B$ 在中间始终覆盖，得到
+\[
+ \frac{X-a}{2}\le m_B(a)
+ \le O(\log X)+\sqrt{(b+2m_B(a))/a}.
+\]
+由 $a\ge1$ 先得 $m_B(a)=O(\sqrt X)$，故 $a\ge X/2$。代回即得 $m_B(a)=O(\log X)$，从而得到所需下界。
+
+由最早覆盖点的定义和连续性，$A$ 覆盖 $[1,a]$。于是
+\[
+ E_A\ge A_X(a)\ge X^3/4-O(X^2\log X).
+\]
+最后一步用 $a\ge X-O(\log X)$ 和 $A'_X(s)=(X/2-\log s-1)^2\ge0$。这就迫使 $E_B=O(X^2\log X)$，因此 $e=E_B$ 且 $L<X^3/256$。
+
+令 $S$ 为 $A$ 在 $[a,L]$ 的最后覆盖点，故 $a\le S\le64X$。$B$ 覆盖 $[S,L]$。若 $S<L$，这来自连续性；若 $S=L$，用 $H_B(L)\le E_B=e$。中间的 $[a,S]$ 可以出现任意多次切换。
+
+\sect{5\quad 跨过未必连续覆盖的部分}
+
+令 $\Delta=S-a$。当某侧在 $a,S$ 都覆盖时，由两点积分估计和平方根的切线界，
+\[
+ m(S)\ge m(a)-\frac{\Delta}{\sqrt{aS}}
+            -\frac{\delta(a)-\delta(S)}{2\sqrt{aS}} .
+\]
+当 $\Delta=0$ 直接取等号。因 $1\le a\le S$，将两侧在 $a$ 的下界分别代入，可得
+\[
+ \begin{aligned}
+ m_A(S)&\ge X/2-\log S-\omega+\delta_A(S)/(2S),\\
+ m_B(S)&\ge (X-S+1/S)/2+\theta+\delta_B(S)/(2S),\\
+ \omega&=\frac{\Delta}{\sqrt{aS}}-\log(S/a),\qquad
+ \theta=\frac{\Delta}{2}\left(1-\frac1{\sqrt{aS}}\right)^2 .
+ \end{aligned}
+\]
+第一行使用 $A$ 在 $[1,a]$ 的单调量，第二行使用 $Z_B(a)\le 2m_B(a)-1/a$。令 $t=\log(S/a)$，则 $\omega=2\sinh(t/2)-t$。因 $S/a\le128$，有 $0\le\omega\le C\Delta^3/X^3$，其中 $C$ 为绝对常数。同时 $\theta\ge\Delta/4$。故
+\[
+ E_A\ge A_X(S)-O(\Delta^3/X).
+\]
+这里 $X/2-\log S-\omega>1$，可使用第 2 节的能量推论。
+
+若 $S\ge X-2$，则 $\Delta=O(X)$，上式给出
+\[
+ E_A\ge A_X(X-2)-O(X^2)
+     =X^3/4-X^2\log X-O(X^2)>J_X(S_0).
+\]
+此类方案不能更优。只余 $X-O(\log X)\le a\le S<X-2$，所以 $\Delta=O(\log X)$。
+
+记 $T'=T_X(S)e^\theta$。在 $[S,L]$ 使用 $F_B$ 的单调性可得
+\[
+ m_B(s)\ge 1+\log(T'/s)+\frac{\delta_B(s)}{2s}.
+\]
+有 $T'\ge S$。若 $T'>L$，在 $L$ 处的能量推论将给出 $H_B(L)>L-X=e$，矛盾。故 $T'\le L$。在 $T'$ 处再用该推论可得
+\[
+ E_B\ge 2T'-X\ge 2T_X(S)-X+2T_X(S)\theta .
+\]
+由于 $T_X(S)\ge S\ge X/2$，最后的额外项至少是 $X\Delta/4$，足以补偿 $O(\Delta^3/X)$ 的损失。$\Delta>0$ 时补偿后还有严格余量。结合第 3 节的构造，证明了充分大的 $X$ 下连续双表最小总能量为
+\[
+ \mathcal E_2(X)=\min_{X/2\le S\le X-2} J_X(S).
+\]
+这一步不需要事先假设出现交替的次数有限。
+
+\sect{6\quad 最优切换位置与能量展开}
+
+求导得
+\[
+ J'_X(S)=(X/2-\log S-1)^2-
+ (S-2+1/S)\exp\!\left(\frac{X-S+1/S}{2}-1\right).
+\]
+第二个正项除以第一个正项，其比值的对数导数为
+\[
+ \frac{1-1/S^2}{S-2+1/S}-\frac12-\frac{1}{2S^2}
+       +\frac{2}{S(X/2-\log S-1)}=-\frac12+O(1/X)
+\]
+且在整个区间上一致成立。比值在左端趋于无穷大，在右端趋于零。因此极小点 $S_X$ 唯一且在内部。将导数等于零的方程取对数，先得 $X-S_X=2\log X+O(1)$。再代入 $S_X=X-O(\log X)$ 得
+\[
+ X-S_X=2\log X+2-2\log4+O(\log X/X).
+\]
+由同一方程可得 $2T_X(S_X)=X^2/2+O(X\log X)$。令 $Y=X-S_X$，则
+\[
+ A_X(S_X)=X^3/4-X^2\log X-YX^2/4+O(X\log^2 X).
+\]
+合并两侧，连同第 3 节的单表结果，
+\[
+ \begin{aligned}
+ \mathcal E_2(X)&=X^3/4-\tfrac32 X^2\log X+X^2\log2+O(X\log^2 X),\\
+ \mathcal E_1(X)&=X(X/2-\log X)^2 .
+ \end{aligned}
+\]
+最优方案留给第二侧的正门槛区间宽度增长如 $2\log X$，在总长度 $X$ 中的占比却趋于零。
+
+\sect{7\quad 还原严格门槛与任意有限行}
+
+单表构造在 $[0,X]$ 分格。双表构造将 $A$ 侧分到 $S_X$，将 $B$ 侧分到 $2T_X(S_X)$，后者的节点包括 $S_X$ 和 $T_X(S_X)$。末端足够长，因为 $X+e\le X+E_B=2T_X(S_X)$。令所有格长至多为 $h>0$，每格改取平均斜率。节点处 $B_c$ 不变，$H_c$ 不增，故 $Z_c$ 不减，总能量与最小能量均不增加。
+
+把目标长度改为 $X'=X-h>0$，记新的最小能量为 $e'$。对任意 $z>-e'$，若 $u=X'-z>0$，则 $u<X+e$。在覆盖 $u$ 的指定区间内取首个不小于 $u$ 的节点 $s_i$。双表在 $u=S_X$ 处选 $A$ 侧。于是 $s_i-u<h$，从而
+\[
+ Z_c^{\rm new}(s_i)\ge X-s_i>z .
+\]
+该前缀的长度至少是 $u$，这正是严格门槛要求。$u\le0$ 时无需额外条件。
+
+对每个充分大的固定目标长度 $X$，也可先在 $X+h$ 作连续构造，再用上述步骤还原为长度 $X$ 的有限表。两种最小能量随 $X$ 连续，双表情形可由第 6 节唯一内点方程及非零导数推出。令 $h\downarrow0$ 可知两式亦给出任意有限行在固定 $X$ 下的能量下确界，无须断言有限行一定取等。
+
+\sect{8\quad 回到大权重}
+
+对两种情形统一写
+\[
+ \Gamma X-\mathcal E_i(X)
+ =f(X)+\alpha X^2\log X+\beta X^2+O(X\log^2 X),
+ \qquad f(X)=\Gamma X-X^3/4 .
+\]
+双表的 $(\alpha,\beta)=(3/2,-\log2)$，单表为 $(1,0)$。固定有界的 $X$ 至多给出 $O(\Gamma)$，而试探点 $X_0=2\sqrt{\Gamma/3}$ 已有正的 $\Gamma^{3/2}$ 阶目标值。又因大 $X$ 时 $\mathcal E_i(X)\ge X^3/8$，可排除 $X\ge4\sqrt\Gamma$。
+
+在剩下的区间上，显式修正项的导数为 $O(\sqrt\Gamma\log\Gamma)$，且有精确恒等式
+\[
+ f(X_0)-f(X)=\frac14(X-X_0)^2(X+2X_0).
+\]
+因此偏离 $X_0$ 最多使显式部分增加 $O(\sqrt\Gamma\log^2\Gamma)$，这可由对 $|X-X_0|$ 的二次式配方直接得到。余项在同一区间也有该上界。代入 $X_0$ 即得
+\[
+ D_i(\Gamma)
+ =\frac{4}{3\sqrt3}\Gamma^{3/2}
+  +\frac{2\alpha}{3}\Gamma\log\Gamma
+  +\frac43\bigl(\alpha\log(2/\sqrt3)+\beta\bigr)\Gamma
+  +O(\sqrt\Gamma\log^2\Gamma).
+\]
+取两组参数即得第 1 节的结论。以上是双表变权问题的数学推导，不涉及将一般权重解释为原三维矩阵模型的物理参数。
+\par\endgroup
+\end{document}

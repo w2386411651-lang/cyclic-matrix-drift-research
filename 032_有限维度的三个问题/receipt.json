@@ -1,0 +1,18 @@
+{
+  "name": "cyclic-frontier-local.zip",
+  "sha256": "d600ef3dd16843081484067dc91801f638cb617c84afd2ca842f07284f74ea19",
+  "results": {
+    "files": 33,
+    "checks": [
+      "finite_test",
+      "intertwine_test",
+      "selection_test",
+      "pooling_test"
+    ],
+    "equations": 610,
+    "layouts": 840,
+    "exact_cases": 10,
+    "product_checks": 6654,
+    "scope": "Finite checks only. No formal proof, independent review or priority claim."
+  }
+}

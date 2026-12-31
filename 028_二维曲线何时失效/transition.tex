@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Transition scales of diagonal cyclic contractions},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 11.4pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 11.4pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 高维反例与精确极限}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 30 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=19pt
+
+
+\pdfbookmark[1]{摘要}{overview}
+{\cb\color{accent} 矩阵分析 \quad / \quad 循环收缩的过渡区}\par\vspace{14pt}
+{\cf 二维曲线何时失效}\par\medskip
+{\cc\color{accent} 逐坐标缩放的高维反例与两种精确极限}\par\vspace{14pt}
+\sect{问题}
+把一组线性变换接成环，要求每一步都不放大向量。每次看到连续的若干步，给这一段的总大小和低秩近似误差设定上限。允许各方向混合时，整圈乘积的最大绝对迹为 $V$。每步只能沿固定坐标缩放时，这个值降为 $D$。改变各段的限制，$V/D-1$ 最大能有多大？\par
+\sect{一条被三维反例排除的猜测}
+前稿解出了一对相邻变换的例子。它只需两个方向，就能达到固定环长下的最坏首项。若环越来越长，每次却只漏看极少几步，这对变换是否仍能代表最坏情况？\par
+第 09 节证明，原曲线在二维确实给出过渡区的精确极限。但三维不同。第 16 至 17 节给出一个 512 步的反例，其中只有三步改变向量。在相同维度、环长、观测长度和信号门槛下，新例的相对差距超过 $0.0135\%$，原例低于 $0.0120\%$。第 07 节另有一个信号更接近上限的反例。\par
+\sect{两个方向够用的范围}
+设最小维度为 $n$，规定 $V$ 距上限 $n$ 至多为 $\xi$。把漏看步数除以看到的步数，记作 $\eta$。在 $\xi^3\ll\eta\ll\xi$ 时，最坏相对差距的首项为
+\[
+               \boxed{\displaystyle \frac{\eta\xi}{n}\left(1-\frac1n\right).}
+\]
+维度进入系数。当 $\eta\ll\xi^3$，首项变为 $\xi^4/(32n)$，仅用两个方向又能达到。第 11 至 15 节证明后一极限。两式都允许维度同时增长。\par
+\vfill
+{\cnsmall\color{graytext} 仅在本地交付。未核实首创性，未经独立同行评审。}\par\page{01}{问题与结论}{哪些极限已经确定}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 同一组观测上限下比较两个最优值}
+
+设 $A_i$ 是算子范数至多为 1 的实或复矩阵，尺寸 $n_i\times n_{i+1}$，下标按模 $k$ 计算。令 $n=\min_i n_i\ge2$。观察长 $2\le d<k$ 的连续段 $W$ 的有序乘积 $P_W$，任选非负预算
+\[
+ e_j(P_W)^2=\sum_{\ell>j}\sigma_\ell(P_W)^2\le b_{Wj}\quad(j\ge0).
+\]
+奇异值按降序排。允许只测部分位置和秩。$V$ 是整圈绝对迹的最大值，$D$ 限制为非负矩形对角因子时的最大值。固定尺寸和两种长度，取
+\[
+       M=\sup_{V\ge n-\xi}(V/D-1),\qquad g=k-d,\qquad\eta=g/d .
+\]
+上确界对全部观测表取。本文考察 $\xi\downarrow0$，长度可以随之改变。$a\ll b$ 表示 $a/b\to0$。
+
+\sect{2\quad 定理}
+
+对任何这样的参数序列，以下两个结论允许 $n$ 同时变化。
+\[
+ \begin{aligned}
+   \xi^3\ll\eta\ll\xi &\ \Longrightarrow\
+                nM=(1-1/n+o(1))\eta\xi ,\\
+   \eta\ll\xi^3 &\ \Longrightarrow\
+                nM=(1/32+o(1))\xi^4 .
+ \end{aligned}                                                     \tag{U1}
+\]
+当 $\eta/\xi\to\rho>0$，记 $J=nM/\xi^2$。若 $n=2$，则
+\[
+ J\longrightarrow [1-(1-\rho)_+^2]/4 .                            \tag{U2}
+\]
+对每个固定 $n\ge3$，存在常数 $C_n,c_n>0$，使每个充分小的固定正 $\rho$ 都满足
+\[
+ (1-1/n)\rho-C_n\rho^{3/2}\le\liminf J
+ \le\limsup J\le(1-1/n)\rho-c_n\rho^{3/2}.                       \tag{U3}
+\]
+因此小正比值下，二维曲线低估高维最坏值。结论 (U3) 先固定 $\rho$ 取极限，再比较不同的小 $\rho$。它没有假设上下极限相等。
+
+第 02、09、11 节使用附带前稿《逐坐标缩放的最坏损失》的约化、固定环长误差界及相邻两步例子，用 T 标记前稿公式。
+\par\endgroup
+\page{02}{谱与误差}{从矩形乘积到对数损耗}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 记号及可直接复核的估计}
+
+设可行的绝对迹为 $T\ge n-\xi$，上界时通常取 $T=V$。前稿第 02 节对各顶点的整圈非零广义特征子空间作压缩，再逐步极分解。得到 $n$ 阶可逆收缩，保留全迹，所有段的奇异值逐项不增。调相后整圈迹为正实数，各步写为 $e^{-hX_i}$，最后一步额外右乘酉矩阵 $U$。其中
+\[
+ X_i\succeq0,\quad S=\sum_i X_i,\quad a_i=\operatorname{tr}X_i,\quad
+ \operatorname{tr} S=1,\quad p=\operatorname{tr}S^2,\quad z=\|U-I\|_F .
+\]
+$h$ 是整圈行列式模的负对数，$h\le-\log(1-\xi)\le\xi+\xi^2$。$h=0$ 时对角单位阵可行。前稿第 05 节配方前的估计给出
+\[
+ T-D\le h^2/4+12h^3+6.5zh^2-.48z^2 .
+\]
+故 $T\ge D$ 时 $z=O(h)$。前稿 (T4) 还给出 $n/D=1+O(\xi)$，与维度无关。记 $\lambda_j$ 为 $S$ 的降序谱，$\Lambda_j=\sum_{i\le j}\lambda_i$。
+
+\sect{2\quad 每个段的实际谱}
+
+任一窗口 $W$ 的补段记为 $G$。用 $S_W,a_W$ 等表示局部和。令 $b$ 为该段奇异值的负对数除以 $h$，按降序排，$\mu$ 为 $S_W$ 的降序谱。则
+\[
+ \sum b_j=a_W,\qquad \sum|b_j-\mu_j|\le E:=2z+2h^2.             \tag{U4}
+\]
+移走段内的 $U$ 会将部分 $X_i$ 酉共轭，使和改变至多 $2za_W$，这里使用核范数。记新和为 $S'_W$。$P_WP_W^*$ 和 $e^{-2hS'_W}$ 到二次相同，核范数余项之和至多 $3h^3$。二者均不低于 $e^{-2h}I$，由对数的积分公式，取对数后的核范数距离至多扩大 $e^{2h}$ 倍。对厄米矩阵，降序谱的绝对差之和不超过核范数距离，可把矩阵差拆成秩一正负项，用单调性和迹逐项相加。因此得到 (U4)。
+
+后文按损耗从大到小比较前缀。若新段中任意指定的 $j$ 个坐标平方和不超过原段最小 $j$ 个奇异值的平方和，秩 $n-j$ 的预算就已满足。
+\par\endgroup
+\page{03}{谱分层}{哪些损耗可以放回原位置}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 按特征值的间隙分层}
+
+在 $S$ 的特征基中，取 $F_i\succeq0$，使 $X_i=S^{1/2}F_i S^{1/2}$ 且 $\sum F_i=I$。在支撑上取逆平方根，两边乘 $X_i$，零空间的单位阵任意分配给一步。记 $P_r$ 为前 $r$ 个坐标的投影，$\lambda_{n+1}=0$。写
+\[
+ S=\sum_{r=1}^n\Delta_rP_r,\qquad
+ \Delta_r=\lambda_r-\lambda_{r+1},\qquad
+ w_{ri}=\Delta_r\operatorname{tr}(P_r F_i).
+\]
+第 $r$ 层总量为 $r\Delta_r$，第 $i$ 步总量为 $a_i$。$S_W$ 与 $F_W^{1/2}S F_W^{1/2}$ 同谱。对后者按层求前 $j$ 项特征值之和的上界。$r\le j$ 时用整层的迹，$r>j$ 时用 $F_W\preceq I$，故
+\[
+ \sum_{\ell\le j}\mu_\ell
+ \le\sum_{r\le j}\Delta_r\operatorname{tr}(P_rF_W)
+             +j\sum_{r>j}\Delta_r
+ =\Lambda_j-\sum_{r\le j}\sum_{i\in G}w_{ri}.                  \tag{U5}
+\]
+
+\sect{2\quad 按可容纳的坐标分配}
+
+第 $r$ 层的量只允许保留在第 $r$ 至 $n$ 个坐标中。每个坐标 $\ell$ 的容量为 $\lambda_\ell$。保留意味着不改变该笔量原来的步骤位置，超出容量的部分均匀分配给全圈。若 $y_{i\ell}$ 是留在第 $i$ 步第 $\ell$ 轴上的量，则
+\[
+ \sum_{\ell\le j}\sum_{i\in G} y_{i\ell}
+       \le\sum_{r\le j}\sum_{i\in G}w_{ri}.
+\]
+从 $r=n$ 向下依次填满可用容量，最少需要均摊的总量是
+\[
+ \beta=\max_j\left(\sum_{r\ge j}r\Delta_r-\sum_{\ell\ge j}\lambda_\ell\right)
+       =\max_j (j-1)\lambda_j\le1-1/n .                          \tag{U6}
+\]
+理由是处理第 $j$ 层时，先前各层要么已决定必须移走的总量，要么可用位置再次填满，新移走的累计量等于该后缀的供给减容量。两者取大正好递推得到最大值。任意分配也都必须移走每个后缀的超额。最后用 $j\lambda_j\le1$。
+\par\endgroup
+\page{04}{局部与均匀分摊}{让分配同时满足所有实际预算}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 升到实际的奇异值平方}
+
+令 $v$ 的前 $j$ 项和为 $\min(1,\Lambda_j+E)$，$j\ge1$。这是降序非负向量，和为 1。把各轴保留量向下截到总量不超过 $v_\ell$，最多减少 $E$，仍记为 $y_{i\ell}$。令 $r_\ell=\sum_{i\in G}y_{i\ell}$。由 (U4)、(U5) 有
+\[
+ \sum_{\ell\le j}(v_\ell-b_\ell)\ge\sum_{\ell\le j}r_\ell,\qquad
+ \sum_\ell(b_\ell-v_\ell)_+\le2E .
+\]
+前式在前缀达到 1 时用 $\sum r_\ell\le a_G$。后式用 $\mu_\ell\le\lambda_\ell$ 和 $\sum(\lambda_\ell-v_\ell)_+\le E$。
+
+令 $f(u)=1-e^{-2hu}$。在 $[0,1]$ 上导数介于 $2he^{-2h}$ 和 $2h$，故
+\[
+ \sum_{\ell\le j}[f(v_\ell)-f(b_\ell)]
+ \ge2he^{-2h}\sum_{\ell\le j}r_\ell-8h^2E .
+\]
+把保留量再乘 $e^{-2h}$，每个坐标剩余容量除以 $d$ 加到每步。以 $h$ 乘这些量作为对数损耗。每段各轴的对数损耗恰是 $h(v_\ell-e^{-2h}r_\ell)$。从 $v_\ell$ 扣走的部分所造成的平方亏损减少至多 $2he^{-2h}r_\ell$。每步再给第一轴加对数损耗 $\kappa/d$，$\kappa=5h^2E$。因 $2e^{-2(h+\kappa)}>1.6$，补足所有前缀误差。
+
+\sect{2\quad 分摊只为多出的步数付费}
+
+设 $\eta\le1$。调整后的均摊总量至多 $\beta+E+2h$。记 $L=\operatorname{tr}e^{-hS}$，由凸性与 $v$ 主序支配 $\lambda$，
+\[
+ D\ge L-\eta h(\beta+E+2h)-(1+\eta)\kappa .
+\]
+前稿第 08 节的三次展开给 $T\le L-.48z^2+.51zh^2+.1h^4$。其关键是三个厄米矩阵乘积之迹的实部在任意置换下相同。代入 $E$ 并对 $z$ 配方，得到维度一致的上界
+\[
+             T-D\le\eta h\beta+O(\eta h^2+h^4).                 \tag{U7}
+\]
+这里 $\eta^2h^2\le\eta h^2$。结合 (U6) 及第 02 节对 $h$ 的界，得到 (U1) 第一行的上界。
+\par\endgroup
+\page{05}{三维与高维构造}{把同样的损耗分成多个方向}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 恰有一个特殊步骤被漏掉时}
+
+固定 $n$，令 $k/g\to\infty$，$h=\xi$。取 $0<\theta<1/[n(n-1)]$，
+\[
+ a=1/n+\theta,\qquad b=1/n-(n-1)\theta,\qquad
+ S=\operatorname{diag}(a,\ldots,a,b).
+\]
+选实正交基 $u_i$，各向量的末坐标都等于 $1/\sqrt n$。可从这个末行补成正交矩阵，取其列。令 $X_i=S^{1/2}u_i u_i^\top S^{1/2}$，每个迹为 $1/n$，和为 $S$。在 $0,g,\dots,(n-1)g$ 依次放 $e^{-hX_i}$，其他位置全放单位阵。所有窗口、所有秩取实际达到的预算。
+
+漏去任一特殊步骤，余下的一阶损耗矩阵 $S-X_i$ 秩为 $n-1$。它在前 $n-1$ 维中有至少 $n-2$ 个特征值为 $a$，剩下的非零特征值由迹给出，等于 $b+\theta$。尤其前 $n-1$ 项之和恰好是 $1-1/n$。
+
+\sect{2\quad 省去计算巨大的环}
+
+漏去的 $g$ 步若全是单位阵，观测到的乘积总是 $Q=\prod_{i=1}^n e^{-h X_i}$ 的同一顺序，因为最后一个特殊步骤之后为整段单位，前面任意两特殊步骤之间不足 $g$ 个单位。令 $N=\|Q\|_*$，$T=\operatorname{tr}Q$。有
+\[
+ T=n-h+h^2\operatorname{tr}S^2/2+O(h^3),\qquad
+ T\le V\le N,\qquad 0\le N-T\le2h^4 .
+\]
+最后一式可将 $Q$ 分为厄米部与反厄米部。前者至少为 $.9I$，后者的平方范数开方至多 $h^2$，由指数展开即得。任一酉矩阵距单位阵的 Frobenius 范数为 $z$ 时，右乘它至多提高实迹 $-.45z^2+h^2z$。最大化即得。$T\ge n-h$ 对固定维度充分小的 $h$ 成立。
+
+令 $v$ 为 $(I-QQ^*)/(2h)$ 的降序谱。由展开知 $|v_j-\lambda_j|\le2h$，$1-2h\le\sum v_j\le1$。最后的上界也可用 $1-x^2\le-2\log x$。漏一个特殊步骤时，归一化平方亏损矩阵距 $S-X_i$ 的核范数也至多 $2h$，因为二次项起的总界为 $he^{2h}$。
+\par\endgroup
+\page{06}{能否换序}{换到另一个坐标需要多少代价}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 全程与单段的平方亏损}
+
+对最优对角组，整圈第 $j$ 轴的乘积记为 $z_j$，令 $y_j=(1-z_j^2)/(2h)$，按降序重排。前缀和记为 $Y_j,B_j$，分别对应 $y,v$。漏纯单位段的预算迫使 $Y_j\ge B_j$。对 $\psi(t)=\sqrt{1-2ht}$ 在 $v$ 处作上切，$\psi''\le-h^2$，再对一阶项分部求和得
+\[
+ N-D\ge h(Y_n-B_n)+\tfrac12h^2\|y-v\|_2^2
+      +h^2(v_{n-1}-v_n)(Y_{n-1}-B_{n-1}).                     \tag{U8}
+\]
+对角最优迹至少为 $n-h-O(h^2)$，故 $y$ 有界。若 $G$ 被漏掉，记第 $j$ 轴的归一化平方亏损比全程少了 $d_{Gj}\ge0$。对覆盖全圈的一族缺口有
+\[
+                 \sum_G d_{Gj}\ge z_j^2 y_j .
+\]
+因缺口内该轴的平方乘积 $w$ 给出 $2h d_{Gj}=z_j^2(1/w-1)\ge z_j^2(1-w)$，而各缺口的 $w$ 之积不超过 $z_j^2$。
+
+\sect{2\quad 决定首项的排除条件}
+
+先证 (U1) 第一行。固定 $\theta$，若 $T-D>\eta h$ 已足。否则 (U8) 和 $\eta\ll h$ 给 $y\to\lambda$。取 $n$ 个以特殊位置开始、彼此不交的缺口，余下单位弧用 $m=\lceil(k-ng)/g\rceil\le1/\eta$ 个纯单位缺口覆盖，末段可重叠。每个纯缺口有 $\sum_jd_{Gj}\le Y_n-B_n$。
+
+对每个特殊缺口，窗口前 $n-1$ 大亏损之和至少 $1-1/n-O(h)$。若它排除某一 $j<n$，则至多 $Y_n-y_j\to1-a<1-1/n$，矛盾。故必排除第 $n$ 轴，前 $n-1$ 轴损耗在这个缺口内减少至多 $1/n-b+o(1)$。由覆盖式，
+\[
+ (Y_n-B_n)/\eta\ge 1-b-n(1/n-b)+o(1)=(n-1)b+o(1).
+\]
+代入 (U8)，因 $h^4\ll\eta h$，令 $\theta\downarrow0$ 即得下界。若 $n\to\infty$，先嵌入固定 $m_0$ 维的例子，其余坐标补单位阵。上面改查前 $m_0-1$ 个亏损。因 $Y_n\to1$ 且前 $m_0$ 项逐项收敛，排除任一前 $m_0-1$ 轴仍至多得到 $1-a+o(1)$。故下界为 $1-1/m_0$，再令 $m_0\to\infty$。一般序列用子列法。
+\par\endgroup
+\page{07}{有理数反例}{一个有严格余量的三维反例}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 参数与需要比较的量}
+
+取第 05 节的实矩阵，选 $n=3$、$h=\xi=10^{-6}$、$g=1$、$d=3\,000\,000\,000$、$k=d+1$，以及
+\[
+ \theta=1/70,\quad a=73/210,\quad b=64/210,\quad
+ \rho=\eta/h=1/3000.
+\]
+仅三个因子非单位。二次项至少 $h^2/6$，三次起的余项绝对值至多 $h^3e^h/6$，故信号门槛满足。我们将证明这张表的 $3(V/D-1)/h^2$ 大于 $1/5000$。
+
+反设 $T-D\le h^2/5000$。由 (U8) 及 $N-T\le2h^4$ 得 $Y_3-B_3<h$，故 $1-2h\le Y_3\le1+h$。
+
+\sect{2\quad 换序和不换序都不够}
+
+若 $y_2\le1/3+6h$，则 $v_2-y_2\ge\theta-8h$。由于 $Y_2\ge B_2$，也有 $y_1-v_1\ge\theta-8h$。所以
+\[
+           (T-D)/h^2\ge(\theta-8h)^2-2h^2>1/5000 .
+\]
+若 $y_2>1/3+6h$，漏去任一特殊步后，观测要求前两项之和至少为 $2/3-4h$。若不同时使用第 1、2 轴，该和至多为 $Y_3-y_2<2/3-5h$。因此每个特殊缺口的前两轴合计至多扣去 $1/3+5h-y_3$。第 06 节的覆盖式给
+\[
+ \begin{aligned}
+ (Y_3-B_3)/\eta&\ge(1-2hY_3)(Y_3-y_3)-3(1/3+5h-y_3)\\
+              &\ge 2y_3-22h .
+ \end{aligned}
+\]
+又 $Y_2-B_2\ge(v_3-y_3)_+$，$v_2-v_3\ge a-b-4h>2\rho$。结合 (U8)，$(T-D)/h^2\ge\rho(2b-26h)-2h^2>1/5000$，仍矛盾。
+
+\sect{3\quad 同参数的旧例}
+
+前稿 (T9) 取 $t=h/2,\ s=1-t,\ v=\mu$，得 $V-D\le\mu[1-(s^2/\mu)^{1/d}]\le\eta(-\log s)$。故该例 $3(V/D-1)/h^2\le\rho/[(2-h)(1-h)]<1/5999$。新例至少比它高 $19.9\%$。这是相对差距彼此的比值，实际的迹差很小。
+\par\endgroup
+\page{08}{定维修正}{固定维度下如何主动改变目标谱}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 一个从一阶构造到实际预算的引理}
+
+以下两节假设 $\eta/\xi\to\rho\in(0,\infty)$，用 $T=V$。令 $w$ 为和为 1 的非负向量，$Z_{ij}\ge0$ 是放回原位置的量，满足
+\[
+ \sum_j Z_{ij}\le a_i,\qquad \sum_i Z_{ij}\le w_j,\qquad
+ \gamma=1-\sum_{i,j} Z_{ij}.
+\]
+对任意 $G$，要求 $w-Z(G)$ 的前 $m$ 大项和至少为 $S_W$ 的前 $m$ 个特征值之和，且 $w$ 主序支配 $\lambda$。其中 $Z(G)$ 是对缺口内各行求和。再要求 $m<n$ 时达到该上界的选轴中可包含第 1 轴，即存在一组含第 1 轴的 $m$ 个坐标已足以支配原谱前缀。以下构造满足这个要求。
+
+设第 2 至 $n$ 轴的目标值均至少为 $K h$。这里 $K$ 是充分大的固定数。则可以做到
+\[
+ V-D\le\eta h\gamma+
+       \tfrac12 h^2(\|w\|_2^2-p)+O_n(h^3+\eta h^2).              \tag{U9}
+\]
+
+\sect{2\quad 保留用于吸收余项的空间}
+
+将第 2 至 $n$ 轴各移 $K h$ 给第一轴，并将各轴保留量削减到调整后的容量以内，再统一乘 $1-4h$。削减量均归入各轴待均摊的部分。每轴的均摊量除以 $d$ 加在每步，最后乘 $h$ 作为对数损耗。原先选择的任何含第一轴的 $m<n$ 个坐标，其段内归一化损耗之和增加至少 $K h$。由 $E=O(h)$ 及 $1-e^{-2hu}=2hu+O(h^2u^2)$，足以覆盖谱误差和平方变换的误差。
+
+设当前窗口归一化损耗向量为 $l$，则 $\sum l_j\ge a_W+4ha_G$，且 $\|l\|^2\le\|w\|^2+O_n(h)$。原窗口的 $p_W\ge p-2a_G$。故第一轴每步再加
+\[
+             [h^2(\|w\|^2-p)+K' h^3]/d
+\]
+的对数损耗，取充分大的 $K'$ 即可由二次展开满足总平方约束。整圈的对数损耗向量为 $hw$ 加总量 $\eta h\gamma+h^2(\|w\|^2-p)+O_n(h^3+\eta h^2)$ 的修正，逐轴误差 $O_n(h^2+\eta h)$。展开全迹即得 (U9)。
+\par\endgroup
+\page{09}{二维完整曲线}{为什么二维可以得到整条曲线}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 按比例在两种分配间选择}
+
+设 $n=2$，记 $b=\lambda_2$，则 $0\le b\le1/2$。第 03 节的第一层总量 $1-2b$，第二层总量 $2b$。取任意 $q\in[0,b]$，
+\[
+                  w=(1-q,q),\qquad \gamma=q .
+\]
+当 $q=b$，第一层全部保留在第一轴，第二层每步的一半保留在第二轴，余下的 $b$ 在第一轴均摊。由 (U5) 知每段第一轴都足以支配最大特征值，且总量足够。
+
+当 $q=0$，把每步 $a_i$ 都保留在第一轴，任一段第一轴显然满足要求。对这两种方案按比例线性组合，便得到所有中间 $q$。若 $q<K h$，直接令 $q=0$，目标代价在 (U9) 的余项内改变。此时只需把全部损耗放在第一轴，另加二次修正。前稿第 04 至 05 节的 A 方案取 $x_i=q=0$，其总修正量为 $1-p$，给出 $V-D\le h^2(1-p)/2+O(h^3)$，正是 (U9) 所需。
+
+\sect{2\quad 只剩一个二次函数}
+
+由 (U9)、$h\le\xi+O(\xi^2)$ 及 $p=(1-b)^2+b^2$，有
+\[
+ \frac{n(V/D-1)}{\xi^2}
+       \le \rho q+(b-q)(1-b-q)+o(1).
+\]
+取 $q=\min\{b,(1-\rho)_+/2\}$。若 $0<\rho<1$ 且 $b$ 不超过 $(1-\rho)/2$，右端主项为 $\rho b$。若 $b$ 更大，主项为
+\[
+                b(1-b)-(1-\rho)^2/4 .
+\]
+两支都随 $b$ 非减，在 $b=1/2$ 得 $(2\rho-\rho^2)/4$。当 $\rho\ge1$，直接得 $1/4$。前稿 (T10) 的相邻两步给出相等的极限下界，因为它满足信号门槛，且 $n/D\to1$。
+
+所以 (U2) 对任意趋于该比值的长度序列成立。对其他维度，$\rho\ge1$ 时的同一下界和前稿 (T1) 的无条件上界仍然相等。
+\par\endgroup
+\page{10}{高维次项}{高维小比值下还差多少}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 下界}
+
+固定 $n\ge3$。第 05 节取 $\theta=\sqrt{2\rho}$，要求 $\rho$ 充分小。沿子列令第 06 节的 $y$ 收敛为 $w$，由 (U8) 可设 $Y_n\to1$，$w$ 主序支配 $(a,\dots,a,b)$。若 $w_{n-1}\le1/n$，则该坐标一项的二次代价至少为 $\theta^2/2=\rho$。
+
+否则前 $n-1$ 个坐标均不能被排除。沿用覆盖论证，把第 06 节中的 $b$ 换成 $w_n$，得 $(Y_n-B_n)/\eta\ge(n-1)w_n+o(1)$。由 (U8) 且 $a-b=n\theta\ge(n-1)\rho$，
+\[
+ \liminf J\ge \rho(n-1)w_n+(a-b)(b-w_n)
+ \ge \rho(1-1/n)-(n-1)^2\sqrt{2}\rho^{3/2}.
+\]
+
+\sect{2\quad 上界需要两个相隔的区间}
+
+记 $v=\lambda_n$，$e=1/n-v$。由 (U6)、(U7)，
+\[
+ J\le \rho\max\{(n-2)/(n-1),(n-1)v\}+o(1).
+\]
+若 $e\ge\sqrt{\rho}/(4n^{3/2})$，已得到 (U3) 所需的上界。否则 $v$ 接近 $1/n$。取 $w=(1-(n-1)v,v,\ldots,v)$，它主序支配 $\lambda$。
+
+在环上找一个 $a_i$ 总量至多 $g/k$ 的缺口，存在性来自平均。该处不保留任何量。将其余位置按顺序排成一条线，每步长度 $a_i$，可在步内分割。从头取长度 $v$，留空 $v$，再取长度 $v$。末端若不足，至多短 $g/k$。两块各保留给末尾的不同坐标，其余全部均摊。
+
+任一缺口与这条线相交至多一段，因为缺口长度等于被清空的弧长。若仅损失一块，最大的 $n-1$ 项和不变，更短前缀也不变。若两块都损失，缺口必含中间空白 $v$。前 $n-2$ 项不变，最大 $n-1$ 项和至少 $1-v$ 减去两块损失之和，因而至少为 $1-a_G$。总前缀也满足。第一轴始终可选。
+
+由 (U9) 和 $p\ge1/n$，
+\[
+ J\le \rho(1-2v)+n(n-1)e^2/2+o(1).
+\]
+对 $\rho\le1$，后者至多为 $(1-1/n)\rho-\rho/(4n)+o(1)$。合并两支即得 (U3)。
+\par\endgroup
+\page{11}{四次项的起点}{当漏看步数的比例远小于三次项}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+现在证明 (U1) 第二行。对每个参数取一组实现 $V=T$ 的矩阵。在 $\eta=o(\xi^3)$ 下，若沿子列 $h/\xi\to0$，(U7) 已给出 $T-D=o(\xi^4)$。否则可再取子列使 $h/\xi$ 有正极限，于是 $\eta=o(h^3)$。由第 04 节对 $z$ 配方前的估计及 $T\ge D$，得到 $z=O(h^2)$。
+
+\sect{1\quad 用全部起点的谱构造一组公共预算}
+
+约化成 $n$ 阶后，选使整圈乘积平方范数最小的起点作为 0，再从它作极分解。重新选择起点不改变 $h$。上段对 $z$ 的界适用于这个选择。记 $Q_r$ 为从 $r$ 开始的整圈乘积，
+\[
+ B_r=(I-Q_rQ_r^*)/(2h),\qquad b^r=\lambda^\downarrow(B_r),\qquad b=b^0 .
+\]
+$\sum b_j^r\le1$ 来自行列式。取各 $b^r$ 前缀和逐点最大值，再取最小凹上包，令 $v$ 为上包的相邻差。上包含原点，末端为 $\sum b_j$，且不超过这条水平线，故 $v$ 降序、非负，与 $b$ 等和。
+
+令 $\psi(u)=\sqrt{1-2hu}$。每步各轴取 $\psi(v_j)^{1/d}$。每段平方尾和均不超过同起点的整圈尾和，因而满足原限制。由 $x^{1+\eta}\ge x+\eta x\log x\ge x-\eta(1-x^2)/2$ 得 $D\ge\sum\psi(v_j)-\eta h$。
+
+\sect{2\quad 把凹上包写成积分}
+
+对厄米矩阵 $B$ 记 $H_t(B)=\operatorname{tr}(B-tI)_+$。前缀和减 $jt$ 后的最大值在取凹上包前后相同，因为线性目标在一条弦上的最大值出现在端点。故
+\[
+ \sum_j(v_j-t)_+=\max_r H_t(B_r).
+\]
+设 $N_0=\|Q_0\|_*=\sum\psi(b_j)$。用 $\psi(u)=\psi(0)+u\psi'(0)+\int_0^1(u-t)_+\psi''(t)\,dt$，消去等和的一次项，
+\[
+ N_0-D\le\eta h+h^2(1+O(h))\int_0^1\max_r
+               [H_t(B_r)-H_t(B_0)]\,dt .                      \tag{U10}
+\]
+此处 $\psi''(t)=-h^2(1-2ht)^{-3/2}$，积分中的最大值非负。
+\par\endgroup
+\page{12}{循环换位}{改变起点的代价来自哪里}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 把完整乘积移到下一段之后}
+
+用 $O_*$ 表示核范数余项。取 $S$ 的特征基，置
+\[
+ K=(Q_0-Q_0^*)/(2h^2),\qquad
+ Q_0=I-hS+h^2(S^2/2+K)+O_*(h^3).
+\]
+这里 $K$ 反厄米，$\|K\|_F=O(1)$。纯正因子的二次项取厄米部后为 $S^2/2$。因 $z=O(h^2)$，$U-I$ 的厄米部核范数为 $z^2/2$，其余交叉项按核范数也仅 $O(h^3)$。不需要假设 $K$ 的核范数有维度一致的界。
+
+令 $R$ 是从 0 到 $r$ 之前的前缀乘积，它不含末端的 $U$。令 $C$ 为此前缀的 $X_i$ 之和，故 $0\preceq C\preceq S$。展开对数得 $\log R=-hC+h^2L+O_*(h^3)$，其中 $L$ 是核范数有界的反厄米矩阵。用 $[A,B]=AB-BA$，由 $Q_r=R^{-1}Q_0R$ 得
+\[
+ \begin{aligned}
+ Q_r-Q_0={}&-h^2[C,S]\\
+ &+h^3\left([C,S^2/2]+[C,K]+[L,S]-[C,[C,S]]/2\right)+O_*(h^4).
+ \end{aligned}
+\]
+三次未知余项作共轭前后相减多出一阶。所有出现 $K$ 的交换子都另含核范数有界的因子。代入 $B_r$ 后，得到 $\|B_r-B_0\|_*=O(h^2)$，$\|B_r-S\|_*=O(h)$。对角元中仅 $-[C,K]+[C,[C,S]]/2$ 对 $h^2$ 项有贡献。因此对任一前 $l$ 项投影 $\Pi_l$，
+\[
+ \frac{\operatorname{tr}\Pi_l(B_r-B_0)}{h^2}
+  =\sum_{i\le l<j}
+  \big[2\Re(\overline{C_{ij}}K_{ij})+(\lambda_i-\lambda_j)|C_{ij}|^2\big]+O(h).
+                                                                    \tag{U11}
+\]
+
+\sect{2\quad 实际的迹还要扣掉一项}
+
+取右乘酉矩阵 $e^{-h^2K}$，则
+\[
+ N_0\ge\Re\operatorname{tr}(Q_0 e^{-h^2K})
+       =T+\tfrac12 h^4\|K\|_F^2+O(h^5).
+\]
+一次项用 $\Re\operatorname{tr}(Q_0K)=-h^2\|K\|_F^2$，二次项用 $\|K^2\|_*=\|K\|_F^2$。
+\par\endgroup
+\page{13}{维度一致的估计}{不假设最小特征值间隙}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 避开短区间}
+
+取 $\tau=\sqrt h$。在 $[0,1]$ 去掉所有距某个 $\lambda_i$ 至多为 $\tau$ 的点。去掉部分总长度为 $O(\sqrt\tau)$，因为超过 $\sqrt\tau$ 的特征值至多有 $1/\sqrt\tau$ 个，其余都靠近 0。由 $H_t(B)=\max_{0\preceq P\preceq I}\operatorname{tr}P(B-tI)$，去掉部分对 (U10) 中积分的贡献为 $O(h^2\sqrt\tau)$。
+
+其余 $t$ 取 $\Pi=\mathbf{1}_{S>t}$，$P=\mathbf{1}_{B_r>t}$，这里符号表示谱投影。由最优性，
+\[
+ \tau\|P-\Pi\|_F^2\le\operatorname{tr}(\Pi-P)(S-tI)
+ \le\operatorname{tr}(P-\Pi)(B_r-S)\le O(h).
+\]
+左边在 $S$ 的特征基展开，前后两块分别累加 $1-P_{ii}$ 和 $P_{ii}$。因此
+\[
+ H_t(B_r)-H_t(B_0)\le\operatorname{tr}\Pi(B_r-B_0)
+                   +O(h^2\sqrt{h/\tau}).
+\]
+上式只用算子范数不超过 Frobenius 范数。由此余项在除以 $h^2$ 后仍一致趋于零。
+
+\sect{2\quad 跨越分界的每一对只计一次}
+
+在 $\lambda_{l+1}<t<\lambda_l$，(U11) 中记 $d_{ij}=\lambda_i-\lambda_j>0$。用
+\[
+ 2\Re(\overline{C_{ij}}K_{ij})+d_{ij}|C_{ij}|^2
+       \le |K_{ij}|^2/d_{ij}+2d_{ij}|C_{ij}|^2 .
+\]
+右侧非负，可对完整区间积分。对固定 $i<j$，跨越它们的区间长度总和为 $d_{ij}$。故 $K$ 项合计至多 $\|K\|_F^2/2$，被第 12 节末尾的扣项抵消。
+
+写 $C=S^{1/2}F S^{1/2}$，$0\preceq F\preceq I$。由 $\|F-I/2\|_{\mathrm{op}}\le1/2$，每行非对角元的模平方和至多 $1/4$。逐行估计剩余项，在 (U10) 中得到
+\[
+ T-D\le\eta h+\tfrac12h^4\mathcal L(\lambda)+o(h^4),\qquad
+ \mathcal L=\sum_{l<n}(\lambda_l-\lambda_{l+1})
+       \sum_{i\le l}\max_{j>l}\lambda_i\lambda_j(\lambda_i-\lambda_j).
+                                                                    \tag{U12}
+\]
+所有估计只用了 $\sum\lambda_i=1$ 和一致的范数界。
+\par\endgroup
+\page{14}{标量极值}{一个只与谱分布有关的极值}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+证明任意非负降序谱、和为 1 时，
+\[
+                     \mathcal L(\lambda)\le1/16 .               \tag{U13}
+\]
+
+\sect{1\quad 首项不超过三分之二}
+
+记 $q=\lambda_1$。固定 $i$，若 $u\in[\lambda_{l+1},\lambda_l]$ 且 $l\ge i$，则 $\max_{j>l}\lambda_j(\lambda_i-\lambda_j)\le\max_{0\le x\le u} x(\lambda_i-x)$。积分在 $u=\lambda_i/2$ 处分开，得到
+\[
+ \int_0^{\lambda_i}\max_{0\le x\le u}x(\lambda_i-x)\,du=5\lambda_i^3/24 .
+\]
+乘 $\lambda_i$ 再求和，当 $q\le2/3$ 时有 $\mathcal L\le5q^3/24\le5/81<1/16$。
+
+\sect{2\quad 首项超过三分之二}
+
+令 $b=\lambda_2,\ r=1-q,\ s=r-b$。当 $i=l=1$，贡献为 $qb(q-b)^2$，因为 $b\le q/2$。当 $i=1,l\ge2$ 时，$\lambda_j\le s$，区间长度总和至多 $b$，故贡献至多 $q^2bs$。其余 $i\ge2$ 的贡献至多 $s\sum_{i\ge2}\lambda_i^3\le s b^2r$。于是
+\[
+ \mathcal L\le A(q,b):=q^2b+(1-2q-2q^2)b^2+(2q-1)b^3 .
+\]
+在 $2/3\le q\le1,\ 0\le b\le1/3$，有
+\[
+ \partial_q A=2b[q-(1+2q)b+b^2]\ge0,\qquad
+ \partial_b^2 A\le-4q^2<0 .
+\]
+第一式括号在 $q=2/3,b=1/3$ 最小。若 $q\le.82$，用 $A(.82,b)$ 在 $b=.18$ 的展开及二阶导数不超过 $-2$ 得
+\[
+ A(q,b)\le.06045696+.02008(b-.18)-(b-.18)^2<1/16 .
+\]
+若 $q\ge.82$，则 $r\le.18$，在右端点 $b=r$ 的导数为 $1-8r+16r^2-10r^3>0$。由凹性，
+\[
+ A(q,b)\le A(q,r)=qr(1-4qr)\le1/16 .
+\]
+最后的二次函数在 $qr=1/8$ 时取等。结合 (U12)、$h\le\xi+\xi^2$ 及 $n/D\to1$，即得 (U1) 第二行的上界。
+\par\endgroup
+\page{15}{达到四次项}{两个方向重新达到上界}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 两条观测足够}
+
+设 $\eta\ll\xi^3$，最终 $k\ge2g+2$。在两个特殊位置之间的两侧各留至少 $g$ 步单位阵，因而可分别漏去两侧的 $g$ 步，观测 $AB$ 和 $BA$。在前两维取实矩阵
+\[
+ \begin{gathered}
+ u=\xi/4,\quad c=1-u,\quad f=3u^2/c,\quad x=\sqrt{c^2-f^2},\\
+ A=\operatorname{diag}(1,1-2u),\qquad
+ B=\begin{pmatrix}x&u-f\\u+f&x\end{pmatrix}.
+ \end{gathered}
+\]
+其余维度补单位，矩形多出部分补零。$B$ 的奇异值为 $c\pm u$。记 $t=\operatorname{tr}AB=2cx$，则 $t=2-4u+2u^2+O(u^4)\ge2-\xi$。置 $H=\|AB\|_F^2$，$s,l$ 为 $BA$ 从大到小的奇异值。分别要求两段的 $e_{n-2}^2\le H$、$e_{n-1}\le l$。有
+\[
+       s^2+l^2-H=48u^4,\qquad (s+l)^2-t^2=64u^4 .
+\]
+由相同的正行列式及第一式，$l<\sigma_2(AB)\le\sqrt{H/2}$。对角全程最小两项之和至多 $l+\sqrt{H-l^2}$，因为 $v+\sqrt{H-v^2}$ 在 $[0,l]$ 递增。又 $\sqrt{H-l^2}\le s\le1$，于是
+\[
+ nM\ge t-l-\sqrt{H-l^2}
+ =\frac{48u^4}{s+\sqrt{H-l^2}}-\frac{64u^4}{s+l+t}
+ \ge (24-32/t)u^4 .
+\]
+这给出 $\xi^4/32$ 的匹配首项。该构造来自先前的两因子分析，这次增加的是对任意矩阵尺寸及全部观测表的统一上界。
+
+\sect{2\quad 可复核的范围}
+
+本稿把原例在二维的适用范围、三维反例、中间尺度与极长观测尺度分开。对于 $n\ge3$ 且 $\eta/\xi$ 趋于 $(0,1)$ 内固定常数的情形，尚未求出完整的最坏曲线。$\eta$ 与 $\xi^3$ 同阶时的最佳系数也未确定。
+
+文中的信号是绝对迹与理论上限之比。没有关于图像、硬件或模型性能的实测结论。第 16 至 17 节用另一组参数直接核验有限反例。
+\par\endgroup
+\page{16}{512 步实例}{一个可以逐步检查的短例子}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 固定观测表}
+
+本节独立取 $n=3,\ k=512,\ d=511,\ \xi=1/2$。不使用任何需要 $\xi\to0$ 的估计。取三个单位向量 $u_i$，两两内积为 $-1/8$。它们的 Gram 矩阵 $G$ 正定，因而可取实向量。前三个步骤分别为
+\[
+       A_i=I-u_i u_i^\top/6,\qquad 1\le i\le3 ,
+\]
+另 509 步为单位阵。每次漏去一步，每项预算取实际平方尾和。记 $Q=A_1 A_2 A_3$，$T=\operatorname{tr}Q=276625/110592>2.5$，$N=\|Q\|_*$。漏去单位步时均看到 $Q$，故 $T\le V\le N$。
+
+\sect{2\quad 不用近似奇异值作结论}
+
+令 $v$ 是 $I-QQ^\top$ 的降序谱。以三个 $u_i$ 组成的基计算，$A_i$ 在该基的表示为 $R_i=I-e_i e_i^\top G/6$，其中 $e_i$ 是标准基。于是 $v$ 是下面有理系数三次式的根，
+\[
+    \det(I-R_1R_2R_3R_3R_2R_1-xI).
+\]
+在下列三个互不相交区间的端点分别异号，故各有一根。
+\[
+ \begin{aligned}
+ .33668&<v_1<.33669,\\
+ .33659&<v_2<.33660,\\
+ .23894&<v_3<.23896 .
+ \end{aligned}
+\]
+记 $B_j$ 为前缀和。直接算迹或取二分后的上端点得 $B_3<.91224$，另有 $B_2<.67329$。对三个区间分别用有理数二分 48 次，再以整数平方根向上取整到小数点后 15 位，得 $N=\sum\sqrt{1-v_i}<2.502$，$N-T<.000011$。完整步骤在 short\_test.py 中。
+
+漏去特殊步时只剩两个非单位因子，其共同不变方向给出一项 1。其余两项的平方亏损总和由两因子平方范数算得
+\[
+  L=2p-p^2/64=50567/82944>.60965,\qquad p=1-(5/6)^2 .
+\]
+下一节仅需这四种观测结果。参数由探索性扫描选出，以下证明使用严格不等式。
+\par\endgroup
+\page{17}{严格分离}{新旧两个相对差距至少相差八分之一}
+\begingroup\parskip=4.6pt\baselineskip=18.9pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 若逐坐标方案能接近上限}
+
+取对角最优组，全程各轴乘积 $z_j$，将 $y_j=1-z_j^2$ 降序排列，前缀和记为 $Y_j$。由漏单位步的观测，$Y_j\ge B_j$。反设 $N-D\le.00035$。式 (U8) 仅需平方根凹性，在这里取 $h=1/2$ 仍适用。故 $Y_3-B_3\le.0007$，$|y_j-v_j|<.053$。所有 $y_j,v_j$ 均在 $(.185,.39)$ 内。
+
+平方根函数 $t\mapsto\sqrt{1-t}$ 在 $v_3$ 的导数绝对值至少 $.57$，在上述区间的二阶导数绝对值至少 $1.35/4$。重复 (U8) 的分部求和，
+\[
+ N-D\ge .57(Y_3-B_3)+\tfrac{1.35}{8}\|y-v\|^2+
+        \tfrac{.097}{4}(Y_2-B_2).
+\]
+若 $y_2\le Y_3-L$，则 $y_1-v_1\ge v_2-y_2>.03330$。二次项已超过 $.00035$，矛盾。
+
+\sect{2\quad 不换序也会超出代价}
+
+故 $y_2>Y_3-L$，每次漏去特殊步时，窗口最大的两项亏损必须来自第 1、2 轴。它们总计减少至多 $Y_2-L$。漏单位步时至多减少 $Y_3-B_3$。另一方面，设每步在同一轴的平方乘积为 $w_i$，漏去各步时该轴的减少量合计至少为
+\[
+ (1-y)\sum_i(w_i^{-1}-1)\ge -(1-y)\log(1-y)\ge.76y .
+\]
+末式用 $0< y\le.39$。比值 $-(1-y)\log(1-y)/y$ 递减，在 $.39$ 处取对数级数前四项已足。于是 $.76Y_2\le3(Y_2-L)+509(Y_3-B_3)$，整理得
+\[
+ 512(Y_3-B_3)\ge3L-2.24B_2+2.24(y_3-v_3).
+\]
+因 $Y_2-B_2\ge(v_3-y_3)_+$，代回得 $N-D\ge.57(3L-2.24B_2)/512>.00035$，再次矛盾。
+
+从而 $V/D-1>(.00035-.000011)/2.502>.000135$。相同参数的前稿 (T9) 取 $s=.75$，有 $\mu<.698$、$\log(\mu/s^2)<.216$。取 $v=\mu$ 的候选给 $V-D\le\mu\log(\mu/s^2)/511$ 且 $D>2.5$，所以原例 $V/D-1<.000120$。两者比值超过 $9/8$。
+\par\endgroup
+\end{document}

@@ -1,0 +1,25 @@
+{
+  "name": "cyclic-all-local.zip",
+  "sha256": "f2300f21c0d848900cc6d4c2ed0924ed4f8743f50d80b134180143c1051ced29",
+  "results": {
+    "files": 36,
+    "checks": [
+      "solution",
+      "construction"
+    ],
+    "equations": 711,
+    "finite_cases": 24,
+    "rows": 603670,
+    "continuous_intervals": 22,
+    "r0": [
+      "5.033610469357736306",
+      "5.033610469357736307"
+    ],
+    "r_star": [
+      "53.023747585953111011",
+      "53.023747585953111012"
+    ],
+    "max_large_ratio": 1.013345005754,
+    "scope": "Numerical certificates only. No external peer review or priority check."
+  }
+}

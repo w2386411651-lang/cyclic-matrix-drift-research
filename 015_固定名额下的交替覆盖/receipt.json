@@ -1,0 +1,22 @@
+{
+  "name": "cyclic-fixed-local.zip",
+  "sha256": "ade830047046a751443f3d5162eb6adc3dc63d4c32ee5521db7c61a6bcc43876",
+  "results": {
+    "files": 32,
+    "checks": [
+      "regions",
+      "recheck",
+      "grid"
+    ],
+    "counts": {
+      "14": 3,
+      "20": 3,
+      "50": 4,
+      "100": 4,
+      "1000": 5
+    },
+    "accepted": 1311,
+    "equations": 470,
+    "scope": "Numerical enclosures verified. Analytic reasoning needs review."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "status": "pass",
+  "counts": {
+    "rational_w2": 3,
+    "gaussian_integer_w4": 3,
+    "cases": 140,
+    "real": 70,
+    "w_1": 20,
+    "square": 56,
+    "comparisons": 2980,
+    "zero_rank_correction": 72,
+    "nonzero_trace_difference": 55,
+    "complex": 70,
+    "rectangular": 84,
+    "w_2": 20,
+    "w_3": 20,
+    "w_4": 20,
+    "w_5": 20,
+    "w_6": 20,
+    "w_7": 20
+  },
+  "seed": 30123093,
+  "tolerance": 1e-08,
+  "max_absolute_or_excess": {
+    "XB_BY": 6.661338147750939e-16,
+    "YC_CX": 5.551115123125783e-16,
+    "BC_Xw": 1.9984014443252818e-15,
+    "CB_Yw": 1.3322676295501878e-15,
+    "original_trace": 9.305364597889227e-16,
+    "residue_operator_norm": 0.0,
+    "removed_rank": 0.0,
+    "w1_left_rank": 0.0,
+    "w1_right_rank": 0.0,
+    "w1_trace_identity": 4.449557262054371e-16,
+    "w1_trace_difference": 1.1102230246251565e-16,
+    "twisted_commutation": 1.7448143908021227e-15,
+    "opposite_powers": 8.087391283674892e-15,
+    "nilpotence": 3.2330182483522123e-14,
+    "block_trace_difference": 2.249571853013791e-15,
+    "block_norm": 0.0,
+    "block_rank": 0.0,
+    "power_rank": 0.0,
+    "trace_via_power_rank": 1.0014884802401877e-15,
+    "trace_difference": 1.0014884802401877e-15
+  },
+  "exact": [
+    "w=2 rational, dimensions 2 and 3",
+    "w=4 Gaussian integers, dimensions 2 and 2"
+  ],
+  "numerical": "Real and complex examples for w=1,...,7. The numerical rank counts singular values above the stated absolute tolerance."
+}

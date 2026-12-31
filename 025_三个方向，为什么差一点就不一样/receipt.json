@@ -1,0 +1,59 @@
+{
+  "name": "cyclic-game-local.zip",
+  "sha256": "c597b4e40c79efb1cc038d3f6a7211cb1f9d50e0ee747881fe7541041f9f4f73",
+  "results": {
+    "files": 42,
+    "checks": [
+      "exact_test",
+      "switch_test",
+      "compress_test",
+      "flat_test"
+    ],
+    "equations": 735,
+    "integer_enclosures_times_1e10": [
+      [
+        99999950,
+        100000017
+      ],
+      [
+        249999875,
+        250000042
+      ],
+      [
+        308331594,
+        308333385
+      ],
+      [
+        308331594,
+        308334163
+      ],
+      [
+        308331594,
+        308334283
+      ]
+    ],
+    "switch": {
+      "patterns": 504,
+      "feasible_patterns": 112,
+      "optimizations": 1232,
+      "comparisons": 99
+    },
+    "positions": {
+      "partitions": 1023,
+      "windows": 45062,
+      "shifted": 20485,
+      "embedded_lengths": 666,
+      "embedded_windows": 97902
+    },
+    "flat": {
+      "cases": 114,
+      "intervals": 566010,
+      "prefixes": 8674830,
+      "merged": 38,
+      "two": 4,
+      "odd": 36,
+      "even": 36
+    },
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "counts": {
+    "omitted": 1386,
+    "pure": 612,
+    "rings": 108,
+    "finite": 512
+  },
+  "tolerance": 1e-08,
+  "max_absolute_or_excess": {
+    "resolution": 1.6653345369377348e-16,
+    "mass": 1.6653345369377348e-16,
+    "trace": 0.0,
+    "residual": 0.0,
+    "deleted_spectrum": 2.7755575615628914e-16,
+    "omitted": 0.0,
+    "pure_start": 0.0,
+    "pure_spectrum": 0.0,
+    "512_special": 3.3306690738754696e-16
+  },
+  "short_observations": {
+    "trace": 2.5013111255787037,
+    "nuclear": 2.501320831265583
+  }
+}

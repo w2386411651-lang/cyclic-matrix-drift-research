@@ -1,0 +1,74 @@
+{
+  "status": "pass",
+  "scope": "Two sides, three rows in order ABA, 2 <= X <= 32.",
+  "method": "Rational trisection in reciprocal target; root bounds on a dyadic grid.",
+  "accepted": 5925,
+  "ranges": [
+    {
+      "X": [
+        "2",
+        "11/5"
+      ],
+      "y": "31/20",
+      "accepted": 629,
+      "outside": 0,
+      "depth": 11,
+      "strict_margin_floor": "506079941/140737488355328"
+    },
+    {
+      "X": [
+        "11/5",
+        "33/10"
+      ],
+      "y": "3/2",
+      "accepted": 2976,
+      "outside": 6,
+      "depth": 15,
+      "strict_margin_floor": "1029715821/281474976710656"
+    },
+    {
+      "X": [
+        "33/10",
+        "4"
+      ],
+      "y": "37/25",
+      "accepted": 390,
+      "outside": 1,
+      "depth": 8,
+      "strict_margin_floor": "2257356831/70368744177664"
+    },
+    {
+      "X": [
+        "4",
+        "8"
+      ],
+      "y": "141/100",
+      "accepted": 755,
+      "outside": 5,
+      "depth": 9,
+      "strict_margin_floor": "3604708903/281474976710656"
+    },
+    {
+      "X": [
+        "8",
+        "16"
+      ],
+      "y": "141/100",
+      "accepted": 436,
+      "outside": 1,
+      "depth": 10,
+      "strict_margin_floor": "40843130345/281474976710656"
+    },
+    {
+      "X": [
+        "16",
+        "32"
+      ],
+      "y": "141/100",
+      "accepted": 739,
+      "outside": 3,
+      "depth": 11,
+      "strict_margin_floor": "470307735/4398046511104"
+    }
+  ]
+}

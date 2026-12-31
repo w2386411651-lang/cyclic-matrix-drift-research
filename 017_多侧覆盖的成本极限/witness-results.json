@@ -1,0 +1,3862 @@
+{
+  "status": "pass",
+  "tested": 384,
+  "counter": {
+    "energy": "2235671/390625",
+    "needed_at_two": "49/8",
+    "d_left": "152421/100010000",
+    "d_right": "6759/5759000"
+  },
+  "example": {
+    "n": 3,
+    "k": 2,
+    "X": 1000000,
+    "used": 2,
+    "normalized_cost": "0.749999999997000001",
+    "lower_normalized": "0.741033719966240999",
+    "linear_gain": "0.749999999999250000",
+    "guaranteed_saving_vs_two": "0.240925230739"
+  },
+  "rows": [
+    {
+      "n": 2,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 7,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 7,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 7,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 7,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 7,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 8,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 8,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 8,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 8,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 8,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 2,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 3,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 3,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 3,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 3,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 3,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 3,
+      "k": 7,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 7,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 7,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 3,
+      "k": 7,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 3,
+      "k": 7,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 3,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 3,
+      "k": 8,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 8,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 3,
+      "k": 8,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 3,
+      "k": 8,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 3,
+      "k": 8,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 3,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 4,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 4,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 4,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 4,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 4,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 4,
+      "k": 7,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 7,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 7,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 4,
+      "k": 7,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 4,
+      "k": 7,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 4,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 4,
+      "k": 8,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 8,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 4,
+      "k": 8,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 4,
+      "k": 8,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 4,
+      "k": 8,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 4,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 5,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 5,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 5,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 5,
+      "k": 5,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 5,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 5,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 5,
+      "k": 5,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 5,
+      "k": 5,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 5,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 5,
+      "k": 6,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 6,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 6,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 5,
+      "k": 6,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 5,
+      "k": 6,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 5,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 5,
+      "k": 7,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 7,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 7,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 5,
+      "k": 7,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 5,
+      "k": 7,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 5,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 5,
+      "k": 8,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 8,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 5,
+      "k": 8,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 5,
+      "k": 8,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 5,
+      "k": 8,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 5,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 6,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 6,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 6,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "X": 128,
+      "used": 5,
+      "normalized_cost": "0.726874066528537671",
+      "lower_normalized": "0.170940458221780170",
+      "linear_gain": "0.920995024283756567",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "X": 1000,
+      "used": 5,
+      "normalized_cost": "0.727095234433473885",
+      "lower_normalized": "0.480449741316171571",
+      "linear_gain": "0.921098978578137285",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "X": 10000,
+      "used": 5,
+      "normalized_cost": "0.727098881985360485",
+      "lower_normalized": "0.643089581680081410",
+      "linear_gain": "0.921100692819556236",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "X": 1000000,
+      "used": 5,
+      "normalized_cost": "0.727098918825703795",
+      "lower_normalized": "0.718406422138097930",
+      "linear_gain": "0.921100710133394567",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "X": 1000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388194",
+      "lower_normalized": "0.726823034959091180",
+      "linear_gain": "0.921100710135126123",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 6,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388198",
+      "lower_normalized": "0.727090193675081666",
+      "linear_gain": "0.921100710135126124",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "X": 128,
+      "used": 5,
+      "normalized_cost": "0.726874066528537671",
+      "lower_normalized": "0.170940458221780170",
+      "linear_gain": "0.920995024283756567",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "X": 1000,
+      "used": 5,
+      "normalized_cost": "0.727095234433473885",
+      "lower_normalized": "0.480449741316171571",
+      "linear_gain": "0.921098978578137285",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "X": 10000,
+      "used": 5,
+      "normalized_cost": "0.727098881985360485",
+      "lower_normalized": "0.643089581680081410",
+      "linear_gain": "0.921100692819556236",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "X": 1000000,
+      "used": 5,
+      "normalized_cost": "0.727098918825703795",
+      "lower_normalized": "0.718406422138097930",
+      "linear_gain": "0.921100710133394567",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "X": 1000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388194",
+      "lower_normalized": "0.726823034959091180",
+      "linear_gain": "0.921100710135126123",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 6,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388198",
+      "lower_normalized": "0.727090193675081666",
+      "linear_gain": "0.921100710135126124",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 6,
+      "k": 7,
+      "X": 128,
+      "used": 5,
+      "normalized_cost": "0.726874066528537671",
+      "lower_normalized": "0.170940458221780170",
+      "linear_gain": "0.920995024283756567",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 7,
+      "X": 1000,
+      "used": 5,
+      "normalized_cost": "0.727095234433473885",
+      "lower_normalized": "0.480449741316171571",
+      "linear_gain": "0.921098978578137285",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 7,
+      "X": 10000,
+      "used": 5,
+      "normalized_cost": "0.727098881985360485",
+      "lower_normalized": "0.643089581680081410",
+      "linear_gain": "0.921100692819556236",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 6,
+      "k": 7,
+      "X": 1000000,
+      "used": 5,
+      "normalized_cost": "0.727098918825703795",
+      "lower_normalized": "0.718406422138097930",
+      "linear_gain": "0.921100710133394567",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 6,
+      "k": 7,
+      "X": 1000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388194",
+      "lower_normalized": "0.726823034959091180",
+      "linear_gain": "0.921100710135126123",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 6,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388198",
+      "lower_normalized": "0.727090193675081666",
+      "linear_gain": "0.921100710135126124",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 6,
+      "k": 8,
+      "X": 128,
+      "used": 5,
+      "normalized_cost": "0.726874066528537671",
+      "lower_normalized": "0.170940458221780170",
+      "linear_gain": "0.920995024283756567",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 8,
+      "X": 1000,
+      "used": 5,
+      "normalized_cost": "0.727095234433473885",
+      "lower_normalized": "0.480449741316171571",
+      "linear_gain": "0.921098978578137285",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 6,
+      "k": 8,
+      "X": 10000,
+      "used": 5,
+      "normalized_cost": "0.727098881985360485",
+      "lower_normalized": "0.643089581680081410",
+      "linear_gain": "0.921100692819556236",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 6,
+      "k": 8,
+      "X": 1000000,
+      "used": 5,
+      "normalized_cost": "0.727098918825703795",
+      "lower_normalized": "0.718406422138097930",
+      "linear_gain": "0.921100710133394567",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 6,
+      "k": 8,
+      "X": 1000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388194",
+      "lower_normalized": "0.726823034959091180",
+      "linear_gain": "0.921100710135126123",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 6,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388198",
+      "lower_normalized": "0.727090193675081666",
+      "linear_gain": "0.921100710135126124",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 7,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 7,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 7,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 7,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 7,
+      "k": 5,
+      "X": 128,
+      "used": 5,
+      "normalized_cost": "0.726874066528537671",
+      "lower_normalized": "0.170940458221780170",
+      "linear_gain": "0.920995024283756567",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 5,
+      "X": 1000,
+      "used": 5,
+      "normalized_cost": "0.727095234433473885",
+      "lower_normalized": "0.480449741316171571",
+      "linear_gain": "0.921098978578137285",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 5,
+      "X": 10000,
+      "used": 5,
+      "normalized_cost": "0.727098881985360485",
+      "lower_normalized": "0.643089581680081410",
+      "linear_gain": "0.921100692819556236",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 7,
+      "k": 5,
+      "X": 1000000,
+      "used": 5,
+      "normalized_cost": "0.727098918825703795",
+      "lower_normalized": "0.718406422138097930",
+      "linear_gain": "0.921100710133394567",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 7,
+      "k": 5,
+      "X": 1000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388194",
+      "lower_normalized": "0.726823034959091180",
+      "linear_gain": "0.921100710135126123",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 7,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388198",
+      "lower_normalized": "0.727090193675081666",
+      "linear_gain": "0.921100710135126124",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "X": 128,
+      "used": 6,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "X": 1000,
+      "used": 6,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "X": 10000,
+      "used": 6,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "X": 1000000,
+      "used": 6,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "X": 1000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486336",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 7,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486338",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 7,
+      "k": 7,
+      "X": 128,
+      "used": 6,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 7,
+      "X": 1000,
+      "used": 6,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 7,
+      "X": 10000,
+      "used": 6,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 7,
+      "k": 7,
+      "X": 1000000,
+      "used": 6,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 7,
+      "k": 7,
+      "X": 1000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486336",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 7,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486338",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 7,
+      "k": 8,
+      "X": 128,
+      "used": 6,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 8,
+      "X": 1000,
+      "used": 6,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 7,
+      "k": 8,
+      "X": 10000,
+      "used": 6,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 7,
+      "k": 8,
+      "X": 1000000,
+      "used": 6,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 7,
+      "k": 8,
+      "X": 1000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486336",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 7,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486338",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 8,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 8,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 8,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 8,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "X": 128,
+      "used": 5,
+      "normalized_cost": "0.726874066528537671",
+      "lower_normalized": "0.170940458221780170",
+      "linear_gain": "0.920995024283756567",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "X": 1000,
+      "used": 5,
+      "normalized_cost": "0.727095234433473885",
+      "lower_normalized": "0.480449741316171571",
+      "linear_gain": "0.921098978578137285",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "X": 10000,
+      "used": 5,
+      "normalized_cost": "0.727098881985360485",
+      "lower_normalized": "0.643089581680081410",
+      "linear_gain": "0.921100692819556236",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "X": 1000000,
+      "used": 5,
+      "normalized_cost": "0.727098918825703795",
+      "lower_normalized": "0.718406422138097930",
+      "linear_gain": "0.921100710133394567",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "X": 1000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388194",
+      "lower_normalized": "0.726823034959091180",
+      "linear_gain": "0.921100710135126123",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 8,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388198",
+      "lower_normalized": "0.727090193675081666",
+      "linear_gain": "0.921100710135126124",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "X": 128,
+      "used": 6,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "X": 1000,
+      "used": 6,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "X": 10000,
+      "used": 6,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "X": 1000000,
+      "used": 6,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "X": 1000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486336",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 8,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486338",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 8,
+      "k": 7,
+      "X": 128,
+      "used": 7,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 7,
+      "X": 1000,
+      "used": 7,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 7,
+      "X": 10000,
+      "used": 7,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 8,
+      "k": 7,
+      "X": 1000000,
+      "used": 7,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 8,
+      "k": 7,
+      "X": 1000000000,
+      "used": 7,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486425",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 8,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 7,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486427",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 8,
+      "k": 8,
+      "X": 128,
+      "used": 7,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 8,
+      "X": 1000,
+      "used": 7,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 8,
+      "k": 8,
+      "X": 10000,
+      "used": 7,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 8,
+      "k": 8,
+      "X": 1000000,
+      "used": 7,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 8,
+      "k": 8,
+      "X": 1000000000,
+      "used": 7,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486425",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 8,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 7,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486427",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 9,
+      "k": 1,
+      "X": 128,
+      "used": 1,
+      "normalized_cost": "0.999877933412790299",
+      "lower_normalized": "0.235099315643310546",
+      "linear_gain": "0.499984741210937500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 1,
+      "X": 1000,
+      "used": 1,
+      "normalized_cost": "0.999998000001000000",
+      "lower_normalized": "0.660776311000000000",
+      "linear_gain": "0.499999750000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 1,
+      "X": 10000,
+      "used": 1,
+      "normalized_cost": "0.999999980000000100",
+      "lower_normalized": "0.884459548799000000",
+      "linear_gain": "0.499999997500000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 1,
+      "X": 1000000,
+      "used": 1,
+      "normalized_cost": "0.999999999998000001",
+      "lower_normalized": "0.988044959954987999",
+      "linear_gain": "0.499999999999750000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 1,
+      "X": 1000000000,
+      "used": 1,
+      "normalized_cost": "0.999999999999999999",
+      "lower_normalized": "0.999620568999413198",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 1,
+      "X": 1000000000000,
+      "used": 1,
+      "normalized_cost": "1.000000000000000000",
+      "lower_normalized": "0.999988000044999959",
+      "linear_gain": "0.499999999999999999",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 2,
+      "X": 128,
+      "used": 2,
+      "normalized_cost": "0.749816905707120896",
+      "lower_normalized": "0.176324486732482910",
+      "linear_gain": "0.749954223632812500",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 2,
+      "X": 1000,
+      "used": 2,
+      "normalized_cost": "0.749997000003000000",
+      "lower_normalized": "0.495582233250000000",
+      "linear_gain": "0.749999250000000000",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 2,
+      "X": 10000,
+      "used": 2,
+      "normalized_cost": "0.749999970000000300",
+      "lower_normalized": "0.663344661599250000",
+      "linear_gain": "0.749999992500000000",
+      "guaranteed_saving_vs_two": "0.152024565715"
+    },
+    {
+      "n": 9,
+      "k": 2,
+      "X": 1000000,
+      "used": 2,
+      "normalized_cost": "0.749999999997000001",
+      "lower_normalized": "0.741033719966240999",
+      "linear_gain": "0.749999999999250000",
+      "guaranteed_saving_vs_two": "0.240925230739"
+    },
+    {
+      "n": 9,
+      "k": 2,
+      "X": 1000000000,
+      "used": 2,
+      "normalized_cost": "0.749999999999999998",
+      "lower_normalized": "0.749715426749559898",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249715318732"
+    },
+    {
+      "n": 9,
+      "k": 2,
+      "X": 1000000000000,
+      "used": 2,
+      "normalized_cost": "0.750000000000000000",
+      "lower_normalized": "0.749991000033749969",
+      "linear_gain": "0.749999999999999999",
+      "guaranteed_saving_vs_two": "0.249990999925"
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "X": 128,
+      "used": 3,
+      "normalized_cost": "0.727236704875749242",
+      "lower_normalized": "0.171024763715708609",
+      "linear_gain": "0.904434429469482841",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "X": 1000,
+      "used": 3,
+      "normalized_cost": "0.727453896033496792",
+      "lower_normalized": "0.480686692551536225",
+      "linear_gain": "0.904507283661982149",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "X": 10000,
+      "used": 3,
+      "normalized_cost": "0.727457477882292038",
+      "lower_normalized": "0.643406744658277200",
+      "linear_gain": "0.904508485052218796",
+      "guaranteed_saving_vs_two": "0.177511872792"
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "X": 1000000,
+      "used": 3,
+      "normalized_cost": "0.727457514059013406",
+      "lower_normalized": "0.718760730350967800",
+      "linear_gain": "0.904508497186260186",
+      "guaranteed_saving_vs_two": "0.263740473822"
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "X": 1000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631437",
+      "lower_normalized": "0.727181494130186268",
+      "linear_gain": "0.904508497187473710",
+      "guaranteed_saving_vs_two": "0.272266361234"
+    },
+    {
+      "n": 9,
+      "k": 3,
+      "X": 1000000000000,
+      "used": 3,
+      "normalized_cost": "0.727457514062631440",
+      "lower_normalized": "0.727448784605198247",
+      "linear_gain": "0.904508497187473712",
+      "guaranteed_saving_vs_two": "0.272533756375"
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "X": 128,
+      "used": 4,
+      "normalized_cost": "0.726874125017699561",
+      "lower_normalized": "0.170940467074202578",
+      "linear_gain": "0.920909683334820260",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "X": 1000,
+      "used": 4,
+      "normalized_cost": "0.727095272488854736",
+      "lower_normalized": "0.480449766197022485",
+      "linear_gain": "0.920998625685150229",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "X": 10000,
+      "used": 4,
+      "normalized_cost": "0.727098919643353782",
+      "lower_normalized": "0.643089614983494089",
+      "linear_gain": "0.921000092374542358",
+      "guaranteed_saving_vs_two": "0.177917270913"
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "X": 1000000,
+      "used": 4,
+      "normalized_cost": "0.727098956479673476",
+      "lower_normalized": "0.718406459341912499",
+      "linear_gain": "0.921000107188105219",
+      "guaranteed_saving_vs_two": "0.264103369837"
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "X": 1000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357473",
+      "lower_normalized": "0.726823072598773376",
+      "linear_gain": "0.921000107189586721",
+      "guaranteed_saving_vs_two": "0.272625054913"
+    },
+    {
+      "n": 9,
+      "k": 4,
+      "X": 1000000000000,
+      "used": 4,
+      "normalized_cost": "0.727098956483357477",
+      "lower_normalized": "0.727090231328599099",
+      "linear_gain": "0.921000107189586723",
+      "guaranteed_saving_vs_two": "0.272892318257"
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "X": 128,
+      "used": 5,
+      "normalized_cost": "0.726874066528537671",
+      "lower_normalized": "0.170940458221780170",
+      "linear_gain": "0.920995024283756567",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "X": 1000,
+      "used": 5,
+      "normalized_cost": "0.727095234433473885",
+      "lower_normalized": "0.480449741316171571",
+      "linear_gain": "0.921098978578137285",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "X": 10000,
+      "used": 5,
+      "normalized_cost": "0.727098881985360485",
+      "lower_normalized": "0.643089581680081410",
+      "linear_gain": "0.921100692819556236",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "X": 1000000,
+      "used": 5,
+      "normalized_cost": "0.727098918825703795",
+      "lower_normalized": "0.718406422138097930",
+      "linear_gain": "0.921100710133394567",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "X": 1000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388194",
+      "lower_normalized": "0.726823034959091180",
+      "linear_gain": "0.921100710135126123",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 9,
+      "k": 5,
+      "X": 1000000000000,
+      "used": 5,
+      "normalized_cost": "0.727098918829388198",
+      "lower_normalized": "0.727090193675081666",
+      "linear_gain": "0.921100710135126124",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 9,
+      "k": 6,
+      "X": 128,
+      "used": 6,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 6,
+      "X": 1000,
+      "used": 6,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 6,
+      "X": 10000,
+      "used": 6,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 9,
+      "k": 6,
+      "X": 1000000,
+      "used": 6,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 9,
+      "k": 6,
+      "X": 1000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486336",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 9,
+      "k": 6,
+      "X": 1000000000000,
+      "used": 6,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486338",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 9,
+      "k": 7,
+      "X": 128,
+      "used": 7,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 7,
+      "X": 1000,
+      "used": 7,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 7,
+      "X": 10000,
+      "used": 7,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 9,
+      "k": 7,
+      "X": 1000000,
+      "used": 7,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 9,
+      "k": 7,
+      "X": 1000000000,
+      "used": 7,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486425",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 9,
+      "k": 7,
+      "X": 1000000000000,
+      "used": 7,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486427",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    },
+    {
+      "n": 9,
+      "k": 8,
+      "X": 128,
+      "used": 8,
+      "normalized_cost": "0.726874066528536569",
+      "lower_normalized": "0.170940458221780086",
+      "linear_gain": "0.920995024286817846",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 8,
+      "X": 1000,
+      "used": 8,
+      "normalized_cost": "0.727095234433473168",
+      "lower_normalized": "0.480449741316171336",
+      "linear_gain": "0.921098978668716878",
+      "guaranteed_saving_vs_two": null
+    },
+    {
+      "n": 9,
+      "k": 8,
+      "X": 10000,
+      "used": 8,
+      "normalized_cost": "0.727098881985359853",
+      "lower_normalized": "0.643089581680081096",
+      "linear_gain": "0.921100699738916403",
+      "guaranteed_saving_vs_two": "0.177917313490"
+    },
+    {
+      "n": 9,
+      "k": 8,
+      "X": 1000000,
+      "used": 8,
+      "normalized_cost": "0.727098918825703440",
+      "lower_normalized": "0.718406422138097580",
+      "linear_gain": "0.921100719552504781",
+      "guaranteed_saving_vs_two": "0.264103407947"
+    },
+    {
+      "n": 9,
+      "k": 8,
+      "X": 1000000000,
+      "used": 8,
+      "normalized_cost": "0.727098918829387839",
+      "lower_normalized": "0.726823034959090826",
+      "linear_gain": "0.921100719554486425",
+      "guaranteed_saving_vs_two": "0.272625092581"
+    },
+    {
+      "n": 9,
+      "k": 8,
+      "X": 1000000000000,
+      "used": 8,
+      "normalized_cost": "0.727098918829387843",
+      "lower_normalized": "0.727090193675081312",
+      "linear_gain": "0.921100719554486427",
+      "guaranteed_saving_vs_two": "0.272892355911"
+    }
+  ]
+}

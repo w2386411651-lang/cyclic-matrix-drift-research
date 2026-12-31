@@ -1,0 +1,52 @@
+{
+  "counts": {
+    "balanced_walks": 9879,
+    "comparisons": 101102,
+    "disjoint_pairs": 796,
+    "extra_rotated_joins": 1207,
+    "graphs": 55,
+    "graphs_disjoint_witnesses": 25,
+    "graphs_short_steps": 30,
+    "graphs_with_both_signs": 20,
+    "independent_census_matches": 55,
+    "low_cycle_walk_intersections": 121875,
+    "low_other_cycle_intersections": 70755,
+    "low_strict_majorities": 681,
+    "mixed_pair_intersections": 9879,
+    "p_above_2w": 812,
+    "p_below_2w": 1468,
+    "p_equal_2w": 470,
+    "simple_cycles": 2750,
+    "unique_cycle_lists": 55,
+    "unordered_distinct_pairs": 154283,
+    "valid_walk_steps": 11086
+  },
+  "k_max": 12,
+  "k_min": 3,
+  "max_absolute_or_excess": {
+    "balance": 0,
+    "closed_distance_mod_k": 0,
+    "cycle_simple": 0,
+    "cycle_step_identity": 0,
+    "determinant_identity": 0,
+    "disjoint_ratios": 0,
+    "distance_bound": 0,
+    "edge_count_bound": 0,
+    "join_vertex_union": 0,
+    "low_cycle_strict_majority": 0,
+    "positive_winding": 0,
+    "specified_witness_unique": 0,
+    "walk_distance": 0,
+    "walk_observations": 0,
+    "winding_at_most_k": 0
+  },
+  "maxima": {
+    "balanced_distance": 144,
+    "balanced_edge_count": 99,
+    "balanced_winding": 12,
+    "cycles_in_one_graph": 322
+  },
+  "method": "exhaustive integers",
+  "status": "pass",
+  "tolerance": 0
+}

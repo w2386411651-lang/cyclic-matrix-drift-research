@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Polynomial loss in the cycle length},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 10.7pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 10.7pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 附录：环长的多项式界}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 30 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=16.7pt
+
+
+\page{01}{用价格合并所有观测圈}{环长变化时，常数可以取多大}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 对主稿的加强}
+
+本附录沿用《为什么十二步会改变答案》第 01 至 06 章的符号，包括可为矩形的矩阵、任意测量秩表和 (G4) 的代价。即使同时改变 $k,d$，也有
+\[
+     \boxed{\qquad\frac{\Gamma}{k+2}\le\mathcal M
+                       \le (32k)^{64}\Gamma .\qquad}              \tag{P1}
+\]
+左边已由主稿第 05 章得到。右边是一个明确的多项式界，指数 64 仅为方便逐项估算，远未证明最优。本补充给出主稿第 07 至 11 章的定量替代证明。首要问题是 (F11) 里按圈数累加的损失。
+
+\sect{2\quad 同时分配各段的平方预算}
+
+记 $a_{il}=\sigma_l(P_i)$，$1\le l\le n$。对圈 $C$，令 $p=|O_C|$，$\operatorname{gm}_C$ 表示在 $i\in O_C$ 上取几何平均。设 $0\le u_j\le1$，满足
+\[
+ \sum_{j>r}u_j^{q_C}\le\sum_{l>r}\operatorname{gm}_C(a_{il}^2)
+       \qquad(C,\ r\in A_C=\bigcup_{i\in O_C} I_i).              \tag{P2}
+\]
+则存在非负数 $b_{ij}$，同时满足
+\[
+ \operatorname{gm}_C(b_{ij})\ge u_j^{q_C},\qquad
+ \sum_{j>r} b_{ij}\le4k^3\sum_{j>r}a_{ij}^2\qquad(r\in I_i).     \tag{P3}
+\]
+第一式针对每一圈和每一列，第二式针对每一行的每个被测秩。这里 $b_{ij}$ 已是平方权重。以 $\sqrt{b_{ij}/(4k^3)}$ 代入 (H5)，因 $q_C>1$，各圈给出的值至少是 $u_j/(4k^3)$，从而 $\sum_j u_j\le4k^3 D$。
+
+\sect{3\quad 只须控制任意一套价格}
+
+满足 (P3) 第一式的矩阵构成凸集，因几何平均是凹函数。取其各行被测尾和向量，再加非负正交锥，所得集合闭且凸。闭性来自秩 0 的分量，若尾和向量受界，全部非负矩阵元也受界，可取收敛子列。
+
+若 (P3) 第二式不可达，分离定理给出一套非负尾和价格 $\lambda_{ir}$，使所有候选的总价严格超过预算，并有正间隔。各行秩 0 价格加足够小的正数后仍有严格间隔。因此只需对每组正行价
+\[
+            w_{ij}=\sum_{r\in I_i,\ r<j}\lambda_{ir}>0
+\]
+找到满足第一式且总价 $\sum_{ij}w_{ij}b_{ij}\le4k^3\sum_{il}w_{il}a_{il}^2$ 的方案。该方案可以依赖这组价格。
+\par\endgroup
+\page{02}{逐档支付预算}{为什么只需跟踪最后进入一档的那一行}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 用一个最大值满足每个圈}
+
+对每个 $j$ 取
+\[
+ t_j=\max_C\big(\operatorname{gm}_C(w_{ij})u_j^{q_C}\big),
+ \qquad b_{ij}=t_j/w_{ij}.
+\]
+则 (P3) 第一式成立，总价为 $k\sum_j t_j$。跳过 $u_j=0$ 的列。固定其余任一列，选取达到最大值的圈 $C$，写 $p=|O_C|,\ q=q_C$。对 $i\in O_C$，令
+\[
+ d_{ij}=\lfloor\log_2 w_{ij}\rfloor,\quad
+ s_i=\min\{l:d_{il}=d_{ij}\},\qquad
+ s=\max_{i\in O_C}s_i .
+\]
+选一个满足 $s_{i_*}=s$ 的行。若 $s>1$，这一行的价格在 $s$ 处上升，因此 $s-1$ 是该行的被测秩。$s=1$ 时秩 0 也被测。置 $U_q(s)=\sum_{j'\ge s}u_{j'}^q$。因 $s\le j$，该数为正。用 (P2) 得
+\[
+ t_j\le\sum_{l\ge s}
+      \operatorname{gm}_C(w_{ij}a_{il}^2)\frac{u_j^q}{U_q(s)}.    \tag{P4}
+\]
+
+\sect{2\quad 固定一个付出预算的坐标}
+
+固定 $l\ge s$，记 $h=d_{i_*l}-d_{i_*j}\ge0$。圈内各行在 $l$ 处都已到达或超过 $j$ 所在档，故 $w_{ij}\le2w_{il}$。在 $i_*$ 行还可多乘 $2^{-h}$。由算术几何平均不等式，
+\[
+  \operatorname{gm}_C(w_{ij}a_{il}^2)
+       \le\frac{2}{p}\,2^{-h/p}\sum_{i=0}^{k-1}w_{il}a_{il}^2 .
+\]
+固定 $l,i_*,h,p$ 后，$s$ 已确定，它是该行首次到达档 $d_{i_*l}-h$ 的下标。$q$ 也已确定，因为单步数 $kw_C-dp$ 属于 $[0,k-p]$，其中至多容许一个整数绕数。因此同组的 $u_j^q/U_q(s)$ 求和至多为 1。这里允许 $l<j$，同档内的顺序无关紧要。
+
+\sect{3\quad 对所有档差求和}
+
+有 $\sum_{h\ge0}(2/p)2^{-h/p}=2/[p(1-2^{-1/p})]\le4$，末步用 $1-2^{-1/p}\ge1/(2p)$。行 $i_*$ 和弧数 $p$ 各有至多 $k$ 种。故 $\sum_j t_j\le4k^2\sum_{il}w_{il}a_{il}^2$。乘回 $k$ 即证 (P3)。
+
+沿用 F 稿第 07 章第三节对 (P2) 最优解的紧约束论证，令 $q_{\min}=2d/k$，得到 (G8) 的积分常数可取 $4k^3 q_{\min}/(q_{\min}-1)\le4k^4$。
+\par\endgroup
+\page{03}{固定平移参数}{把反证中的小量换成具体数值}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 取得共同尺度}
+
+记 $A=32k\ge128$。若存在一例 $R=V/D>A^{64}\Gamma$，取
+\[
+ P=A^6\Gamma,\quad L=\log P,\quad
+ \epsilon=A^{-48},\qquad \nu=1/(4k).
+\]
+沿用主稿第 07 章全部平移及 $f_a,b_a$。由上一章，指数 $q$ 至多有 $k$ 种，且 $q-1\ge2/k,\ 2\le r=q/(q-1)\le k$。故 $\sum_a f_a^{-1}\le(k+2)(1+4k)+1\le A^3$。
+
+在 (G10) 的积分论证里，若不存在所需的 $x$，则
+\[
+        2\le6P/R+2/P+4k^4 A^3 P/(\epsilon R)<1 ,
+\]
+矛盾。固定满足 (G10) 的 $x$，使用 (G11) 至 (G13) 及其记号。同一平移的各个带权条目分别处理。取第一类 $r=2,j=0$ 的 $a=-L$，有 $D_{-L}\le\epsilon$，故 (G12) 在 $T=0$ 给出
+\[
+ u=u_{-L},\qquad \frac{1}{3x}<\frac uF<\epsilon P^{-2},\qquad
+ X=x/P^2>A^{47}.                                                \tag{P5}
+\]
+令 $J=\log(A^8 x)$，则 $J\le x/A^{20}$。后文所有负平移的绝对值至多 $AJ$，因 $J\ge2L$，故都可用。
+
+\sect{2\quad 跨过大空档}
+
+置 $G=\log(K(F)/F)$，同主稿第 08 章。只在 $G>A^8 J$ 时取 $a_*=\lfloor G/4\rfloor$。由 $b_*<e^G$，有 $u_*<K(F)$ 且 $u_*<F$。若 $h_*<2\epsilon$，则
+\[
+ xh_*\ge G/A^3,\quad
+ \left.\begin{gathered}
+    |a|\le AJ,\quad b_a\le A^{-10}\\
+    xh_a\le G/A^6
+ \end{gathered}\right\}\Longrightarrow C_a\cap C_*=\varnothing.   \tag{P6}
+\]
+此处 $C_*$ 表示星号圈。取 $T=\nu a_*/4$，有 $G/A\le1+2T\le G$，且 $e^{q_*T}D_*\le\epsilon$。若首式失败，(G12) 右边至多 $2G\epsilon+2G/A^3+2\epsilon<G/A$。若两圈相交，(G13) 右边至多
+\[
+ k^2\big(G A^{-10}+2G/A^6+4G\epsilon+2A^{-10}+2\epsilon\big)<G/A .
+\]
+这就给出 (P6)。
+\par\endgroup
+\page{04}{确定起始的两条圈}{先选一个总量圈和一个正秩圈}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 可以直接结束的条件}
+
+由 (G10)，有 $\log(n/F)\le B-x/2$。若某个实际被测正秩 $m$ 满足
+\[
+ \frac{1}{A^6x}\le\frac mF\le\epsilon P^{-2},\quad
+ N=\lceil P^2 m\rceil,\qquad
+ \log(2K(N)/m)\le X/A^7,                                      \tag{P7}
+\]
+就用它和一条不相交的总量补路组成两个单段圈。因 $N\le2\epsilon F$，费用 (G4) 至多 $\log(n/F)+J+32k^2x/A^7<B$，分数至少为 $P$，与 $\Gamma<P$ 矛盾。
+
+\sect{2\quad 第一种情形}
+
+设 $X\le A^{23}L$。取 $v=-L-\log(1+L)$，有 $xh_v\le A^{23}\epsilon\le A^{-6}$。若 $q_v<2$，则 $q_v\le2-2/k$，故 $D_v\le\epsilon(1+L)e^{-2L/k}\le k\epsilon$，违反 (G12)。故 $C_v$ 是单段圈。若它与 $C_{-L}$ 相交，(G13) 取 $a=v,c=-L,T=0$ 时右边至多
+\[
+    k^2\big(3A^{-6}+(1+4L)\epsilon/P^2+4\epsilon\big)<1 .
+\]
+所以两圈不交，选它们使用总量和正秩 $u$，共同指数为 2。
+
+\sect{3\quad 第二种情形}
+
+设 $X>A^{23}L$。此时 $J\le X/A^{20}$，用 $J=8\log A+2L+\log X$ 及 $\log X\le\sqrt X$ 即知。若 $G\le X/A^8$，则取 $m=u$ 满足 (P7)，因 $\log(2K(N)/u)\le J+G$。否则 $G>A^{12}J$。若 $u_*\ge\lceil P^2u\rceil$，再用 $K(\lceil P^2u\rceil)\le u_*<F$ 即可。余下有 $h_*<2\epsilon$。
+
+取星号圈的指数 $q$，置 $r=q/(q-1),\ a_0=-(r-1)L$。由 $b_{a_0}=\epsilon P^{-r}$ 及 $xh_{a_0}\le\epsilon X<G/A^6$，(P6) 使 $C_{a_0}$ 与星号圈不交，故同型。于是 $D_{a_0}=\epsilon$，令 $H=h_{a_0}$，由 (G12) 有 $xH>1/3$。
+
+取 $v=-\lceil8\log(1/H)\rceil$，则 $b_v\le H^5,\ |v|\le9J$。若 $xh_v\ge A^{-6}$，取 $m=u_v$，因 $\lceil P^2m\rceil\le FH$，仍有 (P7)。否则 $C_v$ 与 $C_{a_0}$ 不交，在 (G13) 取 $T=0$，用 $(1+2|v|)H\le20\sqrt H$ 即得。取 $C_v$ 作总量圈。
+\par\endgroup
+\page{05}{中间测量秩的费用}{每次增加测量秩时需要多少预算}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 统一两种情形}
+
+取上章最后选定的两圈 $C_v,C_{a_0}$，共同指数为 $q$，$r=q/(q-1),\ a_0=-(r-1)L$。置
+\[
+ m_1=u_{a_0},\quad Y=x/P^r,\quad N=\lceil P^r m_1\rceil .
+\]
+有 $1/(3x)<m_1/F<\epsilon P^{-r}$，故 $Y>A^{47}$，$N\le2\epsilon F$。将以 $m_1$ 为第一正秩，选取分数至少为 $P$ 的组合。若 $Y>A^{23}L$，则 $J=8\log A+rL+\log Y\le Y/A^{20}$。此时不加中间秩，直接转下一章。
+
+\sect{2\quad 多条同型圈}
+
+以下 $Y\le A^{23}L$，所以 $J\le AL$ 且 $L>A^{24}$。从主稿第 07 章第一类平移中，取 $a_j=a_0+j$，其中 $0\le j\le\nu L$ 为整数。则
+\[
+ b_{a_j}=\epsilon P^{-r} e^{(1+\nu)j}\le\epsilon/P .
+\]
+若 $r>2$，必属上章第二种情形，且 $r-2\ge2/k>(1+\nu)\nu$。因此 $xh_{a_j}\le\epsilon X<G/A^6$，由 (P6) 得 $q_{a_j}=q$。若 $r=2$，只用 $q_{a_j}\le2$ 即可。两者都有
+\[
+ D_{a_j}\le\epsilon e^{-(q_{a_j}-1-\nu)j}.
+\]
+各圈均与 $C_v$ 不交，否则 (G13) 取 $a=v,c=a_j,T=0$，右边至多 $k^2(3A^{-6}+(1+18J)\epsilon/P+4\epsilon)<1$。所以它们均与总量圈同型。
+
+\sect{3\quad 只在下标足够大时增加一项}
+
+写 $H_j=h_{a_j}$。在 (G12)、(G13) 取 $T=\nu j/4$，得到
+\[
+ \begin{aligned}
+ xH_j&\ge(1+j)/A^6,\\
+ i<j,\ C_{a_i}\cap C_{a_j}\ne\varnothing
+     &\Longrightarrow xH_i\ge(1+j)/A^6 .
+ \end{aligned}                                                   \tag{P8}
+\]
+左端 $1+2T\ge(1+j)/A$。若结论失败，右端至多 $k^2(4(1+j)/A^6+(1+4J)\epsilon/P+4\epsilon)$，严格小于左端。
+
+当前末秩为 $m=u_{a_i}$ 时，考察 $j=\lceil2A^6xm/F\rceil>i$。若 $j>\nu L$ 就停。否则由 (P8)，新秩超过 $m$ 且新圈与所有已选圈不交。若新秩不小于 $N$ 就停，否则追加此秩。至多使用 $k$ 个圈。
+\par\endgroup
+\page{06}{最后一项与总费用}{末秩之后是否还需要多一条圈}
+\begingroup\parskip=3.2pt\baselineskip=16.8pt\abovedisplayskip=6pt\belowdisplayskip=6pt
+
+\sect{1\quad 相邻项的费用}
+
+记当前末秩为 $m$。若考察的 $j\le\nu L$，则 $u_{a_j}/m_1\le3Y e^{2j}$。故到新秩的费用，不计 $16k^2$，至多
+\[
+ \begin{aligned}
+ \frac Nm\log(2u_{a_j}/m_1)
+ &\le 2P^r(\log(6Y)+2)+4A^6Nx/F\\
+ &\le x/A^{18},
+ \end{aligned}                                                   \tag{P9}
+\]
+末步用 $Y>A^{47}$、$\log(6Y)+2\le2\sqrt Y$ 及 $N/F\le2\epsilon$。若新秩已不小于 $N$，因 $K(N)\le u_{a_j}$，就此完成最后一项。
+
+其余停止情形均有 $(N/m)J\le x/A^{18}$。上章第一节直接转来时用 $m=m_1$ 及 $J\le Y/A^{20}$。若因 $j>\nu L$ 而停，则 $2A^6xm/F>\nu L-1$，故 $xm/F\ge L/A^8$，再用 $J\le AL$ 和 $N/F\le2\epsilon$。
+
+\sect{2\quad 最后一个空档}
+
+因 $\log(2K(N)/m_1)\le J+G$，若 $G\le A^8J$，最后一项至多 $2x/A^{10}$。若 $G>A^8J$ 且 $u_*\ge N$，则 $K(N)\le u_*<F$，最后一项至多 $x/A^{18}$。
+
+否则 $h_*<N/F\le2\epsilon$。若 $xm/F\ge G/A^6$，直接用 $(N/m)G\le2A^6\epsilon x$。余下 $xm/F<G/A^6$，由 (P6) 有 $xh_*\ge G/A^3$，故 $m<u_*<N$。全部已选圈均满足 (P6) 的不交条件，包括 $xh_v\le A^{-6}$ 的总量圈。因此可把星号圈与秩 $u_*$ 追加到末尾，新费用至多
+\[
+ \frac Nm J+\frac{N}{u_*}(J+G)\le 2x/A^{18}+2A^3\epsilon x .
+\]
+
+\sect{3\quad 代回原预算}
+
+综上，至多 $k$ 项，每项不超过 $2x/A^{10}$。又 $\log(F/N)\le J$，故
+\[
+ E\le\log(n/F)+J+32k^3x/A^{10}
+     \le\log(n/F)+x/2\le B .
+\]
+分数至少为 $P>\Gamma$，矛盾。(P1) 得证。这个界控制的是给定测量表上的最坏倍率。它没有给出单组实际数据的准确预测，也没有保证枚举圈的时间为多项式。
+\par\endgroup
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "orders": [
+    4,
+    2,
+    4
+  ],
+  "terms_before_expansion": [
+    0,
+    29,
+    4
+  ],
+  "negative_control": "detected",
+  "scope": "Checks formal power series identities for the two equations and derivative."
+}

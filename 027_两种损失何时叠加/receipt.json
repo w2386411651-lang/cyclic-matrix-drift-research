@@ -1,0 +1,36 @@
+{
+  "name": "cyclic-joint-local.zip",
+  "sha256": "a78191b445938c8f29f5feef34d61d3c96556f50ed56245b0840d57e40f7804b",
+  "results": {
+    "files": 34,
+    "checks": [
+      "exact_test",
+      "spectrum_test",
+      "finite_test",
+      "layer_test"
+    ],
+    "equations": 545,
+    "n2_peak": {
+      "c": 0.0625,
+      "r": 0.1832412254096586,
+      "excess": 0.32755080835428574
+    },
+    "n3_c005": {
+      "r": 0.17475600292240157,
+      "value": 0.039249264518343284,
+      "relative_excess": 0.17747793555029845
+    },
+    "exact_lower": "0.03662",
+    "finite": {
+      "cases": 128,
+      "windows": 2721568,
+      "tail_sums": 5443136
+    },
+    "layers": {
+      "instance": 180,
+      "windows": 2280,
+      "prefixes": 10260
+    },
+    "scope": "Internal finite checks. No independent peer review or priority claim."
+  }
+}

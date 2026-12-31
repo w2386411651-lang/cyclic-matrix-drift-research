@@ -1,0 +1,87 @@
+{
+  "status": "pass",
+  "precision": 185,
+  "cases": [
+    {
+      "G": 70,
+      "ideal": "3.921092339103665929975539",
+      "principal": "2.788549561899907E-9",
+      "lower_relative_error": "-2.8311451617E-5",
+      "upper_relative_error": "2.6361115023E-6",
+      "normalized_error": "2.5311706323E-2"
+    },
+    {
+      "G": 97,
+      "ideal": "3.931302161046581520183337",
+      "principal": "1.120063043873602E-10",
+      "lower_relative_error": "-3.1326846004E-6",
+      "upper_relative_error": "2.0388042334E-7",
+      "normalized_error": "1.3434675384E-2"
+    },
+    {
+      "G": 129,
+      "ideal": "3.937523131604796950500597",
+      "principal": "4.546049115770180E-12",
+      "lower_relative_error": "-3.0638440512E-7",
+      "upper_relative_error": "1.4722840865E-8",
+      "normalized_error": "7.6630526467E-3"
+    },
+    {
+      "G": 249,
+      "ideal": "3.946027694760944619400476",
+      "principal": "4.938794059177727E-16",
+      "lower_relative_error": "-2.4868989193E-10",
+      "upper_relative_error": "6.0742559359E-12",
+      "normalized_error": "2.0601951962E-3"
+    },
+    {
+      "G": 257,
+      "ideal": "3.946298284599414107068983",
+      "principal": "2.964227759517869E-16",
+      "lower_relative_error": "-1.6433167682E-10",
+      "upper_relative_error": "3.8875609189E-12",
+      "normalized_error": "1.9331885352E-3"
+    },
+    {
+      "G": 513,
+      "ideal": "3.950357450687578697838180",
+      "principal": "5.357615915731368E-22",
+      "lower_relative_error": "-2.4091013767E-15",
+      "upper_relative_error": "2.8580250215E-17",
+      "normalized_error": "4.7810792520E-4"
+    },
+    {
+      "G": 932,
+      "ideal": "3.952083766172724755200527",
+      "principal": "1.094589687744993E-28",
+      "lower_relative_error": "-2.9701075857E-21",
+      "upper_relative_error": "1.9567957470E-23",
+      "normalized_error": "1.4224238549E-4"
+    },
+    {
+      "G": 1025,
+      "ideal": "3.952270377640752665053393",
+      "principal": "6.141237094994156E-30",
+      "lower_relative_error": "-2.2174611854E-22",
+      "upper_relative_error": "1.3307519909E-24",
+      "normalized_error": "1.1723863339E-4"
+    },
+    {
+      "G": 2049,
+      "ideal": "3.953185770262460082069302",
+      "principal": "5.519331212285119E-41",
+      "lower_relative_error": "-1.5902736157E-32",
+      "upper_relative_error": "4.8435104265E-35",
+      "normalized_error": "2.8680210014E-5"
+    },
+    {
+      "G": 3599,
+      "ideal": "3.953568417594595726759672",
+      "principal": "3.985282205232992E-53",
+      "lower_relative_error": "-6.1973669820E-44",
+      "upper_relative_error": "1.0878535902E-46",
+      "normalized_error": "9.1342480118E-6"
+    }
+  ],
+  "scope": "Independent high precision decimal check, not an interval proof."
+}

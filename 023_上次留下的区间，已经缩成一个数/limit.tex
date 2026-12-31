@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Sharp continuous limits and finite discretization penalties},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 11.9pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 11.9pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 无限步极限与离散误差}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=19pt
+
+
+\pdfbookmark[1]{摘要}{overview}
+{\cb\color{accent} 矩阵分析 \quad / \quad 连续极值与离散逼近}\par\vspace{14pt}
+{\cf 无限步的精确极限}\par\medskip
+{\cc\color{accent} 两侧不对称分配的上界与有限行的最优误差}\par\vspace{12pt}
+\sect{原来只知道一个区间}
+在循环信号模型里，每次检查漏看一段。若所有步骤都只能沿固定坐标缩放，最坏损失的第三项会随漏看的步数增加。前稿已将这一项的系数限制在 $8.34174$ 到 $8.43275$ 之间，但没有证明两侧的分配是否必须对称才能达到极限。\par
+\sect{精确答案}
+原来的下界正好是极限。即使左右两端的长度、数量和方向不同，也不能再把它推高。令 $G$ 为漏看步数，本稿证明
+\[
+  \boxed{C_\infty=20\sqrt{2/3}\log(5/3)=8.341747505104\ldots}
+\]
+\[
+ C_\infty-C_G=\frac{15\sqrt{2/3}\log^2(5/3)}{G}+\Theta(G^{-3/2}).
+\]
+有限步差距的首项系数约为 $3.19588$。余项严格为正。主要原因是两端也要占用步数，不能把所有位置都用于主要区间。\par
+\sect{一组可以逐行复核的构造}
+\begingroup\setlength{\unitlength}{1pt}\cnsmall
+\begin{picture}(450,136)
+\color{graytext}\put(5,125){\makebox(0,0)[l]{纵轴为具体构造的差距乘 $G$，横轴按试验顺序等距标记实际 $G$。}}
+\linethickness{.4pt}\color[HTML]{C6D4D8}\put(32,29){\line(1,0){383}}\put(32,106){\line(1,0){383}}\put(32,62){\line(1,0){383}}
+\color{graytext}\put(22,106){\makebox(0,0)[r]{$10$}}\put(22,62){\makebox(0,0)[r]{$6$}}\put(22,29){\makebox(0,0)[r]{$3$}}
+\color[HTML]{BF5E36}\linethickness{.9pt}\put(32,31.155){\line(1,0){383}}
+\put(255,53){\makebox(0,0)[l]{理论极限 \ $3.19588\ldots$}}\put(317,46){\line(0,-1){15}}
+\color{accent}\linethickness{1.15pt}
+\put(42,104.68){\circle*{4}}\put(42,13){\makebox(0,0){$23$}}
+\put(92,65.46){\circle*{4}}\put(92,13){\makebox(0,0){$63$}}\qbezier(42,104.68)(67,85.07)(92,65.46)
+\put(142,47.94){\circle*{4}}\put(142,13){\makebox(0,0){$192$}}\qbezier(92,65.46)(117,56.70)(142,47.94)
+\put(192,39.48){\circle*{4}}\put(192,13){\makebox(0,0){$646$}}\qbezier(142,47.94)(167,43.71)(192,39.48)
+\put(242,35.3){\circle*{4}}\put(242,13){\makebox(0,0){$2338$}}\qbezier(192,39.48)(217,37.39)(242,35.3)
+\put(292,33.22){\circle*{4}}\put(292,13){\makebox(0,0){$8861$}}\qbezier(242,35.3)(267,34.26)(292,33.22)
+\put(342,32.19){\circle*{4}}\put(342,13){\makebox(0,0){$34462$}}\qbezier(292,33.22)(317,32.70)(342,32.19)
+\put(392,31.67){\circle*{4}}\put(392,13){\makebox(0,0){$135879$}}\qbezier(342,32.19)(367,31.93)(392,31.67)
+\end{picture}\par\endgroup
+最大一组实际使用 135,878 行，达到 $8.341723639$。图中各点均为直接构造的可行值。第 17 节列出了数值，第 18 节说明了三个极限的取法。这些系数不代表性能提升百分比。\par
+\vfill
+{\cnsmall\color{graytext} 仅在本地交付。未经独立同行评审，未核实首创性。}\par\page{01}{核心结果}{上下界在哪里相遇}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 三维问题的直接答案}
+
+沿用前稿 W 的记号，$G$ 是每次漏看的步数，$C_G$ 是三维最坏损失展开中的第三项系数。令
+\[
+             a=\sqrt{2/3},\qquad r=5/3,\qquad L=\log r .
+\]
+本稿得到
+\[
+ \boxed{\begin{aligned}
+ C_\infty &= 20aL=8.341747505104\ldots,\\
+ C_\infty-C_G&=\frac{15aL^2}{G}+\Theta(G^{-3/2}),\\
+ 15aL^2&=3.195883779444\ldots .
+ \end{aligned}}                                                       \tag{L1}
+\]
+第二行的余项为正。具体地，存在 $c_2>c_1>0$，对充分大的整数 $G$，减去明确的首项后，剩余差值在 $c_1G^{-3/2}$ 与 $c_2G^{-3/2}$ 之间。
+
+前稿 W 第 20 节给出 $20aL\le C_\infty\le 8\sqrt{10}/3$。原下界取两侧相同的连续斜率。困难在于，左右两侧可以用完全不同的长度和方向。第 04 至 08 节证明，每一侧分别满足同一个加权不等式，故不用先假定最优解对称。
+
+\sect{2\quad 连续最优与离散最优要分开讨论}
+
+在连续模型里，两侧用同一条曲线就可以达到极限。行数有限时，每一行必须等到整个端点达到条件后才会被计入。若左右行的阈值全部重合，重复的节点不能降低合并计数的误差。让两侧轮流增加一行，可以严格降低首项代价。
+
+从第 02 节起只讨论端点表。与原矩阵问题的联系依赖随附 W 稿的 (W3) 及 (W7)。下文没有假设 W 稿中更粗的无限行上界已经最优。
+\par\endgroup
+\page{02}{表的定义}{一行怎样计入目标}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 无量纲的表}
+
+有 $m\ge1$ 张有序表，共至多 $G-1$ 行。每行给出长度及其上的常斜率 $V\ge0$。一张表从零开始排列。在累计长度 $s>0$ 处，记
+\[
+ B(s)=\int_0^s V,\quad H(s)=\int_0^s V^2,\quad
+ p(s)=\frac{1+B(s)}s,\quad Z(s)=s p(s)^2-H(s).                         \tag{L2}
+\]
+本表总能量为 $E$。该行的阈值为右端点的 $Z$。给定 $z$，严格大于 $z$ 的行才计入，长度之和为 $P_i(z)$，$i$ 为表号。空表贡献零。取 $X\ge0$，要求
+\[
+        \sum_{i=1}^m P_i(z)\ge m(X-z)
+                       \quad\qcc{对每个 }z>-\min_i E_i .             \tag{L3}
+\]
+这是有限条件。只需检查落在范围内的行阈值以及左边界的右极限。两行同时到达阈值时，两行都退出。
+
+\sect{2\quad 与 W 稿对照}
+
+原表的行长为本稿行长的 $a$ 倍，原斜率为 $V/a$，原阈值及能量为本稿对应量的 $3a$ 倍。前稿 W 中的 $x$ 取为 $aX$。这是因为 $2/a=3a$。本稿以下允许一般的
+\[
+                  1<r\le5/3,\quad L=\log r .
+\]
+固定 $m,r$，定义
+\[
+  D_G=\sup\left\{(r-1)X-\frac1m\sum_i E_i:\ \qcc{满足 (L3)}\right\}.
+                                                                     \tag{L4}
+\]
+$D_\infty$ 允许任意有限行。取 $m=2,\ r=5/3$ 就有 $C_G=6aD_G$。推广中的 $m$ 是表数，和原矩阵维度没有直接对应关系。
+\par\endgroup
+\page{03}{一般形式}{一个对任意固定表数成立的定理}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 精确极限与两个误差量级}
+
+固定第 02 节的 $m,r$。本稿将证明
+\[
+ \begin{aligned}
+             D_\infty&=2rL,\\
+   D_\infty-D_G&=\frac{r(m+1)L^2}{2G}+\Theta_{m,r}(G^{-3/2}).
+ \end{aligned}                                                       \tag{L5}
+\]
+极限与表数无关，收敛速度却依赖表数。第 01 节的 (L1) 是直接推论。本文不主张余项常数对增长的 $m$ 或趋近 1 的 $r$ 一致。
+
+令
+\[
+             X_*=2+2L,\qquad E_*=2(r-1-L),\qquad
+             (r-1)X_*-E_*=2rL .
+\]
+核心是对一张表在固定阈值 $X_*-t$ 下的连续可用长度 $s(t)$ 证明
+\[
+        E-E_* \ \ge\ r\int_1^r\frac{s(t)-t}{t^2}\,dt .              \tag{L6}
+\]
+它允许一侧的长度少于 $t$。将它逐表相加，缺少的部分会由别的表补上。权重恰有 $\int_1^r r\,dt/t^2=r-1$，这将抵消 $X-X_*$。
+
+\sect{2\quad 证明的次序}
+
+第 04 至 07 节用一元积分证明 (L6)。第 08 至 09 节给出极限值与接近等号的必要条件。第 10 至 11 节分别计算合并各表和逐表取整所造成的误差。第 12 至 14 节构造达到首项的表。
+
+证明余项严格为正还需要一个条件。每张表的开头必须有足够多的节点，否则即使主要区间铺得最密，也无法在它开始以前就满足长度限制。第 15 至 16 节量化这一要求。
+\par\endgroup
+\page{04}{连续延拓}{从行阈值转到反函数}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 先把整格条件放宽}
+
+将每张表的斜率在末端之后延拓为零。对空表则处处取零。由 (L2) 在各行内有
+\[
+                 Z'=-(p-V)^2,\qquad p'=-(p-V)/s .                    \tag{L7}
+\]
+因此 $Z$ 连续非增，从正无穷降到 $-E$。先假定没有常值行。对 $1\le t\le r$，用 $Z(s(t))=X_*-t$ 确定 $s(t)$。因 $X_*>r$，反函数始终在有限正长度上，分段光滑且绝对连续。写
+\[
+ y(t)=1/s(t),\quad c=s(r),\quad
+ P_i^*(t)=P_i(X_*-t).
+\]
+显然 $s_i(t)\ge P_i^*(t)$。空表延拓后也有正的 $s_i(t)$。
+
+\sect{2\quad 如何处理常值行}
+
+在一行内，$p-V$ 等于某个常数除以 $s$。将全表斜率乘 $1-\delta$，常数变成原来的 $1-\delta$ 倍再加 $\delta$。避开有限个例外值即可使所有行严格下降。
+
+对固定表，所有节点阈值变化为 $O(\delta)$，能量不增，所需检查范围缩小。若阈值最多下降 $d$，将 $X$ 降为 $X-d$，在原条件用 $z+d$ 即可。若降至负值，这张表原目标至多为 $(r-1)d$。由此所有上确界均可只取无常值行的表。对随 $G$ 变化的表，也可逐个扰动，使总目标误差小于 $G^{-3}$。
+
+下文的等号控制和反函数导数估计针对这种严格下降的表示。特别地，不能直接用几乎处处的导数代替一个带跳跃反函数的全部变化。
+\par\endgroup
+\page{05}{精确差额}{每张表的差额如何分解}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 起点、终点与中间段}
+
+在 $s_0=s(1)$ 处，由均方不小于平均的平方，
+\[
+ 2p(s_0)=X_*-1+y(1)+\sigma,\quad
+ \sigma=\int_0^{s_0}(V-\bar V)^2,\qquad \bar V=B(s_0)/s_0 .
+\]
+由 (L7) 及换元，存在 $N\ge0$ 使
+\[
+ p(c)=p(s_0)-\int_1^r\sqrt{-y'(t)}\,dt+N .
+\]
+这里 $N$ 是 $p$ 增加的各段增量之和的两倍。记 $E_o=E-H(c)$。由 $H(c)=cp(c)^2-X_*+r$，取
+\[
+ J=\int_1^r\{y-1/t-t(\sqrt{-y'}-1/t)^2\}\,dt .
+\]
+分部积分得 $J=r/c-y(1)+2\int_1^r\sqrt{-y'}-2L$。代回并展开平方，得到精确等式
+\[
+ E-E_*=E_o+c[(p(c)-1)^2+\sigma+2N-J].                              \tag{L8}
+\]
+
+\sect{2\quad 把余下的问题换成一个微分方程}
+
+置 $z=\log(r/t)\in[0,L]$，$u(z)=t y(t)$，$v(z)=t\sqrt{-y'(t)}$，$\alpha=\sqrt{r/c}$。则
+\[
+ u'=v^2-u,\quad u(0)=\alpha^2,\quad
+ J=\int_0^L(u-1-(v-1)^2)\,dz .
+\]
+记
+\[
+ R=\int_0^L[(v-1)^2-(u-1)(1-\alpha^2/u)]\,dz .
+\]
+由此 $-cJ=r\int_1^r(s-t)\,dt/t^2+cR$。所以 (L6) 两边之差恰为
+\[
+              Q=E_o+c[(p(c)-1)^2+\sigma+2N+R].                    \tag{L9}
+\]
+只需证明 $R\ge0$。下一节先处理 $\alpha\ge1/2$，再单独控制更长的表。
+\par\endgroup
+\page{06}{单侧不等式}{一个带初值的积分不等式}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 消去反函数的倒数}
+
+设 $\alpha\ge1/2$。令 $w=v/\alpha,\ S=u/\alpha^2$，定义
+\[
+ Kf(z)=\int_0^z e^{s-z}f(s)\,ds,\qquad
+ S=1+K(w^2-1)=e^{-z}+K(w^2).
+\]
+以 $\delta=w-1$ 记偏差。由柯西不等式，
+\[
+  (S-1)^2\le K(\delta^2)K((w+1)^2)
+                        \le K(\delta^2)e^z S .
+\]
+最后一步用 $K((w+1)^2)\le(\sqrt{S-e^{-z}}+\sqrt{1-e^{-z}})^2$，再对两个分量作柯西估计。于是令 $k=e^{z-L}$ 后，交换积分顺序得
+\[
+ \int_0^L (S-1)^2/S\,dz\le\int_0^L e^z(L-z)\delta^2\,dz,\qquad
+ \int_0^L Kf\,dz=\int_0^L(1-k)f\,dz .
+\]
+
+\sect{2\quad 配成两个非负量}
+
+用 $(u-1)(1-\alpha^2/u)=(\alpha^2-1)(S-1)+(S-1)^2/S$，将 $S-1=K(2\delta+\delta^2)$ 代入。逐项合并得到
+\[
+ \begin{aligned}
+ R\ge{}&\int_0^L\{\alpha-1+[(\alpha+1)k-1]\delta\}^2\,dz\\
+ &+\int_0^L k(1-k)\left[(\alpha+1)^2-r\frac{\log(1/k)}{1-k}\right]
+                        \delta^2\,dz .
+ \end{aligned}                                                       \tag{L10}
+\]
+因为 $1/r\le k\le1$，扣去的量至多为 $r^2\log r/(r-1)$。它是 $r$ 与 $r\log r/(r-1)$ 的乘积，两者都递增。在 $r=5/3$ 时也只有 $(25/6)\log(5/3)<2.13$，小于 $9/4$。故 $R\ge0$，取等要求 $\alpha=1,\ w=1$ 几乎处处。
+\par\endgroup
+\page{07}{较长的单侧}{一侧过长也不可能获益}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 在 $u$ 首次达到 1 之前}
+
+设 $0<\alpha<1/2$。令 $\tau$ 为 $u$ 首次达到 1 的时刻，若未达到则取 $L$。在 $\alpha^2\le u\le1$ 时，$R$ 中所减乘积非正。若 $u<\alpha^2$，由 $u=e^{-z}(\alpha^2+\int_0^z e^s v^2 ds)$ 有
+\[
+ (u-1)(1-\alpha^2/u)\le\alpha^2/u-1
+ \le\int_0^z e^s(1-v^2/\alpha^2)_+\,ds .
+\]
+对 $v\ge0$，$(1-v^2/\alpha^2)_+\le(v-1)^2/(1-\alpha^2)$，配方即可。用 $e^s(\tau-s)\le\tau$ 得初段贡献至少
+\[
+                (1-4L/3)\int_0^\tau(v-1)^2 dz .
+\]
+若未达到 1，等号要求 $v=1$ 几乎处处，此时内部有 $\alpha^2<u<1$，仍使 $R>0$。若达到，由加权平方范数的三角不等式，
+\[
+ \left(\int_0^\tau(v-1)^2\right)^{1/2}
+             \ge\sqrt{3/4}-\sqrt{1-e^{-\tau}} .
+\]
+
+\sect{2\quad 在 $u$ 达到 1 之后}
+
+之后 $u\ge e^{-L}\ge3/5$。只在 $u>1$ 的开区间内才可能产生负贡献。每个这样的区间从 1 出发，设其长 $b$。用 $\int[(u-1)-(v-1)^2]$ 上界可能的收益。交换积分顺序后，逐点最大化
+$(1-e^{s-b})(v^2-1)-(v-1)^2$，积分得到 $e^b-e^{-b}-2b$。这个函数凸、递增且在零处为零，故总收益至多为同一函数在 $L-\tau$ 处的值。
+
+记 $L_0=\log(5/3)$。若 $\tau\le L_0/2$，初段贡献大于 $0.048$，其后收益小于 $0.046$。否则初段贡献大于 $0.017$，其后收益小于 $0.006$。以上均由所列界直接代入 $L_0$ 或 $L_0/2$。故两种情况都有 $R>0$，完成 (L6)。
+\par\endgroup
+\page{08}{无限行精确值}{精确极限由同一条曲线达到}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 不对称表的统一上界}
+
+令 $D=(r-1)X-\sum_i E_i/m$ 为一份具体输入的目标。由 (L9)，
+\[
+ \begin{aligned}
+  m(2rL-D)&=\sum_i Q_i+r\,\mathcal A,\\
+  \mathcal A&=\int_1^r\frac{\sum_i s_i(t)-m(t+X-X_*)}{t^2}\,dt .
+ \end{aligned}                                                       \tag{L11}
+\]
+两项非负。后一项使用 $\sum_i s_i\ge\sum_i P_i^*\ge m(t+X-X_*)$，其中 $X_*-t>0$。这一步没有对各表施加对称条件。
+
+\sect{2\quad 达到上界}
+
+在每张表上先取连续斜率，写
+\[
+ V_*(s)=\begin{cases}
+ L,&0<s\le1,\\
+ \log(r/s),&1<s<r,\\
+ 0,&s\ge r .
+ \end{cases}
+\]
+在 $s\le1$ 时，$Z(s)+s=1/s+2L+s\ge X_*$。在 $1\le s\le r$，$p-V_*=1$，故 $Z(s)+s=X_*$。之后 $p=r/s$，由 (L7) 知 $Z(s)+s$ 不再减小。总能量恰为 $E_*$。
+
+在 $U>X_*+E_*$ 截止，取网格长度至多 $\delta$，每格用平均斜率。节点 $B$ 不变，累计能量只减，故节点阈值只升。对每个 $z>-\min E_i$，所有严格小于 $X_*-z$ 的节点都会计入，保留长度至少 $X_*-z-\delta$。取 $X=X_*-\delta$ 已足够。令 $\delta\to0$，得 $D_\infty=2rL$。
+
+下一步需要知道逼近这个值有多贵。仅将上述曲线等分并在各表使用相同节点，会浪费一部分行数。
+\par\endgroup
+\page{09}{逼近等号}{接近上界时不能严重偏向一侧}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 有界性与等号}
+
+记 $\Delta=2rL-D$。考虑 $\Delta\to0$ 的输入，固定 $m,r$。由 $2p\ge Z+1/s$，或直接用柯西不等式，有 $Z\le1/s+2\sqrt{E/s}$。在 $z=X/2$ 处至少一侧计入长度不小于 $X/2$。若 $X$ 无界，所需能量至少按 $X^3$ 增长，与 $D>0$ 矛盾。于是 $X,E_i$ 有界。由
+\[
+           1/s-E_i\le Z(s)\le1/s+2\sqrt{E_i/s}
+\]
+知 $s_i(t)$ 在 $[1,r]$ 上一致远离零和无穷。因此 $\alpha$ 也在固定正紧区间。
+
+由 (L11) 有 $Q_i=O(\Delta)$，故 $R=O(\Delta)$。第 07 节中若 $u$ 未达到 1，且 $\alpha\le1/2$，则 $R\to0$ 要求 $v\to1$ 于平方平均。取子列后 $u$ 一致趋于 $1-(1-\alpha_0^2)e^{-z}$，其中 $0<\alpha_0\le1/2$。该曲线内部满足 $\alpha_0^2<u<1$，使 $R$ 有正极限，矛盾。所以最终只需第 06 节。
+
+\sect{2\quad 控制曲线和导数}
+
+在 $0\le z\le L/2$，(L10) 第二个系数有固定正下界。第一个平方随即给 $|\alpha-1|^2=O(R)$。而在 $[L/2,L]$ 上 $|(\alpha+1)k-1|$ 一致远离零，因此 $\int(w-1)^2=O(R)$。由积分方程有 $\|u-1\|_\infty\le|\alpha^2-1|+\|v^2-1\|_1=O(\sqrt R)$。再用 $\sqrt{s_i'(t)}=v/u$ 得
+\[
+ \sup_{1\le t\le r}|s_i(t)-t|^2+
+           \int_1^r(\sqrt{s_i'(t)}-1)^2dt\le C Q_i .                \tag{L12}
+\]
+由 (L11) 也有 $X\to X_*$。这是对所有近最优表的限制。以下常数 $C$ 可随 $m,r$ 而变。
+\par\endgroup
+\page{10}{整格计数}{两种离散损失必须相加}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 合并所有表的节点}
+
+取 $1\le b<r$，$L_b=\log(r/b)\ge L/2$。把 (L11) 中的积分限制在 $[b,r]$，记为 $\mathcal A_b$。按中间量 $\sum P_i^*(t)$ 分成两项。令 $n$ 是各表处在 $(b,r)$ 内的不同跳点合并后分出的区间数，$M$ 为各表单独分出的区间数之和。故 $n\le G$、$M\le G+m-1$。跳点按 $t=X_*-Z$ 标记。
+
+在每个合并区间 $(A,B)$ 上，阶梯总长恒定，至少为 $m(B+X-X_*)$。记 $h=\log(B/A)$，则
+\[
+ \int_A^B\frac{\sum P_i^*-m(t+X-X_*)}{t^2}\,dt
+       \ge m(e^h-1-h)\ge m h^2/2 .
+\]
+相加后第一项不小于 $m L_b^2/(2n)$。
+
+\sect{2\quad 每张表还损失了未满一格的部分}
+
+对单表的一个无跳点区间 $(A,B)$，$P_i^*(t)\le s_i(A)$。故第二项在该区间至少为
+\[
+ \begin{aligned}
+ \int_A^B(s_i(t)-s_i(A))\,dt/t^2
+   &=\int_A^B (1/t-1/B)s_i'(t)\,dt\\
+   &=\int_{\log A}^{\log B}(1-e^{z-\log B})g_i(z)^2\,dz ,
+ \end{aligned}
+\]
+其中 $g_i(z)=\sqrt{s_i'(e^z)}$。将 $g_i^2$ 换成 1 时得到 $h-1+e^{-h}$。若要计算与 $G^{-1}$ 同阶的误差，就不能舍弃这一项。
+
+令 $Q=\sum Q_i$，记这 $M$ 个区间的对数长度为 $h_j$。由 (L12) 有 $\sum_i\int(g_i-1)^2\le C Q$。下一节用这条界在扣除误差后保留首项系数。
+\par\endgroup
+\page{11}{离散误差下界}{首项系数为何不能更小}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 保留误差所需的成本}
+
+先考虑 $\Delta=O(G^{-1})$ 的序列，第 12 至 14 节将给出这样的构造。由 $g^2\ge 1/2-(g-1)^2$、$h-1+e^{-h}\ge c_0 h^2$ 及 (L11)，有
+\[
+        \sum_{j=1}^M h_j^2=O(G^{-1}),\qquad M\ge c_1G .
+\]
+这里及下文对 $L_b\ge L/2$ 一致。再用 $g^2\ge1+2(g-1)$ 和 $1-e^{z-\log B}\le\log B-z$。由柯西不等式，第二项至少为
+\[
+       \frac12\sum h_j^2-\frac16\sum h_j^3
+                            -C\sqrt{Q\sum h_j^3}.
+\]
+将最后项用 $Q/(2r)+C'\sum h_j^3$ 控制。写 $\bar h=mL_b/M$，则
+\[
+ \sum h_j^3\le2\bar h^2\sum h_j+
+                     2(\max h_j)\sum(h_j-\bar h)^2 .
+\]
+因 $\max h_j\to0$，第二项可由平方和中的离均差吸收，第一项为 $O(G^{-2})$。
+
+\sect{2\quad 可在区间内再次使用的下界}
+
+连同第 10 节第一项，
+\[
+ Q+r\mathcal A_b\ge\frac Q2+
+       \frac{rmL_b^2}{2n}+\frac{rm^2L_b^2}{2M}-O(G^{-2}).            \tag{L13}
+\]
+取 $b=1$，用 (L11) 及区间计数，
+\[
+               \Delta\ge\frac{r(m+1)L^2}{2G}-O(G^{-2}).
+\]
+这里尚未解释余项为何必须为正。仅用区间总数会把所有行都视为可以放在主区间。第 15 至 16 节将证明，至少有常数乘 $\sqrt G$ 行必须提前放在该区间之外。
+\par\endgroup
+\page{12}{交错构造的斜率}{一条为离散节点留出空间的曲线}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 沿长度方向略微伸长}
+
+取小的 $h>0$，$q=e^h$，令
+\[
+ \lambda=\left(\frac1m\sum_{j=1}^m q^{-j}\right)^{-1}
+    =1+\tfrac12(m+1)h+O(h^2),\qquad
+ V_0=(X_*-1-1/\lambda)/2 .
+\]
+在各表用同一条辅助曲线，以 $s=\lambda t$ 记长度，定义
+\[
+ V(\lambda t)=\begin{cases}
+ V_0,&0<t<1,\\
+ 1/\lambda+V_0-(1+\log t)/\sqrt\lambda,&1<t<r,\\
+ 0,&t>r .
+ \end{cases}
+\]
+中段最小值为 $(1-1/\sqrt\lambda)^2/2+L(1-1/\sqrt\lambda)\ge0$。由积分，中段有 $p(\lambda t)=1/\lambda+V_0-\log(t)/\sqrt\lambda$，$Z(\lambda t)=X_*-t$。置 $p_r=p(\lambda r)$，则每表能量为
+\[
+        E_\lambda=\lambda r p_r^2-X_*+r
+                         =E_*+rL(\lambda-1)+O(h^2).                 \tag{L14}
+\]
+
+\sect{2\quad 主区间之外可以跳得更远}
+
+令 $F(t)=X_*-Z(\lambda t)$，$t>0$。它连续严格递增。直接计算，
+\[
+ t-F(t)=\begin{cases}
+ (t-1/\sqrt\lambda)^2/t-(1-1/\sqrt\lambda)^2,&t<1,\\
+ 0,&1\le t\le r,\\
+ (t-r\sqrt\lambda p_r)^2/t-r(\sqrt\lambda p_r-1)^2,&t>r .
+ \end{cases}
+\]
+所以对任意固定 $U>r$，可取 $\eta=C_{m,r,U}h^2$，使所有 $0<t\le U$ 满足
+\[
+         t-F(t)+\eta\ge c_0\operatorname{dist}(t,[1,r])^2 .
+\]
+在零附近第一式趋于无穷，远离零后用平方配方即可。
+\par\endgroup
+\page{13}{怎样选择节点}{各张表轮流增加一行}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 只看目前最新的各个节点}
+
+取 $U=4m+4$。初始 $t_j=0$ 对所有 $j\le0$ 成立。依次轮流给表 $1,\ldots,m$ 加节点。已加 $k$ 个时，每表的最后一个节点恰是下列 $m$ 个数之一，当前平均长度为
+\[
+                     M_k=\frac{\lambda}m\sum_{j=0}^{m-1}t_{k-j}.
+\]
+若 $M_k\ge X_*-\eta+E_\lambda$，停止。否则取唯一正解
+\[
+                       F(t_{k+1})=M_k+\eta .                         \tag{L15}
+\]
+若超过 $U$，就将 $t_{k+1}$ 截为 $U$。在本次所选表上加入右端点 $\lambda t_{k+1}$，格内用辅助曲线的平均斜率。截断时必可立即停止，因为 $\lambda U/m>X_*+E_\lambda$ 对小 $h$ 成立。未截断时，由平均长度的严格递增归纳得到节点也严格递增。第一节点有固定正下界。
+
+\sect{2\quad 为什么满足全部门槛}
+
+先用辅助曲线的节点阈值。它们严格递减。在新阈值
+$z=X_*-F(t_{k+1})$ 处，只允许计入旧节点。当前长度 $M_k\ge X_*-\eta-z$，所以满足 (L3)。停止以后的全部较低阈值由停止条件保证。格内平均只会升高阈值、减小能量，故实际表也满足 (L3)，可以取 $X=X_*-\eta$。
+
+对所有未经截断的节点，(L15) 给出
+\[
+   t_{k+1}\ge \frac{\lambda}m\sum_{j=0}^{m-1}t_{k-j}
+                      +c_0\operatorname{dist}(t_{k+1},[1,r])^2 .
+\]
+在主区间中，这个递推至少允许每步按比例 $q$ 前进。在区间外，额外的距离平方项使所需节点明显减少。
+\par\endgroup
+\page{14}{节点数与代价}{多少个节点足以达到首项}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 主区间需要至多 $L/h+O(1)$ 个节点}
+
+进入 $[1,r]$ 后，若已连续取得 $m$ 个节点，它们都至少为 1。此后第 $j$ 个节点至少为 $q^j$。因为初始的 $m$ 个数分别不小于 $q^{1-m},\ldots,1$，而 $\lambda\sum_{k=1}^m q^{-k}/m=1$。归纳即得所述计数。
+
+\sect{2\quad 两端另需 $O(h^{-1/2})$ 个节点}
+
+由上节递推及首节点的正下界，除最初 $m$ 个节点和最后的截断外，
+\[
+      t_j-t_{j-m}\ge c_1\{h+\operatorname{dist}(t_j,[1,r])^2\}.
+\]
+每侧先数离主区间不超过 $\sqrt h$ 的节点，按下标模 $m$ 分组，同组间距至少 $c_1h$，共 $O(h^{-1/2})$ 个。距离在 $[d,2d]$ 的节点同理至多 $O(1+1/d)$ 个。取 $d=2^k\sqrt h$ 加到 $U$，仍为 $O(h^{-1/2})$。这也证明递推一定结束。
+
+取充分大的固定 $K$，令 $h=L/(G-K\sqrt G)$，则总行数不超过 $G-1$。由 (L14)，目标差距至多
+\[
+ (r-1)\eta+E_\lambda-E_*
+                =\frac{r(m+1)L^2}{2G}+O(G^{-3/2}).                 \tag{L16}
+\]
+这里 $K$ 只用于渐近保证。在给定行数下也可以直接计算表，按实际行数及实际节点阈值核验可行值，无须知道这个常数。
+
+这一步证明在各表之间交错放置节点确实能达到首项。下一步要排除把余项进一步减到 $o(G^{-3/2})$ 的可能性。
+\par\endgroup
+\page{15}{端点附近的余量}{近最优时起点的余量很小}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 从右边靠近起点}
+
+对每个 $G$ 取目标距 $D_G$ 不超过 $G^{-3}$ 的无常值行输入。设 $\beta=G^{-1/2}$。由 (L13)、(L16) 及 (L11) 有
+\[
+       Q=O(\beta^3),\qquad
+       \int_1^{1+\beta}\frac{\sum s_i(t)-m(t+X-X_*)}{t^2}\,dt
+                        =O(\beta^3).                               \tag{L17}
+\]
+第一式用 $b=1$。第二式用 $b=1+\beta$，因为 $L_b^2=L^2+O(\beta)$，从下界中减掉的部分至多 $O(\beta/G)$。
+
+由非负性，存在 $t\in[1,1+\beta]$ 使被积函数不超过 $O(\beta^2)$。对每一侧，由 (L12) 和柯西不等式，
+\[
+ \int_1^{1+\beta}|s_i'(v)-1|\,dv
+     \le C(\sqrt{\beta Q_i}+Q_i)=O(\beta^2).
+\]
+因此起点处的总余量 $\sum s_i(1)-m(1+X-X_*)$ 也是 $O(\beta^2)$。
+
+\sect{2\quad 从左边靠近起点}
+
+将反函数定义延伸到 $1-\beta\le t\le1$。固定一侧，记 $b_0=s_i(1)=1+O(\beta^{3/2})$，$b=s_i(t)$，$d=b_0-b$。若 $d\ge2\beta$，已有 $b\le b_0-(1-t)$。否则 $b$ 远离零。对前缀记 $\bar V_b$ 为均值，$\sigma_b=\int_0^b(V-\bar V_b)^2$。
+
+有 $\sigma_b\le\sigma_{b_0}=O(\beta^3)$，因为前缀可以沿用原均值。又
+\[
+ b|\bar V_b-\bar V_{b_0}|
+     =\left|\int_b^{b_0}(V-\bar V_{b_0})\right|
+     \le\sqrt{d\,\sigma_{b_0}}=O(\beta^2).
+\]
+用 $Z(b)=1/b+2\bar V_b-\sigma_b$，相减得到
+$1-t=Z(b)-Z(b_0)\le d+O(\beta^2)$。这也给出了起点左侧的控制。
+\par\endgroup
+\page{16}{余项的严格下界}{为什么余项不能消失}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 至少有一批节点要放在主区间之外}
+
+对 $1-\beta\le t\le1$，由第 15 节将每张表的长度上界相加，得到
+\[
+  0\le\sum_iP_i^*(t)-m(t+X-X_*)\le
+                 \sum_i s_i(t)-m(t+X-X_*)\le C\beta^2 .             \tag{L18}
+\]
+中间的阶梯函数在每次跳跃之间不变。目标直线斜率为 $m$，故在这一段中，相邻跳点之间的距离至多 $C\beta^2/m$，两端空隙同样受限。长度为 $\beta$ 的区间内至少需要 $c/\beta$ 个不同跳点。它们都消耗了实际的行，而且不能分割 $(1,r)$。
+
+\sect{2\quad 重新计算区间数}
+
+因此在 (L13) 的 $b=1$ 情形，对某个固定正数 $c$，有
+\[
+ n\le G-c\sqrt G,\qquad M\le G+m-1-c\sqrt G .
+\]
+相邻步数的比较只需 $n$ 的改进。由 $1/(G-c\sqrt G)\ge1/G+c/G^{3/2}$，即使对 $M$ 仍使用旧界，(L11)、(L13) 也给出
+\[
+   2rL-D_G\ge \frac{r(m+1)L^2}{2G}
+                       +\frac{c'}{G^{3/2}}-O(G^{-2})
+\]
+其中 $c'>0$，已吸收选取近最优表时的误差。联合 (L16)，证明 (L5)。
+
+这也给出一条结构结论。对第 15 节选取的严格下降表示，主区间之前的节点数至少与 $\sqrt G$ 同阶。另一方面，(L13) 与 (L16) 给出 $G-n=O(\sqrt G)$，所以主区间之外的行总数也至多与 $\sqrt G$ 同阶。用相同行数的均匀网格无法说明这一现象。
+\par\endgroup
+\page{17}{有理数核验}{有限表能走到哪里}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 每行都按有理数核验}
+
+回到 $m=2,r=5/3$。用第 13 节的轮流加点法，取 $h=2^{-k}$，取
+\[
+       \eta=2\max\{(1-1/\sqrt\lambda)^2,r(\sqrt\lambda p_r-1)^2\}.
+\]
+先用浮点数生成节点和格平均斜率，再把节点长度及斜率取到万亿分之一。这里用实际节点数加一作为 $G$。量化后重新求最大可用 $X$。对每个允许的行阈值及左端点，取 $z+\sum P_i(z)/m$ 的最小值即可。整个验算用分数完成。
+
+把这份表达到的值记为 $B_G=6aD$，而 $C_G$ 为同一行数限制下的最优值。令 $K=15aL^2$，$R_G=G(C_\infty-B_G)$。表内使用近似小数。
+\[
+ \begin{array}{r|r|r|r|r}
+ k&G&B_G&R_G&\sqrt G(R_G-K)\\ \hline
+ 4&23&7.91220044&9.87958&32.0539\\
+ 6&63&8.24152331&6.31412&24.7503\\
+ 8&192&8.31715344&4.72206&21.1473\\
+ 10&646&8.33562810&3.95313&19.2467\\
+ 12&2338&8.34021948&3.57253&18.2119\\
+ 14&8861&8.34136561&3.38395&17.7035\\
+ 16&34462&8.34165204&3.28995&17.4629\\
+ 18&135879&8.34172364&3.24290&17.3308
+ \end{array}
+\]
+
+\sect{2\quad 这些数能证实什么}
+
+最大一组给出 $8.34172363902<C_{135879}<8.34174750511$。下界来自这一张具体方案，上界来自无限行定理及严格的整格误差。计算没有断言这份方案在有限行数下最优。最右列也不能用来认定正余项具有极限系数。
+\par\endgroup
+\page{18}{适用范围}{结论放回原来的问题}
+\begingroup\parskip=4.6pt\baselineskip=20.3pt\abovedisplayskip=7pt\belowdisplayskip=7pt
+
+\sect{1\quad 三个不同的极限}
+
+原矩阵问题比较两种信号变换的最优绝对迹。一种允许改变方向，另一种只能沿固定坐标轴缩放。两者都服从每段观测的相同奇异值约束。观测漏掉连续 $G$ 步。
+
+前稿 V 在长环及小信号缺额的联合极限中得到分配问题。前稿 W 第 02 节再对归一化的漏看比值 $\rho\downarrow0$ 给出
+\[
+ F_{3,G}(\rho)/\rho=2/3-4T+C_G T^{3/2}+o(T^{3/2}),
+                   \qquad T=\sqrt{\rho/3}.
+\]
+本稿解出的是该系数在允许步数无限增长时的极限与有限步修正。直接把有限步修正当成原矩阵问题的下一项仍需额外的统一误差控制。若 $\rho$ 和 $G$ 同时变化，前稿余项可能比这里的修正还大。
+
+\sect{2\quad 已闭合与未闭合的部分}
+
+前稿 W 留下的问题是，是否存在不对称的端点分配超过对称连续构造。第 05 至 08 节逐侧给出了最优上界，回答了这一问题。第 09 至 16 节还证明，当行数有限，交错构造足以给出最优误差首项，同时端点约束强制产生正的更高阶损失。
+
+本稿没有求出每一个有限 $G$ 对应的最优表，也没有证明减去首项再乘 $G^{3/2}$ 后一定收敛。一般表数定理中的 $m$ 不能直接解释为原矩阵的维度。
+
+\sect{3\quad 来源与检验}
+
+本稿接续随附 W 稿。研究问题、数学数值部分是内部算术核验，不涉及实际设备的性能测量。尚未进行独立同行评审或文献优先权核查。材料仅在本地交付，是否发布由接收者决定。
+\par\endgroup
+\end{document}

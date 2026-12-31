@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "counts": {
+    "parameters": 28224,
+    "linear_endpoints": 56448,
+    "split_costs": 1531,
+    "switch": 17280
+  },
+  "exact": true
+}

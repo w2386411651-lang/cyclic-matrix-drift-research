@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>何时交给第二侧 · 双表优化计算器</title>
+<style>
+:root{color-scheme:light;--ink:#18352f;--muted:#526760;--paper:#f7f7f1;--line:#cbd5cc;--teal:#086856;--ochre:#a34a1f;--mono:Consolas,"SFMono-Regular","Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+main{max-width:1232px;margin:auto;padding:30px 40px 28px}
+header{display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);padding:14px 0 20px;gap:12px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;line-height:1.34}
+h2{font-size:21px;font-weight:650;line-height:1.45}
+h3{font-size:16px}
+.small,small,dt{color:var(--muted);font-size:13px}
+header .small{text-align:right;letter-spacing:.04em}
+.layout{display:grid;grid-template-columns:minmax(238px,26%) minmax(0,1fr);border-block:1px solid var(--line)}
+aside{padding:24px 26px 30px 0;border-right:1px solid var(--line)}
+article{padding:24px 0 28px 30px}
+label{font-weight:650}
+button,input{font:inherit;cursor:pointer;color:inherit;accent-color:var(--teal)}
+input[type=number]{display:block;width:100%;background:#fff;border:1px solid #92ada2;height:50px;border-radius:3px;font:22px var(--mono);padding:0 10px;margin:10px 0 8px;cursor:text}
+input[type=range]{margin:6px 0 0;width:100%}
+input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #457fac;outline-offset:3px}
+input[aria-invalid=true]{border-color:var(--ochre)}
+#notice{font-size:12px;color:var(--ochre)}
+.scale{display:flex;justify-content:space-between;line-height:1.2;margin-bottom:24px;font-size:12px;color:var(--muted)}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 24px}
+button{background:transparent;min-height:35px;border-radius:3px;border:1px solid #b6c7bd;font:15px var(--mono);transition:background .12s}
+button:hover{background:#e4ece4}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.phases{padding:0;margin:14px 0 20px;list-style:none;line-height:1.45}
+.phases li{border-left:3px solid var(--line);padding:9px 10px;display:grid;gap:3px;color:var(--muted)}
+.phases li.active{border-color:var(--teal);background:#e5eee6;color:var(--teal)}
+.phases strong{font-size:14px}
+.phases span{font:13px var(--mono)}
+.number{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em;white-space:nowrap}
+.score{display:grid;grid-template-columns:1fr 1fr 1.05fr;gap:12px;padding:21px 0 16px}
+.score dd{font-size:clamp(17px,2vw,26px);line-height:1.4;margin-top:5px}
+.score .number{white-space:normal;overflow-wrap:anywhere}
+.score .gain,.gain dt{color:var(--teal)}
+.gain dd{font-weight:bold}
+.gain span{display:block;font-size:13px;letter-spacing:0;font-weight:500}
+#insight{margin-top:5px;color:var(--muted);font-size:14px}
+.plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.plot{border-top:2px solid currentColor;padding:13px 0 8px;min-width:0}
+.first{color:var(--teal)}
+.second{color:var(--ochre)}
+.plot .small{min-height:42px;margin:3px 0}
+svg{display:block;width:100%;height:auto;overflow:visible;font:12px var(--mono)}
+svg text{fill:var(--muted)}
+svg .guide{stroke:var(--line);stroke-width:1}
+svg .curve{fill:none;stroke:currentColor;stroke-width:2.5;stroke-linejoin:round}
+svg .drop{stroke:currentColor;stroke-dasharray:4 3;fill:none}
+.plot dl{display:flex;justify-content:space-between;gap:5px}
+.plot dd{font-size:16px;color:var(--ink)}
+#sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#e6ebe3;padding:15px 18px;margin-top:12px}
+#sizes dd{font-size:clamp(16px,1.8vw,22px)}
+#explain{margin:12px 0 0;color:var(--muted);font-size:13px}
+footer{margin-top:17px;display:flex;align-items:baseline;justify-content:space-between;gap:25px}
+footer p{max-width:880px}
+summary{cursor:pointer;font-weight:bold;margin-bottom:6px}
+details{flex:1}
+details p{margin-top:6px}
+.allocation{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.split{display:flex;justify-content:space-between;color:var(--teal);margin-top:5px;font-size:14px}
+.split span+span{color:var(--ochre)}
+.bar{height:12px;margin:6px 0 9px;background:var(--ochre)}
+#pieceA{background:var(--teal);height:100%}
+#cost{color:var(--ink);font-family:var(--mono)}
+@media(max-width:970px){main{padding:20px}article{padding-left:20px}aside{padding-right:17px}.plots{gap:16px}.plot .small{min-height:66px}}
+@media(max-width:850px){.layout{display:block}aside{border:0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px 0}.presets,.phases{margin-bottom:0}.phases{margin-top:3px}.phases li{padding:5px 10px}article{padding:20px 0}.scale{margin-bottom:12px}.plot .small{min-height:44px}#sizes dd{font-size:18px}.score dd{font-size:21px}}
+@media(max-width:620px){main{padding:12px 16px}header,footer{display:block}header .small{text-align:left;margin-top:7px}aside{display:block}.explainPhase{margin-top:15px}.explainPhase>.small{display:none}.phases{display:flex;gap:6px}.phases li{flex:1;padding:6px}.phases strong,.phases span{font-size:11px}.phases span{white-space:normal}.plots{display:block}.plot .small{min-height:auto}.plot{margin-bottom:15px}.score{grid-template-columns:1fr 1fr}.gain{grid-column:1/-1}.gain span{display:inline;margin-left:10px}.score dd{font-size:18px}#sizes{grid-template-columns:1fr 1fr}footer>small{display:block;margin-top:12px}}
+@media print{body{background:white}main{padding:0}.layout{display:block}aside{border:0;padding:8px 0}.scale,.presets,.explainPhase,input[type=range],.presetsLabel{display:none}input[type=number]{display:inline;width:180px;border:none;margin:0}article{padding:0}.plots{display:grid}.score{grid-template-columns:1fr 1fr 1fr}.gain{grid-column:auto}#sizes{grid-template-columns:repeat(4,1fr)}details,footer{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>何时交给第二侧</h1><div class="small">双表优化计算器　/　极限得分与行数分配</div></header>
+<noscript>请使用支持 JavaScript 的浏览器打开这份离线文件。</noscript>
+<div class="layout">
+<aside>
+<div>
+<label for="number">权重参数 <i>r</i></label>
+<input id="number" type="number" min="1.01" max="10000" step="any" value="100" aria-describedby="notice">
+<div id="notice" role="alert"></div>
+<input id="range" type="range" min="0" max="12000" step="1" aria-label="按对数刻度调整权重">
+<div class="scale"><span>1.01</span><span>对数刻度</span><span>10,000</span></div>
+<p class="small presetsLabel">选一个例子</p>
+<div class="presets">
+<button data-r="2.3333333333333335">7/3</button><button data-r="6">6</button><button data-r="20">20</button>
+<button data-r="53">53</button><button data-r="100">100</button><button data-r="1000">1000</button>
+</div>
+</div>
+<div class="explainPhase">
+<div class="small">两处分界</div>
+<ol class="phases">
+<li><strong>单侧即可</strong><span>r ≤ r₀</span></li>
+<li><strong>第二侧接手</strong><span>r₀ &lt; r ≤ r*</span></li>
+<li><strong>接手后继续下降</strong><span>r &gt; r*</span></li>
+</ol>
+<p class="small">超过 r₀ ≈ 5.03361，双侧的极限得分更高。要到 r* ≈ 53.02375 之后，第二侧才需要占用正比例的行数。</p>
+</div>
+</aside>
+<article>
+<section aria-live="polite" aria-atomic="true">
+<h2 id="stage"></h2><p id="insight"></p>
+<dl class="score">
+<div><dt>允许双侧　U∞</dt><dd class="number" id="dual"></dd></div>
+<div><dt>只用单侧　V∞</dt><dd class="number" id="solo"></dd></div>
+<div class="gain"><dt>得分差　U∞ − V∞</dt><dd class="number"><b id="gap"></b><span id="share"></span></dd></div>
+</dl>
+</section>
+<div class="plots">
+<section class="plot first"><h3>第一侧的斜率</h3><p id="aInfo" class="small"></p>
+<svg id="aPlot" viewBox="0 0 338 189" role="img" aria-label="第一侧的斜率随长度的变化"></svg>
+<dl><div><dt>起始斜率</dt><dd id="a0" class="number"></dd></div><div><dt>停止前斜率</dt><dd id="a1" class="number"></dd></div><div><dt>能量</dt><dd id="ae" class="number"></dd></div></dl>
+</section>
+<section class="plot second"><h3>第二侧的斜率</h3><p id="bInfo" class="small"></p>
+<svg id="bPlot" viewBox="0 0 338 189" role="img" aria-label="第二侧的斜率随长度的变化"></svg>
+<dl><div><dt>起始斜率</dt><dd id="b0" class="number"></dd></div><div><dt>接手后斜率</dt><dd id="b1" class="number"></dd></div><div><dt>能量</dt><dd id="be" class="number"></dd></div></dl>
+</section>
+</div>
+<dl id="sizes">
+<div><dt>目标长度 X</dt><dd id="x" class="number"></dd></div>
+<div><dt>交接位置 s</dt><dd id="s" class="number"></dd></div>
+<div><dt>第二侧停止位置 T</dt><dd id="t" class="number"></dd></div>
+<div><dt>延续长度 T − s</dt><dd id="extra" class="number"></dd></div>
+</dl>
+<section class="allocation">
+<h3>行数很多时，怎样分配</h3>
+<div class="split"><span>第一侧 <b id="propA"></b></span><span>第二侧 <b id="propB"></b></span></div>
+<div class="bar" aria-hidden="true"><div id="pieceA"></div></div>
+<p class="small">总行数为 G − 1 时，得分损失的首项为 <strong id="cost"></strong> / G。比例取极限值，显示为零的一侧仍可能需要少量行。</p>
+</section>
+<p id="explain">横轴为累计长度，纵轴为该侧斜率。两图各用独立的线性刻度。停止位置表示正斜率结束，后面仍能以零斜率继续覆盖。</p>
+</article>
+</div>
+<footer>
+<details><summary>如何理解这组数值</summary>
+<p>得分等于 (r − 1) × X 减去两侧能量。能量是斜率平方在长度上的积分。每次检查时，至少一侧要单独满足覆盖长度。两侧可以同时投入，也可以由不同侧满足不同的门槛。</p>
+<p>这里计算的是允许任意有限行时能逼近的最高分，图形表示连续极限下的一组最优构造。有限行时结果可能不同。7/3 是前稿矩阵问题的参数，其他权重只表示数学模型的变化。</p>
+<p>得分差按双侧得分减去单侧得分计算，百分比以单侧得分为基准。极靠近分界时，两项得分显示值可能相同，差值另行计算以降低舍入损失。页面采用浮点计算，部分取值的严格区间见配套复算文件。</p>
+</details>
+<small>本地计算 · 无网络请求</small>
+</footer>
+</main>
+<script>
+function solve(r) {
+  'use strict';
+  if (!Number.isFinite(r) || r < 1.01 || r > 10000) throw new RangeError('参数 r 需在 1.01 至 10000 之间。');
+  const r0=5.033610469357736306, r1=5.356693980033321306;
+  const sStar=10.832098065252518799, rStar=53.023747585953111012;
+  const {log,log1p,exp,expm1,sqrt}=Math;
+  function bisect(hi,sign) {
+    let lo=0;
+    for (let i=0;i<80;i++) {
+      const mid=(lo+hi)/2;
+      if (mid===lo || mid===hi) break;
+      if (sign(mid)<0) lo=mid;
+      else hi=mid;
+    }
+    return (lo+hi)/2;
+  }
+  let Xsingle=2+2*log(r), alone=2*r*log(r);
+  if (r>r1) {
+    Xsingle=r1+bisect(r,y=>{
+      const x=y+r1, p=x/2-log(x);
+      return p*(p+x-2)-(r-1);
+    });
+    alone=Xsingle*(r-1-(Xsingle/2-log(Xsingle))**2);
+  }
+  const phase=r<=r0?1:r<=rStar?2:3;
+  let s=null,T=null,X=Xsingle,w=0,z=0,c=0,extra=0,Aend=r;
+  let EA=2*(r-1-log(r)),EB=0,value=alone,gap=0;
+  if (phase===2) {
+    // 小差值用相对 r0 的增量表示，以免直接相减丢失有效数字。
+    function low(j) {
+      const y=r0+j;
+      const h=.5*j*(1-1/(r0*y))-log1p(j/r0), q=1+log(y)-1/y;
+      const slope=h*h/(q+sqrt(q*q-2*h*h));
+      return {delta:j+y*(h+2*slope), y, slope, end:h+slope};
+    }
+    const point=low(bisect(sStar-r0,j=>low(j).delta-(r-r0)));
+    s=point.y; w=point.slope; c=point.end;
+    T=s;
+    if (r===rStar) w=1-1/s;
+  }
+  if (phase===3) {
+    const p0=(sStar-1)/sqrt(sStar);
+    function high(j) {
+      const y=sStar+j, p=(y-1)/sqrt(y);
+      const dk=j*(1+1/(sStar*y))/2-log1p(j/sStar);
+      const dp=j*(1+1/sqrt(y*sStar))/(sqrt(y)+sqrt(sStar));
+      const u=bisect(log(y),x=>x-2*log1p((dk-dp+x)/p));
+      return {delta:j*(2+p0)+y*(dk+u+expm1(u)),y,u,end:p0+dk+u};
+    }
+    const point=high(bisect(r,j=>high(j).delta-(r-rStar)));
+    s=point.y; z=point.u; c=point.end;
+    w=1-1/s+z; extra=s*expm1(z); T=s+extra;
+  }
+  if (phase>1) {
+    Aend=s; X=s+1/s+2*w;
+    EA=s*(1+(1+c)**2)-X;
+    EB=phase===2?s*w*w:2*T-X;
+    value=(r-1)*X-EA-EB;
+    gap=value-alone;
+    if (r<=r1) {
+      // exp(y) 展开从 n 次项开始，在分界右侧稳定计算三次小量。
+      function rem(y,n) {
+        let term=1,sum=0;
+        for (let i=1;i<=24;i++) { term*=y/i; if (i>=n) sum+=term; }
+        return sum;
+      }
+      gap=s*(2*rem(c,3)-w*w)-2*r*rem(c-log1p(c+w),2);
+      value=alone+gap;
+    }
+  }
+  const a0=phase===1?log(r):X/2-1;
+  const a=sqrt(Aend*(1+c))*log(Aend), b=phase===3?sqrt(T)*z:0;
+  const K=(a+b)**2, frac=b/(a+b);
+  return {K,frac,r,phase,r0,r1,rStar,sStar,value,alone,X,s,T,Aend,c,w,z,extra,EA,EB,a0,Xsingle,gap,share:gap/alone};
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const put=(id,v)=>{$(id).textContent=v;};
+  const fmt=(x,d=7)=>x==null?'—':x===0?'0':
+    (Math.abs(x)<1e-4?x.toExponential(d-1):String(+x.toPrecision(d)));
+  const num=$('number'), range=$('range'), span=Math.log(10000/1.01);
+  const examples=[...document.querySelectorAll('[data-r]')];
+  const phases=[...document.querySelectorAll('.phases li')];
+  function graph(id,end,start,corner,after,final) {
+    const left=61,right=325,top=18,bottom=148;
+    const x=t=>left+(right-left)*t/end, y=v=>bottom-(bottom-top)*v/start;
+    function label(px,py,t,anchor='middle'){
+      return '<text x="'+px+'" y="'+py+'" text-anchor="'+anchor+'">'+t+'</text>';
+    }
+    function line(a,b,c,d,style='guide'){
+      return '<path d="M'+a+' '+b+'L'+c+' '+d+'" class="'+style+'"/>';
+    }
+    let out=line(left,top,left,bottom)+line(left,bottom,right,bottom)
+       +label(left-8,bottom+4,'0','end')+label(left,bottom+20,'0');
+    if(!start) {
+      $(id).innerHTML=out+label(194,86,'第二侧留空');
+      return;
+    }
+    out+=label(right,bottom+20,fmt(end,6),'end');
+    for(const v of [start,start/2]){
+      out+=line(left,y(v),right,y(v))+label(left-8,y(v)+4,fmt(v,4),'end');
+    }
+    let path='M'+left+' '+top+'H'+x(corner);
+    if(corner<end) {
+      path+='V'+y(after);
+      for(let j=1;j<=96;j++){
+        const t=corner*Math.pow(end/corner,j/96);
+        const v=j===96?final:Math.max(0,after-Math.log(t/corner));
+        path+='L'+x(t)+' '+y(v);
+      }
+      if(x(corner)-left>14 && right-x(corner)>74){
+        out+=label(x(corner),bottom+20,fmt(corner,4));
+      }
+    }
+    out+='<path d="'+path+'V'+bottom+'H'+left+'Z" fill="currentColor" opacity=".08"/>';
+    out+='<path d="'+path+'" class="curve"/>';
+    if(corner<end)out+=line(x(corner),y(after),x(corner),bottom,'drop');
+    if(final>0)out+=line(right,y(final),right,bottom,'drop');
+    out+='<circle cx="'+x(corner)+'" cy="'+y(corner<end?after:final)+'" r="3.4" fill="currentColor"/>';
+    $(id).innerHTML=out;
+  }
+  let current=100;
+  function update(r,write=true){
+    current=r;
+    const q=solve(r), step=q.phase;
+    num.setAttribute('aria-invalid','false'); put('notice','');
+    if(write) num.value=String(r);
+    range.value=String(Math.round(12000*Math.log(r/1.01)/span));
+    range.setAttribute('aria-valuetext','r = '+fmt(r,10));
+    examples.forEach(el=>el.setAttribute('aria-pressed',String(+el.dataset.r===r)));
+    phases.forEach((el,i)=>el.classList.toggle('active',i+1===step));
+    put('stage',['','一侧就能逼近最高分','第二侧接手后，斜率可直接降为零','第二侧接手后，斜率还要继续下降'][step]);
+    put('insight',step===1?'允许使用两侧也不会提高极限得分。下面绘出单侧最优构造。':
+       step===2?'第一侧在交接位置停止投入。第二侧靠交接前的积累覆盖后段。':
+       '两侧在交接位置前都有投入。第二侧随后继续投入，直到斜率下降到零。');
+    put('dual',fmt(q.value,10));put('solo',fmt(q.alone,10));put('gap',fmt(q.gap,7));
+    put('share','相对单侧　'+fmt(100*q.share,5)+'%');
+    put('aInfo','长度 1 以前保持不变，之后按对数下降，在 '+fmt(q.Aend)+' 停止。');
+    put('bInfo',step===1?'这一构造中，第二侧的斜率始终为零。':
+      step===2?'前段保持常数，交接位置之后斜率为零。':
+      '前段保持常数。接手时斜率降低，此后再延续 '+fmt(q.extra)+' 个长度单位。');
+    Object.entries({a0:q.a0,a1:q.c,ae:q.EA,b0:q.w,b1:q.z,be:q.EB}).forEach(([key,v])=>put(key,fmt(v,5)));
+    Object.entries({x:q.X,s:q.s,t:q.T,extra:q.s==null?null:q.extra}).forEach(([key,v])=>put(key,fmt(v,7)));
+    put('propA',fmt(100*(1-q.frac),6)+'%'); put('propB',fmt(100*q.frac,6)+'%');
+    $('pieceA').style.width=(100*(1-q.frac))+'%'; put('cost',fmt(q.K,8));
+    graph('aPlot',q.Aend,q.a0,1,q.a0,q.c);
+    graph('bPlot',q.T,q.w,q.s,q.z,step===2?q.w:0);
+  }
+  num.addEventListener('input',()=>{
+    const r=num.valueAsNumber;
+    if(Number.isFinite(r)&&r>=1.01&&r<=10000)update(r,false);
+    else{num.setAttribute('aria-invalid','true');put('notice','请输入 1.01 到 10000 之间的数值。图表保留上一结果。');}
+  });
+  num.addEventListener('blur',()=>{if(num.getAttribute('aria-invalid')==='true')update(current);});
+  num.addEventListener('keydown',e=>{if(e.key==='Enter')num.blur();});
+  range.addEventListener('input',()=>update(+((1.01*Math.exp(span*Number(range.value)/12000)).toPrecision(9))));
+  examples.forEach(btn=>btn.addEventListener('click',()=>update(+btn.dataset.r)));
+  update(current);
+})();
+</script>
+</body>
+</html>

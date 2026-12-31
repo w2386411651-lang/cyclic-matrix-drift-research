@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Optimal coverage with arbitrary interleaving},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 12.5pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 12.5pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 连续优化 \quad / \quad 交替覆盖的精确分界}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 31 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=21pt
+
+
+\pdfbookmark[1]{研究摘要}{overview}
+{\cb\color[HTML]{A34123} 连续优化 \quad / \quad 局部问题的全局比较}\par\vspace{15pt}
+{\cf 交替覆盖的精确分界}\par\smallskip
+{\cc\color{accent} 允许反复换手，第三侧何时能降低成本}\par\vspace{13pt}
+\sect{结论}
+沿一条线逐点检查，每个位置只需一套方案达标。所有方案的成本都计入总额。如果两套方案已经可以反复交替，再添第三套从什么时候起值得？\par
+\medskip
+{\cf\color{accent} 13.526228575851…}\par\smallskip
+这是本模型中目标长度的分界。目标小于或等于它时，增加任意有限套方案都不能降低双方案的最低成本。超过它时，增加第三套就可以降低成本。允许同一套方案离开后再回来，交替次数也不受限制。\par
+\sect{为什么原有分界没有被推翻}
+下文称一套方案为一侧。此前只在每侧负责一个连续区间的条件下算出该数。本稿把任意分配的成本与连续分段的成本直接比较。在收尾顺序合适时可保持原侧数。统一证明至多需要额外一侧，且它只用零斜率收尾。这足以解决允许任意有限侧数时的问题。\par
+\sect{如果目标继续增大}
+达到最低成本所需的最少侧数 $N(X)$ 有上下界，二者只差一个有界量。\par
+\[
+ N(X)=\log_2\log_2 X+O(1).
+\]
+所需侧数会继续增长。增长尺度很慢，不能把公式直接当作给定目标时的精确计数。\par
+{\cnsmall\color{graytext} 关键证明见第 12 至 15 节。第 16 至 19 节给出侧数估计。完整版附录独立证明单段链分界。}\par
+\vfill
+{\cnsmall\color{graytext} 仅在本地交付。尚待独立同行复核。}\par\page{01}{问题和结论}{打破分段限制后，数值分界不变}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+设 $J_n(X)$ 为 $n$ 侧连续覆盖的最低成本，$\widehat J_n(X)$ 为每侧最多负责一个连续区间时的最低成本。允许有闲置侧。两种问题对所有有限 $n$ 的下确界分别记为 $J_*(X),\widehat J_*(X)$。目标长度 $X\ge0$ 固定。
+
+\sect{1\quad 三条结论}
+
+\badge{定理一}\quad 对每个 $n\ge2$，
+\[
+ \widehat J_{n+1}(X)\le J_n(X)\le\widehat J_n(X),\qquad
+ J_*(X)=\widehat J_*(X).                                         \tag{R1}
+\]
+跨越一个侧数的下界意味着任意交替都可以改成单段链，至多多用一侧，总成本不增。多出的那一侧可以全部使用零斜率。
+
+\badge{定理二}\quad 有唯一分界
+\[
+ 13.52622857585125<X_3<13.52622857585129
+\]
+使得
+\[
+ \begin{aligned}
+ J_*(X)&=J_2(X) &&(0\le X\le X_3),\\
+ J_3(X)&<J_2(X) &&(X>X_3).
+ \end{aligned}                                                      \tag{R2}
+\]
+附录给出单段链的分界，正文独立处理侧与侧之间的任意交替。第二行还需要双侧的等成本归约，见第 14 节。
+
+\badge{定理三}\quad 存在有限侧数达到 $J_*(X)$。记最少所需侧数为 $N(X)$，则
+\[
+ N(X)=\log_2\log_2 X+O(1)\qquad(X\to\infty).                       \tag{R3}
+\]
+这里的 $O(1)$ 允许加减有界常数。三条结论均在下节给出的数学模型中成立，未引入设备性能假设。
+\par\endgroup
+\page{02}{连续覆盖}{允许重复接手的覆盖问题}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 每侧有一条斜率曲线}
+
+每一侧独立选择非负平方可积函数 $V$。在位置 $y>0$ 处分别计算
+\[
+ \begin{gathered}
+ H(y)=\int_0^y V^2,\qquad E=H(\infty),\qquad
+ m(y)=\frac{1+\int_0^y V}{y},\\
+ Z(y)=ym(y)^2-H(y),\qquad \delta(y)=Z(y)+y-X.
+ \end{gathered}
+\]
+若 $\delta(y)\ge0$，称本侧覆盖 $y$。要求每个正位置都被至少一侧覆盖，最小化各侧能量 $E$ 的总和。这里没有要求接手次数有限。覆盖集合是相对闭集，重叠时可以按固定优先级分配责任。
+
+固定侧数下，极小值存在。取极小化序列，在 $L^2$ 中按各侧同时抽取弱收敛子列。非负性保留，固定位置的斜率积分收敛，平方积分弱下半连续。有限侧的最大余量在极限中仍非负，且总能量不增加。
+
+\sect{2\quad 为什么保留无穷远处的检查}
+
+前稿的有限表问题按右端点 $Z>z$ 判断每一行是否合格。它在 $z>-\min_i E_i$ 上要求合格前缀至少达到 $X-z$。取 $y=X-z$，由于 $Z'=-(m-V)^2$，合格前缀足够长就意味着有一侧覆盖该点。此后从 $X+\min_i E_i$ 起，能量最小的一侧自动覆盖。
+
+零斜率一侧的余量是 $y+1/y-X$。若 $X\le2$，它足以覆盖全部位置。若 $X>2$，令 $t>1$ 满足 $X=t+1/t$。它可独自覆盖 $[t,\infty)$，但在 $[1,t)$ 无法达标。若要在 $t$ 处直接交给它，必须在侧数中为它留出位置。
+\par\endgroup
+\page{03}{单段成本}{承担一个连续区间的费用}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+下面取 $X>2$，$\log$ 为自然对数。记
+\[
+ \begin{gathered}
+ P(y)=X/2-\log y,\qquad D(v)=\sinh v-v,\quad
+ \omega(v)=2\sinh(v/2)-v,\\
+ k(a)=D(\log a),\quad u(a)=P(a)-k(a)=(X-a+1/a)/2,\\
+ w_a=u(a)-1/a,\quad g(a)=aw_a^2,\quad T(a)=a e^{u(a)-1}.
+ \end{gathered}
+\]
+当 $1\le a\le t,\ a\le b\le\infty$，一侧承担 $[a,b]$ 的精确成本为
+\[
+ C(a,b)=g(a)+\int_a^b[\log(T(a)/y)]_+^2\,dy,\quad [v]_+=\max(0,v).
+                                                                    \tag{R4}
+\]
+在 $[0,a]$ 取常数斜率 $w_a$，此后用积分中的正部作斜率，到 $b$ 后清零即可。记 $A(b)=C(1,b), B(a)=C(a,\infty)$。首段从 1 起时自动覆盖 $(0,1]$。下界证明见附录第 2 节。
+
+\sect{1\quad 统一考虑斜率降到零的情况}
+
+定义
+\[
+ F(v)=1+[v]_+^2,\qquad
+ G(v)=\begin{cases}F(v),&v\le1,\\ 2e^{v-1},&v\ge1.\end{cases}
+\]
+有限 $b$ 时令 $U=P(b)-k(a)$，则
+\[
+ C(a,b)+X\le bF(U),\qquad B(a)+X=aG(u(a)).                        \tag{R5}
+\]
+$U\ge1$ 时第一式取等。若 $U<1$，费用已达 $B(a)$。因 $F-F'\ge0$，从斜率首次降到零的位置或起点 $a$ 开始，右端 $bF(U)$ 随 $b$ 不减。又 $G-G'\ge0$，故 $bG(U)\ge B(a)+X$，在 $U\ge1$ 时取等。
+\par\endgroup
+\page{04}{空隙估计}{空隙的损失至多有多大}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+令 $M(y)=m(y)-\delta(y)/(2y)$，$v=m-V$。直接求导得
+\[
+ m'=-v/y,\quad\delta'=1-v^2,\quad
+ (M+\log y)'=\frac{(v-1)^2}{2y}+\frac{\delta}{2y^2}.               \tag{R6}
+\]
+在覆盖点 $a\ge1$，由柯西不等式有 $Z\le2m-1/a$，所以 $M(a)\ge u(a)$。若两端 $l,h$ 都达标，则
+\[
+ m(l)-m(h)\le\sqrt{(h-l+\delta(l)-\delta(h))(1/l-1/h)} .
+\]
+把平方根按第一因子在 $h-l$ 处的切线放大，转成 $M(h)-M(l)$ 的下界。两余量的系数分别为 $(1/l-1/\sqrt{lh})/2$ 和 $(1/\sqrt{lh}-1/h)/2$，均非负，故 $M(h)-M(l)\ge-(h-l)/\sqrt{lh}$。
+
+设一侧在 $[a,b]$ 内被分配的责任集合对数长度为 $\ell$，即在其上积分 $dy/y$，并且两端均被该侧覆盖。置 $d=\log(b/a)-\ell$。则
+\[
+ M(b)\ge P(b)-k(a)-\omega(d).                                     \tag{R7}
+\]
+在闭覆盖集合上积分 (R6)，对至多可数个空隙应用两点界即可。各空隙损失至多为 $\omega$ 作用于该空隙的对数长度。$D,\omega$ 凸增，均在零处消失，因而超可加，且 $D\ge\omega$。绝对连续性允许求和。
+
+在覆盖点 $b$，若 $M(b)\ge z$，则
+\[
+ E+X\ge b\,H_0(z),\qquad H_0(z)=2z+[z-1]_+^2.                    \tag{R8}
+\]
+这是因为 $H(b)+X=b[2M(b)+(m(b)-1)^2]$，且 $m(b)\ge M(b)$。若 $\delta(b)=0$，还可用 $bF(z)$ 作下界。
+\par\endgroup
+\page{05}{从左到右排程}{先把各侧按首次覆盖位置分类}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+定义
+\[
+ p=\frac{X+\sqrt{X^2+12}}6,\qquad X=3p-1/p .
+\]
+在 $[1,t]$ 中，首次覆盖点小于 $p$ 的侧称为早侧，其余有覆盖点的侧称为晚侧。因为 $g'(a)=w_a(X-3a+1/a)/2$，起点费用先增后减，峰恰在 $p$。
+
+\sect{1\quad 固定对数长度的费用变化}
+
+对固定 $\ell\ge0$，考察 $C(a,ae^\ell)$，令 $L=X/2-\ell$，$U=L-\sinh(\log a)$。当 $U\ge1$ 时，
+\[
+ \frac{d}{d\log a}C(a,ae^\ell)=ae^\ell(U-a)(U-1/a).
+\]
+当 $U<1$ 时，费用为 $B(a)$，由 (R5) 或直接求导知其不增。具体说，指数支用 $T(a)$ 不增，二次支上 $u(a)\le1$ 推出 $a\ge p$。故费用先增后减。若 $L>1$，峰值位置为
+\[
+ c=\frac{L+\sqrt{L^2+3}}3\le p .                                  \tag{R9}
+\]
+特别地，从 $a\ge p$ 开始的连续段，保持对数长度右移不会涨价。
+
+\sect{2\quad 提前结束一段的基本不等式}
+
+对 $q\ge1$ 和任意实数 $U$，
+\[
+ q^2F(U-q+1/q)\ge F(U).                                           \tag{R10}
+\]
+若 $U-q+1/q\ge0$，两端之差恰为 $(q^2-1)(U-q)^2$。否则 $[U]_+\le q-1/q$，故 $F(U)\le q^2$。
+
+若 (R7) 的右端记为 $z$，令 $q=e^{d/2},\ U=u(a)-\ell$，则 $z=U-q+1/q$。因此只要 $E+X\ge b F(z)$，该侧就足以支付 $C(a,ae^\ell)$。这个结论只控制紧贴原起点的区间。
+\par\endgroup
+\page{06}{选择截止位置}{专门处理能够提前收尾的晚侧}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+附录第 3 节定义 $X_0=5.232275\ldots$。当 $2<X\le X_0$ 时，取一侧负责 1，令 $a$ 为其余侧自 1 起最早的覆盖点。负责 1 的侧须覆盖 $[1,a]$。若无其他侧或 $a\ge R=e^{X/2-1}$，成本至少 $2R-X$。否则总成本至少 $A(a)+g(a)$，附录第 3 节已证该式不小于 $2R-X$。故单侧最优，允许反复交替也一样。下文取 $X>X_0$，因而 $P(t)>1$。
+
+\sect{1\quad 选取要重新分配的范围}
+
+若一侧在 $y$ 后清零也能覆盖 $[y,\infty)$，称其可收尾。将延拓后的余量对后续位置求最小值得到等价条件
+\[
+ \delta(y)\ge y[m(y)-1]_+^2 .                                     \tag{R11}
+\]
+若没有晚侧在 $[1,t]$ 可收尾，设 $S=t$，并预留一张额外零斜率表从 $t$ 收尾。否则，取晚侧首次可收尾的时刻 $\tau$，任选当时可收尾的一侧 $j$，把它在 $\tau$ 后的斜率清零。令
+\[
+ S=\sup\{y\in[1,\tau]:\delta_j(y)<0\}.
+\]
+$j$ 是晚侧，故 $S>1$，$\delta_j(S)=0$，且它覆盖 $[S,\infty)$。
+
+\sect{2\quad 按实际责任长度分块}
+
+在 $[1,S]$ 可测地分配责任。记各侧对数长度 $\ell_i$。保留 $j$，其余只保留正长度侧。记 $a_i$ 为原首次覆盖点，$b_i$ 为责任集合的本质上确界，规定 $b_j=S$。闭性保证端点达标。
+
+对非 $j$ 的晚侧，在 $b_i$ 前的责任点不能收尾，故 $H(y)+X\ge2y$。从左取极限兼顾并列收尾。因此若 $z$ 为 (R7) 的下界，有 $E_i+X\ge b_i F(z)$。由第 05 节，即可从 $a_i$ 起连续负责 $\ell_i$，还可右移。
+\par\endgroup
+\page{07}{早侧合并}{小目标下把早侧合成一个前缀}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+先设 $X_0<X\le7$。所有早侧的责任长度之和记为 $d_0$。本节和下节将证
+\[
+ \sum_{\rm early} E_i\ge A(e^{d_0}).                              \tag{R12}
+\]
+若至少有两张早侧表，令 $y$ 为其本质末点中最大者，取达到它的侧，首点记为 $a$。因为所有早侧的责任都在 $[1,y]$ 内，故 $e^{d_0}\le y$。另一早侧首次覆盖的位置小于 $p$，能量至少 $g(1)$。
+
+\sect{1\quad 只看两个端点}
+
+由第 04 节的两点界，
+\[
+ M(y)\ge u(a)-\sqrt{y/a}+\sqrt{a/y}.
+\]
+右端关于 $\log a$ 为凹函数。写 $v=\min(y,p)$，只需比较 $a=1,v$ 的值，令
+\[
+ Z_*=\min\left(\frac X2-\sqrt y+\frac1{\sqrt y},
+                     u(v)-\sqrt{y/v}+\sqrt{v/y}\right).
+\]
+第 11 节给出如下紧区域不等式的整数证明。对 $5.2\le X\le7,\ 1\le y\le t$，有
+\[
+ (X/2-1)^2>y\{1+P(y)^2-H_0(Z_*)\}.                               \tag{R13}
+\]
+结合 (R8)，这两侧已付 $A(y)$，因为 $P(y)\ge P(t)>1$，$A(y)+X=y(1+P(y)^2)$。所以 (R12) 成立。
+
+\sect{2\quad 合并后如何继续}
+
+把早侧合成一侧，从 1 覆盖到 $e^{d_0}$。晚侧按首次覆盖点从小到大排在后面，对数长度各自不变。任何晚侧及排在它之后的侧，原先都只在其首次覆盖点以后承担任务，所以新起点不早于其首次覆盖点。这一后缀长度比较也适用于 $j$。
+\par\endgroup
+\page{08}{一侧独自开头}{只有一侧从前段开始时}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+若只有一个正责任长度的早侧，它必覆盖 1，因为有限个闭覆盖集覆盖邻近 1 的全部点。此时 $a=1$，记 $b$ 为其本质末点。令
+\[
+ q=\sqrt{b/e^{d_0}},\qquad U=X/2-d_0,\qquad z=U-q+1/q .
+\]
+有 $M(b)\ge z$。若 $z\ge1$，由 (R8)、(R10) 即得 (R12)。当 $t\ge6$ 时，
+\[
+ z\ge P(t)-\omega(\log t)=\tfrac12(t+1/t)-\sqrt t+1/\sqrt t>1 ,
+\]
+因为右端在 6 处大于 1 且此后递增。
+
+\sect{1\quad 状态低于 1 时保留恒等式的余量}
+
+余下设 $t<6$ 且 $z<1$。令 $h=1-1/q$，有 $0\le h\le0.6$。由幂级数
+\[
+ \omega(2\log q)=\sum_{r\ge3}(1-2/r)h^r\le0.75h^2 .
+\]
+最后一步因为该级数除以 $h^2$ 后不减，只需代入 $h=0.6$ 并用 $\log(2.5)>0.916$。又 $P(b)\ge1$，故 $1-z\le\omega(2\log q)$。由 $\sqrt{1-q^{-2}}\ge1.5h$ 得
+\[
+ \sqrt{1-q^{-2}}(U-q)
+ =\sqrt{1-q^{-2}}(z-1/q)
+ \ge1.5h(h-0.75h^2)\ge1-z .
+\]
+所以 $(q^2-1)(U-q)^2\ge q^2(1-z)^2$。代回 (R10) 的平方恒等式，
+\[
+ q^2 H_0(z)=q^2[1+z^2-(1-z)^2]\ge1+U^2 .
+\]
+由 (R8) 和 $U\ge P(t)>1$ 即得 (R12)。这一步不要求该早侧在末点之前始终不能收尾。
+\par\endgroup
+\page{09}{大目标下重排}{较大目标下，按费用峰值分组}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+设 $X\ge7$，则 $P(t)>1.57$，因为它在 $t\ge5$ 递增，且 $(7+\sqrt{45})/2<e^{1.93}$。对任一早侧，暂省侧标号，记其数据为 $a,b,\ell$。令 $L=X/2-\ell\ge P(t)$，用 (R9) 定义 $c$。由两点界和端点凹性，
+\[
+ M(b)\ge\min\{X/2-\sqrt{X-2},\ p-2/\sqrt3\}>1 .
+\]
+确实，可将第二个点从 $b$ 放宽至 $t$，再比较 $a=1,p$，并用 $t/p<3$。故 $E+X\ge bF(z)$，其中 $z$ 是 (R7) 的下界。
+
+\sect{1\quad 两组分别如何排列}
+
+\par{\color{accent}$\bullet$}\enspace 当 $a\le c$，把这一侧放在左组。左组按 $b$ 递增，从 1 起依次排列。每侧新末点不大于原 $b$，因为先前所有责任范围都在 $[1,b]$ 内。
+\par{\color{accent}$\bullet$}\enspace 当 $a>c$，与晚侧一起放在右组。右组按 $a$ 递增排列，最后一段止于 $S$。由后缀长度比较，新起点不小于 $a$，所以第 05 节的费用界足够。
+
+两组长度之和为 $\log S$，新段恰好相接。若左组某侧新起点不大于 $a$，由峰值之前的单调性即可。若新起点在 $[a,r]$，其中 $r=b e^{-\ell}$，需比较这段的最高费用。
+
+\sect{2\quad 峰值落在可选区间之外}
+
+若 $c\ge r$，最大费用在 $r$。由 $D(\log r)\ge D(\log a)+\omega(\log(r/a))$，有 $M(b)\ge P(b)-k(r)$。所以 $E+X\ge bF(P(b)-k(r))\ge C(r,b)+X$。
+
+若 $a\le c\le r$，则要支付峰值 $ce^\ell(1+c^2)-X$。下一节只需比较一个变量。
+\par\endgroup
+\page{10}{最高点比较}{峰值能否超过原有成本}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+由于 (R7) 给出
+\[
+ M(b)\ge z=L-\sinh(\log a)-2\sinh\bigl(\log(r/a)/2\bigr),
+\]
+且右端关于 $\log a$ 凹，只需检验 $a=c$ 和 $a=1$。当 $a=c$ 时用 (R10)，结论立即成立。这里 $E+X\ge b F(M(b))$ 来自实际末端 $M(b)>1$，再用 $F$ 的单调性代入任一下界。
+
+\sect{1\quad 最坏情形只在两端}
+
+当 $a=1$，置 $q=\sqrt r,\ h=L-q+1/q$。只需证明
+\[
+ q^2(1+h^2)\ge c(1+c^2),\qquad c\le q^2\le R_L ,                 \tag{R14}
+\]
+其中取
+\[
+ R_L=\begin{cases}
+ \exp(L-1.57),&1.57\le L\le3.5,\\
+ L+\sqrt{L^2-1},&L>3.5 .
+ \end{cases}
+\]
+第一支用 $r\le t e^{-\ell}=e^{L-P(t)}$。第二支利用目标 $2u$ 对应的 $t=u+\sqrt{u^2-1}$ 满足 $d\log t/du=1/\sqrt{u^2-1}<1$，从 $u=L$ 积分到 $X/2$ 即得。
+
+在区间非空时 $h\ge1$，见下段和第 11 节。左边对 $q$ 的导数是 $2q(h-q)(h-1/q)$，只可能从正变负。因此最小值在端点。$q^2=c$ 时由 $D\ge\omega$ 得 $h\ge c$。
+
+\sect{2\quad 检验较大的端点}
+
+若 $L\ge8$，有 $1.9L\le R_L\le2L,\ c\le0.7L,\ h\ge L-\sqrt{2L}\ge L/2$。于是左端至少 $0.475L^3$，右端小于 $0.36L^3$。其余范围由下一节的区间证明覆盖。
+\par\endgroup
+\page{11}{区间证明}{两个紧区域上的整数证明}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+以下是计算机辅助证明。完整的整数程序为 bounds.py。每个区间都有包含方向，某个下界若未能严格为正，就二分最长边继续验证。无法判定时程序会报错。全部比较均用整数刻度 $10^{18}$。
+
+\sect{1\quad 检验小目标不等式 (R13)}
+
+从 $[5.2,7]\times[1,7]$ 开始。若位置下端 $y_-$ 满足 $y_-+1/y_->X_+$，整个小矩形可删去。对其余矩形，$p$ 和 $v=\min(y,p)$ 的取值区间由端点单调性得到。计算 $Z_*$ 的下界时，$u(v)$ 取 $X_-,v_+$，而 $y/v$ 取 $y_+/v_-$。$P(y)$ 用 $X_+/2-\log(y_-)$ 向上估计。$H_0$ 不减，因而可计算 (R13) 左端减右端的下界。
+
+\sect{2\quad 检验峰值不等式 (R14)}
+
+分成 $[1.57,3.5]$ 和 $[3.5,8]$。在每个小区间上包围 $R_L,c$，若 $R_L$ 的上界低于 $c$ 的下界，可删去。否则先验证 $L_- -\sqrt{R_+}+1/\sqrt{R_+}\ge1$，再用此值和 $R_-$ 下估左端，取 $c_+$ 上估右端。
+\[
+ \begin{array}{c|rrr}
+ &\qcc{通过}&\qcc{域外}&\qcc{最深二分层数}\\ \hline
+ (R13)&566&53&17\\
+ (R14)\ \exp&125&7&9\\
+ (R14)\ \sqrt{\phantom{x}}&37&0&9
+ \end{array}
+\]
+
+平方根用整数开方。对数只用下界，在 $q=(y-1)/(y+1)$ 的奇次幂展开中保留 48 项。指数用泰勒多项式至 30 次，余项上界为第 30 项的 $2/29$，因为自下一项起相邻项比小于 $2/31$。所有通过的区间都留有严格正余量。
+\par\endgroup
+\page{12}{最后一侧}{先收尾的一侧未必排在最后}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+若第 06 节没有选出 $j$，以上排列已付清 $[1,t]$ 的成本。加一张零斜率表从 $t$ 起收尾即可。以下假定有 $j$。它一定排在右组，后面的侧全为晚侧。
+
+\sect{1\quad 把此前空隙折算到新起点}
+
+记 $\alpha=\log a_j$，$x$ 为 $j$ 分到的新块起点的对数，故 $x\ge\alpha$。设 $\rho=\log S-x-\ell_j$，则 $j$ 原来的空隙总长至多为 $d=x-\alpha+\rho$。因为 $p>\sqrt3$，有 $t<X=3p-1/p<p^3$，故
+\[
+ d\le\log(t/p)<2\log p\le2\alpha.
+\]
+由 $D'(\alpha)\ge\omega'(d)$ 及导数单调性可得
+\[
+ D(x)-D(\alpha)\ge\omega(d)-\omega(\rho).
+\]
+所以 (R7) 及 $\delta_j(S)=0$ 给出
+\[
+ m_j(S)\ge P_0=P(S)-D(x)-\omega(\rho),\quad
+ E_j+X\ge S G(P_0).                                               \tag{R15}
+\]
+后一式在 $P_0\le1$ 时直接成立。若 $P_0>1$，由持续覆盖和 (R6) 在 $S e^{P_0-1}$ 处有 $M\ge1$，再用 (R8)。
+
+\sect{2\quad 该侧单独能付多少}
+
+置 $q=e^{\rho/2}$，$Y=S/q^2$，$U=P(Y)-D(x)$。此时 $P_0=U-q+1/q$，故
+\[
+ S F(P_0)\ge Y F(U)\ge C(e^x,Y)+X .                              \tag{R16}
+\]
+若 $j$ 排在最后，$\rho=0$，则 (R15) 和 (R5) 给出 $E_j\ge B(e^x)$。否则 (R16) 至少能付清 $j$ 自己的连续块。下一节处理剩余成本。
+\par\endgroup
+\page{13}{延长与交换}{让中间各段整体右移}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+设最后一块为 $k\ne j$，起点对数为 $s$，令 $W=P(S)-D(s)$。原预算已足以支付 $C(e^s,S)$。若 $W\le1$，这也是全部尾段成本。若 $P_0\ge W>1$，由 $G-F$ 在正轴不减，
+\[
+ E_j+E_k+2X\ge S[G(P_0)+F(W)]\ge S[F(P_0)+G(W)].
+\]
+由 (R16)、(R5)，这已足够。
+
+\sect{1\quad 还差一截时怎样调换}
+
+以下设 $P_0<W,\ W>1$。取 $D(d)=D(x)+\omega(\rho)$，则 $s<d\le x+\rho\le\log S$。令 $\Delta=d-s$。将 $j$ 的原定块延长 $\Delta$ 个对数单位，所有中间块右移 $\Delta$，尾段从 $e^d$ 起。中间各侧都是晚侧，故成本不增。
+
+定义 $J_x(v)=\omega^{-1}(D(x+v)-D(x))$。因 $\omega(2(x+v))=2D(x+v)$，得 $J_x(v)<2(x+v)$，进而
+\[
+ J_x'(v)=\frac{\cosh(x+v)-1}{\cosh(J_x(v)/2)-1}>1\quad(v>0).
+\]
+$J_x(d-x)=\rho$，故 $J_x(s-x)\le\rho-\Delta$，包括 $s=x$ 的情形。所以
+\[
+ W\ge P(S)-D(x)-\omega(\rho-\Delta).                              \tag{R17}
+\]
+由 (R16) 的同一推导，$SF(W)$ 足以支付延长后的块再加 $X$。而 $P_0=P(S)-D(d)$，所以 $SG(P_0)$ 足以支付完整尾段再加 $X$。交换两侧的角色，新链成本不升。
+
+这就覆盖了所有情形。零长度块可以直接删去。首个非空块从 1 起步，可兼顾 $(0,1)$。由此得到 (R1)。整个比较允许原责任集合有无限多次交替。
+\par\endgroup
+\page{14}{双侧特例}{为什么两侧本身不需要再添一侧}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+为得出严格的第三侧分界，还需 $J_2=\widehat J_2$。本节在两侧中取最早可以收尾的时刻 $\tau$，不区分早晚，也不要求它小于 $t$。该时刻存在，因为足够远处清零必然可行。任选一侧 B 收尾，清零其后斜率。若 B 从 1 起全程覆盖，直接用 (R4)。否则如第 06 节定义最后失守位置 $S$。此时 $\delta_B(S)=0$，另一侧 A 从左逼近 $S$ 时仍有覆盖点，且尚不能收尾。
+
+\sect{1\quad 两侧可以交换角色}
+
+取 I 覆盖 1，另一侧为 II。在 $[1,S]$ 分配对数长度 $a,b$，和为 $\log S$。两侧均覆盖 $S$，由 (R7) 得
+\[
+ M_{\rm I}(S)\ge P_1=P(S)-\omega(b),\quad
+ M_{\rm II}(S)\ge Q_1=P(S)-D(a).
+\]
+对 II 用了 $D$ 的超可加性。A 的状态下界 $v$ 给出 $E_A+X\ge S F(v)$，B 则给出 $S G(v)$。因此总成本加 $2X$ 至少为 $S[F(P_1)+G(Q_1)]$，若 I 是 B 且 $P_1<Q_1$ 则需先调整 $a,b$。
+
+此时取 $D(d)=\omega(b)$，令 $e=a+b-d$。由第 13 节 $J_0'>1$ 得 $e\ge J_0(a)$。于是 $P_1=P(S)-D(d)$，$Q_1\ge P(S)-\omega(e)$。将 $(a,b)$ 换成 $(d,e)$，所需下界仍成立。
+
+由 (R10)，第一项可支付到 $y=e^a$。用 $Q_1=u(y)-b$ 和 $G-G'\ge0$，第二项至少为 $yG(u(y))$。若 $y<t$，这正是 $B(y)+X$。若 $y\ge t$，在 $t$ 截止，第二侧取零，因 $yG(u(y))\ge X$（$u\ge0$ 时差为 $yw_y^2$，否则 $y>X$）。故双侧最低成本等于单段链最低成本。
+\par\endgroup
+\page{15}{第三侧的分界}{第三侧从哪里开始节省}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+附录只研究每侧接手一次的链。它证明，当 $X\le X_3$ 时，任意有限单段链都无法严格改进双侧方案。用 (R1) 和第 14 节即得
+\[
+ J_*=\widehat J_*=\widehat J_2=J_2.
+\]
+当 $X>X_3$ 时，附录的三侧构造给出 $J_3\le\widehat J_3<\widehat J_2=J_2$。这就证明了 (R2)，包括等号处的归属。
+
+\sect{1\quad 分界的可复算定义}
+
+记最优双侧交接点为 $s_X$。在分界附近用 $s=s_X$ 参数化。取 $z>0$ 满足
+\[
+ (k(s)+z)^2=\frac{(s-1)^2}s e^z,\quad X=s+2-1/s+2z,\quad T=s e^z .
+\]
+$T+1/T-X$ 的零点 $s_3$ 唯一，且
+\[
+ 11.25917206504150<s_3<11.25917206504152.                         \tag{R18}
+\]
+由此得到第 01 节的 $X_3$ 区间。存在性、唯一性及有理数包围见附录第 4、5 节。
+
+\sect{2\quad 超过分界后，省下哪一段}
+
+此时 $T=T(s_X)>t$。第二侧在 $t$ 截止，把尾段交给零斜率第三侧。对 $t\le y\le T$ 用 $(T-y)/T\le\log(T/y)\le(T-y)/t$，得
+\[
+ \frac{(T-t)^3}{3T^2}\le
+ \int_t^T\log^2(T/y)\,dy\le\frac{(T-t)^3}{3t^2}.                  \tag{R19}
+\]
+附录证得分界处 $d(T+1/T-X)/ds>0.26$ 且 $X'(s)>0$。所以从右侧接近分界时，这个构造的节省量按距离的三次方缩小。左界也适用于最优节省量 $J_2-J_3$，右界仅针对上述构造。
+
+把积分写成 $2T-t[1+(1+\log(T/t))^2]$，再除以双侧最低成本。当 $X=14$ 和 $20$ 时，这个构造分别节省约 $0.001083\%$ 和 $0.453353\%$。两个数值的有理数包围见随附的 examples.py。
+\par\endgroup
+\page{16}{有限条链即可}{允许任意有限侧数，最低成本能达到吗}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+若 $X\le2$，一侧取零即可。以下取 $X>2$。只保留区间 $[1,t]$ 的任务，考虑
+\[
+ \begin{gathered}
+ 1=a_1<a_2<\cdots<a_r<t,\qquad a_{r+1}=t,\\
+ L_r=\sum_{i=1}^r C(a_i,a_{i+1}).
+ \end{gathered}                                                   \tag{R20}
+\]
+截短完整链不会增加能量。反过来，任意这样的链加一侧零斜率即可覆盖全部位置。由 (R1)，所有 (R20) 的下确界正是 $J_*(X)$。
+
+\sect{1\quad 起点不能无限靠近尾端}
+
+若某个 $i<r$ 满足 $T(a_i)\le a_{i+1}$，让它继续到 $t$ 不需要额外成本，后面各侧可以删去。因此可假定所有 $i<r$ 都有 $u(a_i)>1$，即
+\[
+ a_i<a_*=\frac{X-2+\sqrt{(X-2)^2+4}}2<t.
+\]
+最后一个不等号来自 $u(t)=1/t$。于是 $m_0=\min_{[1,a_*]}g>0$。只考虑不比单段 $A(t)$ 更贵的链，有
+\[
+ r\le 1+A(t)/m_0 .
+\]
+每个 $r$ 的分点允许重合后构成紧集，费用连续。重合时可以删去零长度段。有限个紧集上的最小值给出一条达到 $J_*$ 的链。
+
+\sect{2\quad 两种最少侧数相差至多一}
+
+记全程允许交替的最少侧数为 $N$，单段链的为 $\widehat N$。二者都要求达到 $J_*$。限制只会提高所需侧数，而 (R1) 给出反向比较，故
+\[
+ N\le\widehat N\le N+1.                                            \tag{R21}
+\]
+当 $N=1$ 时，两种覆盖要求本来就相同。下一节用达到最小值且段数最少的截短链估计 $N$。
+\par\endgroup
+\page{17}{侧数的上界}{收尾阶段的剩余长度连续平方}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+设 $t\ge4$，按第 16 节取最短的最优截短链，记 $d_i=(t-a_i)/t$。对 $i\ge2$，若删去第 $i$ 段，让前段延长到 $b=a_{i+1}$，费用不能下降。由 (R4)，
+\[
+ \begin{aligned}
+ g(a_i)&\le\int_{a_i}^b\bigl([\log(T(a_{i-1})/y)]_+^2
+                     -[\log(T(a_i)/y)]_+^2\bigr)\,dy\\
+       &\le (b-a_i)(X-2) k(a_i).
+ \end{aligned}
+\]
+两项的对数相差至多 $k(a_i)$，正部均不超过 $X/2-1$。用
+\[
+ g(a)=\tfrac14a(t-a)^2(1-1/(at))^2,\qquad
+ k(a)\le\tfrac12(a-1)(1-1/a)^2
+\]
+及 $X-2<t$ 得 $b-a_i\ge(t-a_i)^2/(2t)$。所以 $d_{i+1}\le d_i(1-d_i/2)$。取倒数后每步至少增加 $1/2$，若有第八段，就有 $d_8\le1/4$。
+
+\sect{1\quad 一次删去所有后续段}
+
+从第 $i$ 段起全部删去，让前段补到 $t$。补段斜率至多 $[u(a_{i-1})-1]_+\le(t-a_{i-1})/2$，故
+\[
+ g(a_i)\le(t-a_i)(t-a_{i-1})^2/4,\quad
+ d_i\le\frac{t\,d_{i-1}^2}{a_i(1-1/(a_i t))^2}.
+\]
+当 $i\ge9$ 时，$a_i\ge3t/4$，系数小于 2。归纳得 $2d_{8+j}\le 2^{-2^j}$。取 $j=\lceil\log_2\log_2 t\rceil$，若有第 $8+j$ 段，则剩余长度至多 $1/2$，此时 $u(a_{8+j})\le1$，只能是最后一段。加上零斜率收尾即得
+\[
+ N\le9+\lceil\log_2\log_2 t\rceil .                                \tag{R22}
+\]
+\par\endgroup
+\page{18}{侧数的下界}{为什么侧数仍会趋向无穷}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+先看单位区间的纯代数问题。令
+\[
+ K_m=\min_{0=x_0\le\cdots\le x_m=1}
+       \sum_{i=1}^m x_i(1-x_{i-1})^2,\qquad r_i=1-x_i .
+\]
+有 $K_1=1$。在最优链末段插入 $1-r_{m-1}^2/2$，就节省 $r_{m-1}^4/4$。从 $m=1$ 归纳得到每次严格改善，因为若新最优链有重合点，删去重合点就与严格改善矛盾。故各内点满足驻点方程
+\[
+ 2r_i(1-r_{i+1})=r_{i-1}^2.
+\]
+于是 $r_i\ge2^{1-2^i}$，得到显式差距
+\[
+ K_m-K_{m+1}\ge 2^{2-2^{m+1}}.                                    \tag{R23}
+\]
+
+\sect{1\quad 放回原来的尺度}
+
+取 $X\ge128,\ m=\widehat N,\ Y=X-2\log X-2$。将最优完整链截至 $[1,Y]$。每段 $[a,b]$ 的标准构造在 $[0,b]$ 上斜率至少为 $(Y-a)/2$，因为 $w_a$ 和 $\log(T(a)/b)$ 都满足此界。所以费用至少是 $b(Y-a)^2/4$。将各端点 $a$ 换为 $(a-1)/(Y-1)$，并利用段数至多为 $m$，得
+\[
+ K_m(Y-1)^3\le 4J_*\le K_{m+1} X^3 .                              \tag{R24}
+\]
+为证右界，取 $K_{m+1}$ 的最优端点，记 $b_i=Xx_i$。第 $i$ 侧取常数斜率 $(X-b_{i-1})/2$ 到 $b_i$，之后清零。在它负责的 $(b_{i-1},b_i]$ 上，余量为 $1/y+y-b_{i-1}>0$。各侧成本相加恰为右界的四分之一。再用一侧零斜率从 $X$ 起收尾即可。
+\par\endgroup
+\page{19}{含义与未解问题}{两个增长界和结论的边界}
+\begingroup\parskip=7.2pt\baselineskip=22.0pt\abovedisplayskip=9pt\belowdisplayskip=9pt
+
+\sect{1\quad 侧数的增长率}
+
+由 (R24) 和 $K_m\le1$，
+\[
+ K_m-K_{m+1}\le 1-\left(1-\frac{2\log X+3}X\right)^3
+ \le\frac{6\log X+9}X .
+\]
+由 (R21)、(R23)，左端至少是 $2^{2-2^{N+2}}$。与 (R22) 合并，对所有 $X\ge128$ 有
+\[
+ \log_2\!\left(2+\log_2\frac{X}{6\log X+9}\right)-2
+ \ \le\ N(X)\ \le\ 9+\lceil\log_2\log_2 t\rceil .                 \tag{R25}
+\]
+其中 $\log$ 仍为自然对数。上下界与 $\log_2\log_2 X$ 的差均有界，(R3) 得证。
+
+\sect{2\quad 两个不同的尺度}
+
+固定目标看第三侧，分界可以精确定位。取 $X=13$ 时，就算允许任意有限侧数一起交替，最低成本仍等于双侧成本。取 $X=14$ 时，第三侧已经能降低它。分界附近，从右侧刚越过临界点的构造收益很小。用有限网格或设定数值容差检查是否有改善，容易把分界判高。
+
+目标持续增大时，最少侧数没有固定上限。证明同时解释了增长缓慢的原因。前段可以逐个比较，后段若值得保留，剩余比例就要按平方速度缩小。式 (R25) 控制增长尺度，不能给出每个目标下的精确侧数。
+
+\sect{3\quad 下一道问题}
+
+对固定 $n\ge3$，能否总在不添加零斜率侧的情况下完成重排？若答案为否，应给出明确的目标和严格成本差。现有证明只在允许多用一侧时作出统一保证。
+
+这里的费用是平方积分，目标是模型参数。没有实验数据表明该数值分界对应任何设备的性能或真实耗能。本稿提供可逐步检查的数学论证，尚无独立同行复核或首创性认定。
+\par\endgroup
+\end{document}

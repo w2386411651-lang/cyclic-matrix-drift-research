@@ -1,0 +1,302 @@
+{
+  "counts": {
+    "all_lengths": 5852,
+    "cases": 1078,
+    "cycle_lengths": 7,
+    "dimensions": 11,
+    "groups": 14,
+    "intervals": 53592,
+    "short_intervals": 33264,
+    "steps": 6930,
+    "tail_checks": 375144,
+    "trace_bounds": 1078,
+    "with_unitary": 26796,
+    "wrap_intervals": 20944
+  },
+  "groups": {
+    "complex_full": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.023177407516895343,
+      "max_gap": -0.006852963730882955,
+      "max_h": 0.016000000000000004,
+      "max_total_p": 0.0004497710079608617,
+      "max_unitary_distance": 0.11998904788950815
+    },
+    "complex_lines": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.02301339834616556,
+      "max_gap": -0.005687516742251653,
+      "max_h": 0.017000000000000005,
+      "max_total_p": 0.0004692734897882948,
+      "max_unitary_distance": 0.10999174219340152
+    },
+    "complex_phase": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.015988422973695293,
+      "max_gap": 0.0001498236562227362,
+      "max_h": 0.016000000000000004,
+      "max_total_p": 0.00026560195427991395,
+      "max_unitary_distance": 2.304209225041291e-09
+    },
+    "complex_tiny": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.00013199926400986328,
+      "max_gap": -3.199466072345558e-05,
+      "max_h": 0.00010000000000000005,
+      "max_total_p": 9.57456499144441e-09,
+      "max_unitary_distance": 0.007999997270898934
+    },
+    "different_axes": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.024972285819476525,
+      "max_gap": 0.00041208765161826477,
+      "max_h": 0.025000000000000005,
+      "max_total_p": 0.0006945266272189349,
+      "max_unitary_distance": 0.0
+    },
+    "isotropic": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.01798650674747293,
+      "max_gap": 0.00019605785127474462,
+      "max_h": 0.018000000000000002,
+      "max_total_p": 0.00034365599999999996,
+      "max_unitary_distance": 0.0
+    },
+    "mixed": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.023781926755646055,
+      "max_gap": -0.0023382388326158576,
+      "max_h": 0.021000000000000008,
+      "max_total_p": 0.0006628721436931334,
+      "max_unitary_distance": 0.07499795687055565
+    },
+    "one_step": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.025011113790698758,
+      "max_gap": -0.005589798043629912,
+      "max_h": 0.019000000000000003,
+      "max_total_p": 0.00059949322392332,
+      "max_unitary_distance": 0.10999291707099304
+    },
+    "phase_only": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.0,
+      "max_gap": 0.0,
+      "max_h": 0.0,
+      "max_total_p": 0.0,
+      "max_unitary_distance": 1.3392077074129417e-16
+    },
+    "real_full": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.020776138055834892,
+      "max_gap": -0.012654156198150579,
+      "max_h": 0.008000000000000002,
+      "max_total_p": 0.00012354677450215055,
+      "max_unitary_distance": 0.15991468031895986
+    },
+    "real_lines": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.02476110853529967,
+      "max_gap": -0.009446898772959678,
+      "max_h": 0.015000000000000003,
+      "max_total_p": 0.000402662585676504,
+      "max_unitary_distance": 0.1399428403358416
+    },
+    "real_sign": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.01743628116842899,
+      "max_gap": -0.0022222369785485085,
+      "max_h": 0.015000000000000005,
+      "max_total_p": 0.00032558770450121476,
+      "max_unitary_distance": 0.06999285438550466
+    },
+    "same_line": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.02273751622672293,
+      "max_gap": 9.73312630057066e-05,
+      "max_h": 0.023000000000000007,
+      "max_total_p": 9.733600000000013e-05,
+      "max_unitary_distance": 0.0
+    },
+    "unitary_only": {
+      "counts": {
+        "all_lengths": 418,
+        "cases": 77,
+        "intervals": 3828,
+        "short_intervals": 2376,
+        "steps": 495,
+        "tail_checks": 26796,
+        "trace_bounds": 77,
+        "with_unitary": 1914,
+        "wrap_intervals": 1496
+      },
+      "max_delta": 0.009791999280633235,
+      "max_gap": -0.009791999280629682,
+      "max_h": 0.0,
+      "max_total_p": 0.0,
+      "max_unitary_distance": 0.1399428403358416
+    }
+  },
+  "lengths": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    11,
+    13
+  ],
+  "max_absolute_or_excess": {
+    "PSD": 6.587371523805223e-18,
+    "all_squared_tails": 1.0658141036401503e-14,
+    "c_nonnegative": 1.0842021724855044e-19,
+    "delta_range": 0.0,
+    "diagonal_formula": 1.7763568394002505e-15,
+    "diagonal_steps": 0.0,
+    "last_singular": 2.220446049250313e-15,
+    "p_order": 0.0,
+    "p_total": 0.0,
+    "real_positive_trace": 2.8845478948506705e-15,
+    "steps": 2.886579864025407e-15,
+    "trace_H": 6.938893903907228e-18,
+    "trace_gap": 0.0,
+    "trace_post_square": 0.0,
+    "trace_pre_square": 8.60869096125229e-33,
+    "unitary": 4.678134658042481e-15,
+    "whole_frobenius": 1.0658141036401503e-14
+  },
+  "scope": "All proper intervals and all ranks on finite real and complex examples. No clipping. Not a proof of a uniform bound.",
+  "seed": 252612,
+  "status": "pass",
+  "tolerance": 1e-08
+}

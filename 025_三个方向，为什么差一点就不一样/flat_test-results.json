@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "counts": {
+    "cases": 114,
+    "intervals": 566010,
+    "prefixes": 8674830,
+    "merged": 38,
+    "two": 4,
+    "odd": 36,
+    "even": 36
+  }
+}

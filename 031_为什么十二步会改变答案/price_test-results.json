@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "allocation_cones": 68172,
+    "cases": 120,
+    "columns_paid": 18619,
+    "common_tails": 47729,
+    "cycles": 1196,
+    "equal_neighbors": 14776,
+    "graphs": 30,
+    "groups": 9388,
+    "l_before_j": 2425,
+    "multiple_q_graphs": 30,
+    "positive_columns": 1710,
+    "positive_gaps": 7989,
+    "rejected_cut_weight": 1710,
+    "rejected_raised_u": 120,
+    "s_before_j": 891,
+    "shared_groups": 3824,
+    "sparse_rows": 1180,
+    "wide_rows": 742,
+    "zero_columns": 180
+  },
+  "max_absolute_or_excess": {
+    "allocation_cones": 6.747790262385287e-15,
+    "common_tails": 2.7821674362025803e-15,
+    "geometric_bin": 0.0,
+    "geometric_split": 9.95210564780394e-15,
+    "group_charge": 0.0,
+    "group_fraction": 0.0,
+    "price_to_suffix": 4.3624279834625264e-15,
+    "sum_over_bin_gaps": 0.0,
+    "tail_prices": 2.0582271809497986e-16,
+    "total_price": 0.0
+  },
+  "seed": 301230,
+  "status": "pass",
+  "tolerance": 1e-08
+}

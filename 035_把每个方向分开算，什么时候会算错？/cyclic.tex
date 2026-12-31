@@ -1,0 +1,353 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=18mm,right=18mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\definecolor{ink}{HTML}{163148}
+\definecolor{accent}{HTML}{006961}
+\definecolor{graytext}{HTML}{435E70}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Trace extrema for cyclic matrix products},pdfsubject={Local research draft}}
+\font\cn="[localcn.ttc]" at 10.7pt
+\font\cnsmall="[localcn.ttc]" at 8.8pt
+\font\cb="[localbd.ttc]" at 10.7pt
+\font\cc="[localbd.ttc]" at 13pt
+\font\ct="[localbd.ttc]" at 18pt
+\font\cf="[localbd.ttc]" at 23pt
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 0.45pt minus 0.08pt
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\currentchapter}{研究摘要}
+\fancyhead[L]{\cnsmall\color{accent} 矩阵分析 \quad / \quad 循环乘积的迹}
+\fancyhead[R]{\cnsmall\color{graytext}\currentchapter}
+\fancyfoot[L]{\cnsmall\color{graytext} 2026 年 12 月 30 日 \qquad 本地研究稿 \enspace / \enspace 未经独立同行复核}
+\fancyfoot[R]{\cb\color{accent}\thepage}
+\setlength{\parskip}{4pt plus 1.2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\newcommand{\sect}[1]{\par\addvspace{4pt}\penalty-200{\color{accent}\cc #1\par}\nobreak\vspace{2pt}\nobreak}
+\newcommand{\page}[3]{\clearpage\renewcommand{\currentchapter}{#1\quad #2}\pdfbookmark[1]{#1 #2}{ch#1}{\cb\color{accent} #1\quad #2\par}\medskip{\ct #3}\par\bigskip}
+\newcommand{\badge}[1]{{\cb\color{accent}#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathrm A}
+\newcommand{\B}{\mathrm B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\qcc}[1]{\text{\cn #1}}
+\allowdisplaybreaks[2]
+\clubpenalty=7000
+\widowpenalty=7000
+\hypersetup{unicode=true}\begin{document}
+\color{ink}\cn\baselineskip=16.7pt
+
+
+\pdfbookmark[1]{摘要}{overview}
+{\cb\color{accent} 矩阵分析 \quad / \quad 理论研究稿}\par\vspace{12pt}
+{\cf 循环矩阵乘积的迹能有多大}\par\medskip
+{\cc\color{accent} 从局部奇异值上限到整圈最优值}\par\vspace{12pt}
+\sect{问题}
+把若干线性变换首尾相接，只知道连续几步相乘后的奇异值上限。走完一整圈，乘积的迹绝对值最大能有多大？如果计算时让所有变换都在各自固定的坐标上独立缩放，答案会变吗？\par
+\sect{结果一 \quad 一个只用前缀乘积的公式}
+当观测段的起点到终点组成若干顶点互不相交的有向圈，(Cy2) 给出整圈迹绝对值的精确上确界。每个圈按自己的绕行次数计算累积上限，再按位置取最小值。用二维三角矩阵逐步构造就能逼近这个界。第 04 章给出取到等号的条件。\par
+\sect{结果二 \quad 哪些环可以只算对角矩阵}
+全环共 $k$ 步，每个起点都观测连续 $d$ 步，给这些段任意多个秩下的 Frobenius 误差上限，含总范数。对任意尺寸和预算，均有对角最优解的充要条件是
+\[
+                  k\ge 2d\quad\qcc{或}\quad \gcd(k,d)=1 .
+\]
+不满足时，若最小维度为 $n$，允许约束秩一近似误差，忽略非对角项最多会低估 $n^{1-k/(2d)}$ 倍。这个倍数可以任意逼近。例如六步中每次观测四步，$n=256$ 时最坏倍数为 4。第 06 章给出比值大于 3.998 的有限例子，其中个别元素非常大。另一个二阶例子的比值大于 1.02，且所有单步放大倍数都小于 9。\par
+\sect{结果三 \quad 有限放大倍数}
+在二维、环长为至少六的偶数、每次只漏掉两步时，给出一族仅有一个特殊段的例子。其绝对迹可以任意接近 2，却取不到 2。若每一步的最大放大倍数限制为 $H\ge3$，(Cy13) 给出能够达到的精确最大值，到 2 的差距按 $H^{-4}$ 衰减。这族例子采用逐项奇异值上限，和结果二的误差预算不同。\par
+\vfill
+{\cnsmall\color{graytext} 私人研究稿。未核实文献优先权，未经独立同行复核。}\par\page{01}{模型与结论}{把重叠的局部观测分成若干有向圈}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 原始环和观测段}
+
+在实数域或复数域上，给定 $k\ge2$ 个矩阵 $A_i$，尺寸为 $n_i\times n_{i+1}$，下标从零开始并按模 $k$ 循环。置 $n=\min_i n_i$。目标和观测量分别是
+\[
+ T_i=A_i A_{i+1}\cdots A_{i+k-1},\quad
+ \rho=|\operatorname{tr}T_0|,\qquad
+ P_e=A_i\cdots A_{i+d_e-1}\quad(e:i\to i+d_e).                  \tag{Cy1}
+\]
+每条观测段的长度满足 $1\le d_e<k$。把观测段当作有向边。假定这些边组成一个或多个顶点互不相交的有向圈，未使用的顶点允许存在。段在原始环上经过的因子可以重叠。各圈记为 $O$，边数为 $h_O$，绕行次数 $w_O=\sum_{e\in O}d_e/k$ 为正整数。
+
+例如 $k=6$ 且每段长 4，起点的更新是 $i\mapsto i+4$。两个圈分别经过 $0,4,2$ 和 $1,5,3$。从 0 出发依次相乘得到 $P_0 P_4 P_2=T_0^2$。这里 $h_O=3,w_O=2$。不能把绕行次数误作观测段数。
+
+\sect{2\quad 两种输入}
+
+第 02 至 04 章给定每段逐项奇异值上限 $\sigma_j(P_e)\le b_{ej}$，其中 $b_{ej}$ 非负、非增。只需前 $n$ 项，构造时后续项填零。若上限来自实测值，本文把它们当作可以向下调整的限制。要求严格保持每个奇异值会改变问题。
+
+第 05 至 06 章给定的是部分平方尾和上限
+\[
+ e_m(P_e)^2=\sum_{j>m}\sigma_j(P_e)^2\le B_{em} .
+\]
+左侧为在秩至多 $m$ 时的最小 Frobenius 平方误差。每段都给 $m=0$ 的上限，其余可选。对角解指在每个顶点使用一套固定正交基或酉基，全部 $A_i$ 在这些基下均为矩形对角矩阵。基的变化不影响目标和约束。
+
+\sect{3\quad 为什么区分最大值和上确界}
+
+原始因子没有大小上限时，可行集合可能无界。记所有可行 $\rho$ 的上确界为 $V$，只允许对角解时的上确界为 $D$。可以任意逼近 $V$ 和实际取到 $V$ 是两个问题。第 07 至 08 章单独给每个原始因子加上算子范数上限，分析这个区别有多大。
+\par\endgroup
+\page{02}{共同的谱上限}{每个圈都限制同一批特征值}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 精确公式}
+
+令 $r$ 为 $n$ 及所有观测段允许正值的项数中的最小值。若 $r=0$，则 $V=0$。否则令 $F_0=0$，对 $1\le j\le r$ 定义
+\[
+ \begin{gathered}
+ F_{O,j}=\frac{1}{w_O}\sum_{a=1}^j\sum_{e\in O}\log b_{ea},
+ \qquad F_j=\min_O F_{O,j},\qquad \lambda_j=\exp(F_j-F_{j-1}),\\
+                       V=\sum_{j=1}^r\lambda_j .                \tag{Cy2}
+ \end{gathered}
+\]
+最后一行是本章与下一章证明的结论。每个 $F_{O,j}$ 在整数点上斜率非增，逐点最小值也有这个性质。事实上，取在中点实现最小值的圈，再用它两侧的值分别盖住相邻的最小值即可。因此 $\lambda_j$ 非增。先取各圈的累积值再比较，不能直接将每一步的最小值相乘。
+
+\sect{2\quad 上界}
+
+各个 $T_i$ 有相同的非零特征值及其代数重数。这来自 $\det(I+XY)=\det(I+YX)$，对矩形因子也成立。按模长降序记特征值的模为 $z_j$，不足补零。每圈从顶点 $i$ 出发，得到 $T_i^{w_O}$。其秩至多是每个参与段的秩，非零特征值个数还受 $n$ 限制。故至多 $r$ 个 $z_j$ 非零。
+
+对线性变换取第 $j$ 外幂，奇异值是原奇异值按 $j$ 个不同指标所作的乘积，由奇异值分解可见。方阵外幂的特征值有相同的乘积规则，用复三角化即可验证。因此外幂的算子范数次乘性给出
+\[
+         \prod_{a\le j} z_a^{w_O}
+            \le\prod_{a\le j}\sigma_a(T_i^{w_O})
+            \le\prod_{a\le j}\prod_{e\in O}b_{ea}.             \tag{Cy3}
+\]
+所以 $\sum_{a\le j}\log z_a\le F_j$，零值记为负无穷。对实数 $b$，将所有前缀和分别减去 $jb$ 并取最大值，含空前缀，得到
+\[
+             \sum_j(\log z_j-b)_+\le\sum_j(\log\lambda_j-b)_+ .
+\]
+乘以 $\exp(b)$ 在实轴上积分。因为 $\int_{-\infty}^x(x-b)e^b\,db=e^x$，有 $\rho\le\sum z_j\le\sum\lambda_j$。取等时两条分段线性函数处处相同，拐点及重数相同，所以 $z_j=\lambda_j$，全部非零特征值也必同相。
+\par\endgroup
+\page{03}{从段乘积还原因子}{如何从共同目标谱还原整条矩阵环}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 一个上三角构造}
+
+设 $a_1\ge\cdots\ge a_r>0$ 和 $d_1\ge\cdots\ge d_r>0$，且 $\prod_{j\le i}d_j\le\prod_{j\le i}a_j$，总乘积相等。存在上三角实矩阵，奇异值为 $a_j$，对角为 $d_j$。以下直接证明这一经典逆谱步骤。
+
+一阶情形显然。否则 $a_1\ge d_1\ge a_r$，可选 $a_l\ge d_1\ge a_{l+1}$。用 $c=a_la_{l+1}/d_1$ 取代这相邻两项，得到非增表 $a'$。其长度小于 $l$ 的前缀逐项不小于 $d_1$，更长前缀用原不等式除以 $d_1$，故可用于 $d_2,\ldots,d_r$。矩阵
+\[
+ \begin{pmatrix}d_1&v e_l^\top\\0&\operatorname{diag}(a')\end{pmatrix},
+ \qquad v=\frac{\sqrt{(a_l^2-d_1^2)(d_1^2-a_{l+1}^2)}}{d_1}     \tag{Cy4}
+\]
+具有原奇异值，核对对应二阶块的平方和与行列式即得。归纳构造右下三角块，由其奇异值仍为 $a'$，对右下块作左右正交变换即可把它放入，同时保持第一列和全体奇异值。
+
+\sect{2\quad 逐圈选段}
+
+取 $\epsilon>0$，设 $t_j=\lambda_j e^{-\epsilon j}$，$T=\operatorname{diag}(t_j)$。各 $t_j$ 严格递减。对每个圈取 $a_j=\prod_{e\in O}b_{ej}$，$d_j=t_j^{w_O}$。由 (Cy2) 各前缀乘积满足假设。在该圈任一段中只减小最后一项，使总乘积恰好相等。这样保留非增次序及其余前缀。
+
+第 1 节给出矩阵 $Q_O$。把它写成奇异值分解 $U\operatorname{diag}(a)V^\top$，中间对角阵分成各段调整后的对角阵相乘，首段左乘 $U$，末段右乘 $V^\top$。这些段满足上限且乘积为 $Q_O$。对角元素互异，所以 $Q_O$ 在实数上相似于 $T^{w_O}$。
+
+\sect{3\quad 使原始因子共用同一套坐标}
+
+寻找可逆的 $G_i$，要求 $G_{i+k}=T G_i$。各圈起点 $i$ 可独立选取 $G_i$ 使 $G_i Q_O=T^{w_O}G_i$。沿整数下标逐段令
+\[
+                  G_{i+d_e}=G_i P_e,\qquad A_i=G_i^{-1}G_{i+1}. \tag{Cy5}
+\]
+绕回时已前进 $k w_O$，与起点的相似关系完全一致。未使用的顶点可任意填写可逆矩阵并按同一规则延拓。各圈的顶点不相交，故不会给同一顶点分配两个冲突的值。所构造的 $A_i$ 周期为 $k$，相乘时中间项消去，所有观测段精确还原。按原尺寸在左上角保留这 $r$ 维并补零。令 $\epsilon$ 趋于零，迹趋于 (Cy2)。
+\par\endgroup
+\page{04}{极值能否达到}{上确界何时真正达到}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 逐圈判据}
+
+当 $\lambda_j$ 互异时，第 03 章直接取 $\epsilon=0$ 即达到。一般地，$r>0$ 时，达到 (Cy2) 的充要条件如下。在每个圈上，能分别找到符合逐项上限的 $r$ 阶观测段矩阵，其绕圈乘积 $Q_O$ 满足
+\[
+ \det(zI-Q_O)=\prod_j(z-\lambda_j^{w_O}),\qquad
+          \prod_{\mu\in\{\lambda_j^{w_O}:1\le j\le r\}}(Q_O-\mu I)=0 .
+                                                                    \tag{Cy6}
+\]
+第二项的集合只取不同的数。它要求乘积可对角化。充分性由 (Cy5) 得到。这里各圈的可行性可以分开判断，每个段矩阵都在有界闭集内。这是等价条件，仍可能需要求解各圈的矩阵可行性问题。
+
+\sect{2\quad 为什么可对角化是必要的}
+
+由第 02 章的等号条件，可给一个原始因子乘单位模常数，使所有非零特征值等于正数 $\lambda_j$。实矩阵只需改变符号。把各顶点空间限制到 $T_i$ 的高次幂的像。由 $T_i A_i=A_i T_{i+1}$，这些 $r$ 维空间沿原始因子传递，限制后的因子均可逆，因为完整环在各空间可逆。选择正交基后，每个段的奇异值不会增大。因而可在 $r$ 阶上证明。
+
+考虑任一极大重复块 $\lambda_{a+1}=\cdots=\lambda_b$，其中 $b-a\ge2$。选在 $a+1$ 实现最小值的圈。$F_{O,j}$ 从上方接触 $F_j$ 在 $[a,b]$ 上的直线，凹性迫使整段重合。因此该圈的 (Cy3) 在 $j=a,\ldots,b$ 处取等。
+
+把特征值按模降序排列并作酉三角化后，写 $Q_O$ 为上三角分块 $\left(\begin{smallmatrix}E&F\\0&G\end{smallmatrix}\right)$，首块为 $j$ 阶。前 $j$ 行的体积平方满足
+\[
+   \det(EE^*+FF^*)\le\prod_{i\le j}\sigma_i(Q_O)^2=|\det E|^2 .
+\]
+左侧不小于右侧，因 $E$ 可逆，必有 $F=0$。对每个内部切点如此，重复特征值没有非平凡 Jordan 块。正数取正整数幂的导数非零，故 $T_i$ 在该特征值上也无非平凡 Jordan 块。各顶点的限制彼此相似，逐个重复块处理即可。
+
+\sect{3\quad 不能跳过顶点互斥条件}
+
+三因子的两组观测为 $(A,BC)$、$(AB,C)$，共享起点，两个乘积都是 $ABC$。令所有矩阵为二阶，前三个观测段的上限均为 $(1,1)$，$C$ 的上限为 $(a,a^{-1})$，$a>1$。照搬 (Cy2) 会给出 2，但 $\|ABC\|_{\rm op}\le1$，第二奇异值至多为 $1/a$。取 $A=B=I$、$C=\operatorname{diag}(1,1/a)$ 达到精确值 $1+1/a$。
+\par\endgroup
+\page{05}{多档压缩与对角化}{同时限制多个秩时的准确分类}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 每个起点都观测连续的同样步数}
+
+设 $d_e=d$，所有 $k$ 个起点都观测。则
+\[
+     g=\gcd(k,d),\qquad h=k/g,\qquad w=d/g .                    \tag{Cy7}
+\]
+共有 $g$ 个圈，每个圈有 $h$ 条边、绕行 $w$ 次。令 $L_e=\sqrt{B_{e0}}$。任一个 $L_e$ 为零时目标为零，以下假定均为正。记 $b_{ej}$ 为实际奇异值，截到 $n$ 项。由 (Cy3) 及其积分证明，对每个圈，
+\[
+        \rho\le\sum_{j=1}^n\left(\prod_{e\in O} b_{ej}\right)^{1/w}
+        \le n^{(1-h/(2w))_+}\left(\prod_{e\in O}L_e\right)^{1/w}.
+                                                                    \tag{Cy8}
+\]
+第二步用 Hölder 后估计各行的 $h/w$ 次幂和。若 $h\ge2w$，取一个非零对角位置就能达到所有圈右端的最小值。具体地，将各段数值先定为 $L_e$，每圈缩小其一，使绕圈乘积等于目标值的 $w$ 次幂，用 (Cy5) 的标量版本拼接。所有正秩尾和都是零。
+
+\sect{2\quad 只有一个圈时}
+
+若 $g=1$，任意一批允许的非增奇异值都能使 (Cy8) 的第一步取等。在每个坐标 $j$ 上，目标整圈乘积是 $(\prod_e b_{ej})^{1/w}$，仍用标量拼接。若有零因子，整列清零即可，不会违反任何上限。这里仅要求不超过给定预算，不要求逐项相等。
+
+在剩余的 $h<2w$ 情形，最优值是以下凹函数在线性约束下的最大值
+\[
+ \max\ \sum_{j=1}^n\left(\prod_e x_{ej}\right)^{1/(2w)},\qquad
+ x_{e1}\ge\cdots\ge x_{en}\ge0,\quad
+              \sum_{j>m}x_{ej}\le B_{em}.                       \tag{Cy9}
+\]
+其中 $x_{ej}=b_{ej}^2$。每项可视为 $h$ 个变量与 $2w-h$ 个常数 1 的几何平均，因而是凹函数。有总量上限，所以最优值可达到。在任意相邻两个被测秩之间，把每行取块内平均不会使目标变小，也不改动该块两端的尾和。可取所有段的秩分界并集作分块。
+
+\sect{3\quad 分类}
+
+对固定 $(k,d)$，每一种尺寸、每组多秩预算都存在对角最优解，当且仅当 $k\ge2d$ 或 $g=1$。上面已证充分性。下一章在其余情形给出严格差距，并确定允许任意尾和上限时差距的上确界。
+\par\endgroup
+\page{06}{差距何时最大}{只用对角矩阵最多低估多少}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 同时允许多档压缩误差预算}
+
+设 $g>1$、$h<2w$。令 $m_0$ 是全部段被测正秩及 $n$ 的最小值，没有正秩时取 $n$。固定测量位置，改变预算值，有
+\[
+           \sup_{B:\,D>0} \frac{V}{D}
+                =\left(\frac n{m_0}\right)^{1-h/(2w)} .          \tag{Cy10}
+\]
+记 $L_*=\min_O(\prod_{e\in O}L_e)^{1/w}$。在 $m_0$ 个坐标上，每段都取 $L_e/\sqrt{m_0}$，再逐圈缩小到能够共同实现的目标值。每个被测正秩的尾和均为零，所以 $D\ge m_0^{1-h/(2w)}L_*$。结合 (Cy8) 得上界。$m_0=n$ 时已完成证明。
+
+\sect{2\quad 一个奇异值很大，其余都小的矩阵}
+
+设 $m_0<n$。令 $S$ 为 $n$ 阶上移矩阵，紧邻主对角线上方全为 1，其余为 0。置
+\[
+ J(x)=(I-xS)^{-1},\qquad
+ T=(I-\delta S)^{-1/w}
+   =\sum_{j=0}^{n-1}\frac{\prod_{l=0}^{j-1}(1/w+l)}{j!}\delta^j S^j .
+                                                                    \tag{Cy11}
+\]
+空积取 1。因为 $S^n=0$，有限展开给出 $T^w=J(\delta)$，且 $\operatorname{tr}T=n$。所有 $x>0$ 的 $J(x)$ 彼此相似，可用对角元为 $(x/\delta)^{j-1}$ 的矩阵把 $J(\delta)$ 变为 $J(x)$。当 $x>1$ 时，$I-xS$ 在第一坐标的正交补上把长度至少放大 $x-1$ 倍，故 $\sigma_2(J(x))\le1/(x-1)$。
+
+\sect{3\quad 两个圈给出不同限制}
+
+在一条测量了 $m_0$ 的边上放 $J(x)$，所在圈其余段全部取 $I$。在每个其他圈中放一个 $J(\delta)$ 和 $h-1$ 个 $I$。各圈乘积都相似于 $T^w$，故按 (Cy5) 可还原整圈。以这些实际段的平方尾和作为各项预算。于是 $V\ge n$。有理数 $x,\delta$ 给出有理构造。
+
+对任何对角解，取特殊段绝对值最大的 $m_0$ 个坐标。在这些坐标上按另一个圈用 (Cy8)，在其余坐标上按特殊段所在圈用 (Cy8)，得
+\[
+ D\le m_0^{1-h/(2w)}
+      \left(\|J(\delta)\|_F\, n^{(h-1)/2}\right)^{1/w}
+    + n^{1-h/(2w)}
+      \left(\frac{\sqrt n}{x-1}\,n^{(h-1)/2}\right)^{1/w}.
+                                                                    \tag{Cy12}
+\]
+令 $\delta\downarrow0$、$x\to\infty$，得匹配下界。该倍数是对预算取上确界，未要求由单组有限预算达到。
+
+\sect{4\quad 一个只用小矩阵的反例}
+
+取 $n=2,k=6,d=4$。令 $T=I+S/4$，$R=\operatorname{diag}(1/8,8)$，取
+\[
+ (G_0,\ldots,G_6)=(I,R,I,TR,I,T^2R,T),\qquad A_i=G_i^{-1}G_{i+1}.
+\]
+所有 $A_i$ 的平方 Frobenius 范数至多为 $80+1/64<81$。六段依次是 $I,J(32),T,I,T,I$。取各段实际总平方范数为预算，另规定 $P_1$ 的秩一平方误差至多 $1/1024$。这可行，因为 $J(32)$ 的最大奇异值至少为 32，行列式为 1。故 $V\ge\operatorname{tr}T=2$。
+
+任一对角解的特殊段有一个坐标的模至多为 $1/32$。在该坐标上用奇数圈，整圈乘积的模至多为 $\sqrt{2/32}=1/4$。另一坐标用偶数圈，至多为 $\sqrt{33\sqrt{2}/16}<1.71$，其中 $\|T\|_F^2=33/16$。故 $D<1.96$，$V/D>1.02$。此差距即使加上单步算子范数上限 9 仍然存在。
+
+\sect{5\quad 有限参数下能多接近四倍}
+
+取 $n=256,m_0=1,k=6,d=4,\delta=1/1000,x=10^8$。由 $\|J(\delta)\|_F^2\le n/(1-\delta^2)$ 和 (Cy12)，
+\[
+ D\le64(1-\delta^2)^{-1/4}+\frac{256}{\sqrt{x-1}}
+ <64\frac{1000001}{1000000}+\frac{256}{9999}<\frac{32013}{500} .
+\]
+中间一步用 $(1000001/1000000)^4(1-10^{-6})>1$ 与 $9999^2<10^8-1$。因此 $V/D>128000/32013>3.998$。这只需有理数比较。特殊段右上角元素为 $10^{2040}$，直接使用普通双精度会溢出。这个例子证明数学上的最坏差距，不说明常见规模的输入会出现同等损失。
+\par\endgroup
+\page{07}{限制单个因子}{一整族偶数步系统的精确最大值}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 每次只漏掉两步}
+
+取整数 $w\ge2$，令 $k=2w+2,d=2w$。所有因子均为二阶。给定 $1<b\le2$。除 $P_1$ 的两个奇异值分别不超过 $b,1/b$ 外，其余 $k-1$ 段均为收缩，即算子范数至多为 1。若再要求 $\|A_i\|_{\rm op}\le H$，$H\ge3$，则
+\[
+ \boxed{\quad\max|\operatorname{tr}T_0|=2\cos(\alpha/w),\quad
+   \alpha=\arcsin\frac{q}{H^2-H^{-2}},\quad q=b-1/b .\quad}       \tag{Cy13}
+\]
+实数和复数情形的答案相同。固定 $w,b$，令 $H\to\infty$。由 $\alpha\sim q/H^2$，
+\[
+       \lim_{H\to\infty} H^4\big(2-2\cos(\alpha/w)\big)=q^2/w^2 .
+\]
+因此移除因子上限后，上确界为 2。但任何一组有限矩阵都满足某个有限的 $H\ge3$，所以永远取不到 2。若 $b=1$ 则情况不同，全部取单位阵即可达到 2。
+
+\sect{2\quad 达到公式的因子}
+
+令 $T$ 为旋转角 $\theta=\alpha/w$ 的实平面旋转矩阵，$D_H=\operatorname{diag}(H^{-1},H)$。设
+\[
+ G_{2j}=I,\quad G_{2j+1}=T^j D_H \quad(0\le j\le w),
+ \qquad G_k=T,\quad A_i=G_i^{-1}G_{i+1}.
+\]
+每个因子都是在 $D_H$ 或 $D_H^{-1}$ 左右乘正交矩阵，算子范数恰为 $H$。原环乘积为 $T$。按 $G_{i+k}=TG_i$ 延拓，直接计算得
+\[
+ P_0=I,\quad P_1=D_H^{-1}T^w D_H,\quad
+ P_{2j}=T,\quad P_{2j+1}=I\quad(1\le j\le w).
+\]
+特殊段行列式为 1，两个奇异值之差为 $(H^2-H^{-2})\sin\alpha=q$，故恰为 $b,1/b$。所有约束同时满足。
+
+\sect{3\quad 对角矩阵能做到多少}
+
+任一对角解在每个坐标上的整圈乘积，取 $w$ 次幂后等于任一观测圈在该坐标上所有段数值的乘积。偶数圈把两个坐标的模都限制到 1。奇数圈中 $P_1$ 至少有一个坐标的模不超过 $1/b$，所以绝对迹至多为 $1+b^{-1/w}$。
+这个值也可达到。第一坐标的因子全取 1。第二坐标按第 2 节的标量版本取 $T=b^{-1/w},D_H=1$。此时 $P_1$ 的第二坐标为 $1/b$，其余段不超过 1，单步放大倍数至多为 $b$。
+
+以 $w=b=2$ 为例，六步中每次观测四步。$H=3$ 时最大值约为 $1.99282$，只用对角矩阵约为 $1.70711$。此例中差距 $2-2\cos(\alpha/w)$ 的首项为 $9/(16H^4)$。
+\par\endgroup
+\page{08}{有限上限的证明}{为什么其他矩阵无法超过这个值}
+\begingroup\parskip=2.2pt\baselineskip=14.6pt\abovedisplayskip=4pt\belowdisplayskip=4pt
+
+\sect{1\quad 接近上界迫使两个特征值同向靠拢}
+
+记 $T=T_0$，$X=T^w$ 是偶数圈乘积，$z=|\operatorname{tr}T|$，$u=|\det T|$，$v=1-u$。只需考虑 $z\ge2\cos\theta$。因 $X$ 是收缩，$T$ 两特征值可写为 $\lambda_1=r_1 e^{i(\chi+\varphi)},\lambda_2=r_2 e^{i(\chi-\varphi)}$，其中 $r_i\le1$，$0\le\varphi\le\pi/2$。由 $z\le r_1+r_2\le1+u$，有 $v\le\theta^2$，而 $\alpha<0.17$，故 $u>0.99$。由 $z^2=r_1^2+r_2^2+2u\cos(2\varphi)>2$，得 $\cos(2\varphi)>0$，故 $z\le2\cos\varphi$，即 $\varphi\le\theta$。于是
+\[
+ 4\cos^2\varphi-z^2=2-r_1^2-r_2^2+2v\cos(2\varphi)\ge3.8v .
+\]
+这里 $2-r_1^2-r_2^2\ge1-u^2$。故 $\cos\varphi-\cos\theta\ge0.475v$。当 $0\le t\le\theta$ 时，$\cos(wt)$ 对 $\cos t$ 的导数为 $w\sin(wt)/\sin t\ge0.98w^2$，端点取极限。记 $a=\cos\alpha$。取去掉公共相位后的实部，用 $u^{w/2}\ge1-wv/2$，得
+\[
+ |\operatorname{tr}X|/2\ge u^{w/2}\cos(w\varphi)
+ \ge a+(0.475\cdot0.98w^2-w/2)v\ge a+0.2w^2 v .              \tag{Cy14}
+\]
+
+\sect{2\quad 用另一个圈限制相似变换}
+
+记 $\Delta$ 为两奇异值之差。将 $T$ 酉三角化，记非对角元为 $c$。由平方范数减去行列式模的两倍，
+\[
+ \Delta(T)^2=(r_1-r_2)^2+|c|^2,\quad
+ \Delta(X)^2=(r_1^w-r_2^w)^2+|c|^2\left|\sum_{j=0}^{w-1}\lambda_1^j\lambda_2^{w-1-j}\right|^2 .
+\]
+和式去掉公共相位后实部至少为 $wu^{w-1}a$，因 $r_i\ge u$。又 $|r_1^w-r_2^w|\ge wu^{w-1}|r_1-r_2|$。由 $wv\le\alpha^2/w<0.015$，置 $s=\|T\|_{\rm op}$，得
+\[
+ s-u/s=\Delta(T)\le\frac{\Delta(X)}{wu^{w-1}a}
+ \le\frac{1-u^w}{wu^{w-1}a}\le\frac{v}{(1-wv)a}\le1.04v\le1/u-u^2 .
+\]
+故 $s\le1/u$。由 $A_0^{-1}=A_1 P_2 T^{-1}$，有 $\kappa=\|A_0\|_{\rm op}\|A_0^{-1}\|_{\rm op}\le H^2/u^2$。奇数圈乘积 $Y=A_0^{-1}XA_0$ 满足 $\sigma_2(Y)\le1/b$，故 $\Delta(Y)\ge bu^w-1/b>0$。正性来自 $bu^w-1/b\ge q-bwv$ 及 $\alpha\le2q/\sqrt C$，其中 $C=(H^2-H^{-2})^2\ge79$。
+
+\sect{3\quad 迫使行列式的模等于一}
+
+在 $A_0$ 的左奇异向量基中记 $X=(x_{ij})$，奇异值按降序。由 $\Delta(X)^2=\|X\|_F^2-2u^w$，
+\[
+ \Delta(Y)^2=\Delta(X)^2+(\kappa-\kappa^{-1})^2|x_{21}|^2
+                +(1-\kappa^{-2})(|x_{21}|^2-|x_{12}|^2).
+\]
+$X$ 的行列平方范数都在 $[u^{2w},1]$，末项至多为 $1-u^{2w}$。两个对角元模长都至多为 $\sqrt{1-|x_{21}|^2}$。由 (Cy14) 及 $\Delta(X)\le1-u^w$，
+\[
+ (bu^w-1/b)^2\le 2(1-u^w)+(\kappa-\kappa^{-1})^2(1-(a+0.2w^2 v)^2).
+                                                                    \tag{Cy15}
+\]
+因 $H^4-1\ge80$ 和 $1-u^4\le4v$，$(\kappa-\kappa^{-1})^2/C\le(1-v)^{-4}(1+v/20)^2\le1+6v$，末步用 $[0,0.01]$ 上的凸性和两端点。在 (Cy15) 两边减去 $2(1-u^w)$，利用 $C(1-a^2)=q^2$ 及 $a>0.98$，得到
+\[
+ q^2-2b^2 wv\le q^2-b^2(1-u^{2w})\le q^2+(6q^2-0.39Cw^2)v .
+\]
+因 $0.39Cw^2>2b^2w+6q^2$，必有 $v=0$。于是 (Cy15) 两端相等，(Cy14) 也必须取等，迫使 $\varphi=\theta$。此时 $r_1=r_2=1$，故 $z=2\cos\theta$。
+\par\endgroup
+\end{document}

@@ -1,0 +1,68 @@
+{
+  "status": "pass",
+  "rows": [
+    {
+      "inverse_epsilon": 100,
+      "rho": "3/100000000",
+      "value": "9994027/500000000000000",
+      "branch1_margin": "4007/400000000000000",
+      "branch2_margin": "4829/400000000000000",
+      "gap_vs_three_sites_floor_1e40": 468021599998056000349919921,
+      "scaled_coefficient": "9/5"
+    },
+    {
+      "inverse_epsilon": 200,
+      "rho": "3/1600000000",
+      "value": "79988027/64000000000000000",
+      "branch1_margin": "2001/6400000000000000",
+      "branch2_margin": "1767/5120000000000000",
+      "gap_vs_three_sites_floor_1e40": 3937521093749881347657584,
+      "scaled_coefficient": "9/5"
+    },
+    {
+      "inverse_epsilon": 500,
+      "rho": "3/62500000000",
+      "value": "1249970027/39062500000000000000",
+      "branch1_margin": "100011/31250000000000000000",
+      "branch2_margin": "104193/31250000000000000000",
+      "gap_vs_three_sites_floor_1e40": 6727682211839999681495,
+      "scaled_coefficient": "9/5"
+    },
+    {
+      "inverse_epsilon": 1000,
+      "rho": "3/1000000000000",
+      "value": "9999940027/5000000000000000000000",
+      "branch1_margin": "25001/250000000000000000000",
+      "branch2_margin": "204199/2000000000000000000000",
+      "gap_vs_three_sites_floor_1e40": 53280002159999999980,
+      "scaled_coefficient": "9/5"
+    },
+    {
+      "inverse_epsilon": 2000,
+      "rho": "3/16000000000000",
+      "value": "79999880027/640000000000000000000000",
+      "branch1_margin": "800013/256000000000000000000000",
+      "branch2_margin": "202101/64000000000000000000000",
+      "gap_vs_three_sites_floor_1e40": 419062502109374999,
+      "scaled_coefficient": "9/5"
+    },
+    {
+      "inverse_epsilon": 5000,
+      "rho": "3/625000000000000",
+      "value": "1249999700027/390625000000000000000000000",
+      "branch1_margin": "1250007/39062500000000000000000000",
+      "branch2_margin": "5021019/156250000000000000000000000",
+      "gap_vs_three_sites_floor_1e40": 689356800221183,
+      "scaled_coefficient": "9/5"
+    },
+    {
+      "inverse_epsilon": 10000,
+      "rho": "3/10000000000000000",
+      "value": "9999999400027/50000000000000000000000000000",
+      "branch1_margin": "20000053/20000000000000000000000000000",
+      "branch2_margin": "5010511/5000000000000000000000000000",
+      "gap_vs_three_sites_floor_1e40": 5392800000215,
+      "scaled_coefficient": "9/5"
+    }
+  ]
+}

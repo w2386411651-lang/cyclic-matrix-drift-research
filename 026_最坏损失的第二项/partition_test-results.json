@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "counts": {
+    "rings": 192,
+    "partitions": 27456,
+    "windows": 2016,
+    "tails": 10080,
+    "intervals": 3696
+  },
+  "max_absolute_or_excess": {
+    "partition": 0.0,
+    "capacity": 5.551115123125783e-17,
+    "difference": 4.4171802173553764e-11,
+    "tail": 0.0
+  }
+}

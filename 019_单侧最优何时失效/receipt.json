@@ -1,0 +1,20 @@
+{
+  "name": "cyclic-split-local.zip",
+  "sha256": "6bd9af0e296bb18a43fbb5572b3385519117d27060182e81ac3b40f8330e4129",
+  "results": {
+    "files": 33,
+    "checks": [
+      "witness",
+      "critical"
+    ],
+    "equations": 865,
+    "finite_certificates": 5,
+    "continuous_intervals": 7,
+    "r0": [
+      "5.033610469357736306",
+      "5.033610469357736307"
+    ],
+    "min_proven_gap": "0.000000142501",
+    "scope": "Numerical certificates only. No external peer review or priority check."
+  }
+}
